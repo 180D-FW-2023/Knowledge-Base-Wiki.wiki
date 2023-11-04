@@ -1,5 +1,3 @@
-# Introduction to Convolutional Neural Networks
-
 Ever wondered how Autonomous Vehicles are able to detect objects and respond accordingly? Or how AI is able to classify cancers based on images? These and other applications in AI are based on a type of Neural Network called the Convolutional Neural Network, or CNN for short.
 
 ![CNN Autonomous Car](https://miro.medium.com/v2/resize:fit:720/format:webp/1*7APuC3ktqxPNnO0IadUoLQ.jpeg)
