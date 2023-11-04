@@ -1,0 +1,31 @@
+Ever wondered how Autonomous Vehicles are able to detect objects and respond accordingly? Or how AI is able to classify cancers based on images? These and other applications in AI are based on a type of Neural Network called the Convolutional Neural Network, or CNN for short.
+
+![CNN Autonomous Car](https://miro.medium.com/v2/resize:fit:720/format:webp/1*7APuC3ktqxPNnO0IadUoLQ.jpeg)
+
+# Image Basics
+
+When a computer processes an image, it does so in terms of pixels. Oftentimes, the information in each pixel is stored in a number ranging from 0-255. In this black-and-white image representation of the number 3, 0 represents white and 255 represents black, with shades of gray in between.
+
+![MNIST Image Number](https://miro.medium.com/v2/resize:fit:640/format:webp/1*-TktKs_yQqEhPpqVofOpJA.jpeg)
+
+For color images, recall that they are typically split into RGB format, that is, Red, Green and Blue, with each pixel having 3 numbers representing how much of each color is in that pixel. This will result in a pixel 3 layers "thick", that is, it has 3 _channels_.
+
+![RGB pixels](https://e2eml.school/images/image_processing/three_d_array.png)
+
+# Feature Detection
+
+When you or I see an object, for example a cat, how do we determine it is a cat? Is it the pointy ears? The shape of its nose and whiskers? One can say that the pointy ears and whiskers are defining _features_ of a cat. Thus, if we see an object with pointy ears, a triangular shaped nose and whiskers, we classify that object as a cat (or some cat-like object). Similarly, this is how computers classify images. 
+
+![Feature Detection](https://i.stack.imgur.com/T3a83.png)
+
+CNNs can be set up to extract lower level features, mid-level features, and high-level features just like a human processes objects. Lower level features would include smaller details like a mole, mid-level features like ear shape, and high level features like the whole face. How exactly does it work, though?  We see that we can extract different features through the use of _kernels_. By doing so, we can overcome many of the challenges associated with object detection outlined below.
+
+![Challenges](https://www.researchgate.net/publication/340328409/figure/fig1/AS:876398994534400@1585961211285/Challenges-in-generic-object-detection-9_W640.jpg)
+
+# Learning Features
+
+If you are familiar with Fully Connected Neural Networks, you may know that between different layers of such a network, the matrix that multiplies from one layer to the next is equal to the dimensions of the sizes of the two layers (e.g. if each data point in layer 1 had 10 variables and each data point in layer 2 had 15 variables, then the matrix connecting them is of size 10x15, which is equivalent to 150 trainable parameters). In contrast, in a CNN the matrix used is a small kernel matrix typically of size 3x3, 5x5, or 7x7. This kernel matrix is then "dragged" across an image. If you have learned about the "flip and drag" technique when learning about convolutions in your systems and signals class, this is where the "Convolutional" in Convolutional Neural Networks comes from (minus the flip part)!
+
+![Kernel](https://media4.giphy.com/media/i4NjAwytgIRDW/giphy.gif)
+
+
