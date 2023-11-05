@@ -20,7 +20,7 @@ When you or I see an object, for example a cat, how do we determine it is a cat?
 
 CNNs can be set up to extract lower level features, mid-level features, and high-level features just like a human processes objects. Lower level features would include smaller details like a mole, mid-level features like ear shape, and high level features like the whole face. How exactly does it work, though?  We see that we can extract different features through the use of _kernels_. By doing so, we can overcome many of the challenges associated with object detection outlined below.
 
-![Challenges](https://www.researchgate.net/publication/340328409/figure/fig1/AS:876398994534400@1585961211285/Challenges-in-generic-object-detection-9_W640.jpg)
+![Challenges](https://cs231n.github.io/assets/challenges.jpeg)
 
 # Learning Features
 
