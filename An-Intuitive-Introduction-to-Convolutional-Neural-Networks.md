@@ -26,13 +26,34 @@ CNNs can be set up to extract lower level features, mid-level features, and high
 
 If you are familiar with Fully Connected Neural Networks, you may know that between different layers of such a network, the matrix that multiplies from one layer to the next is equal to the dimensions of the sizes of the two layers (e.g. if each data point in layer 1 had 10 variables and each data point in layer 2 had 15 variables, then the matrix connecting them is of size 10x15, which is equivalent to 150 trainable parameters). This does not scale well with larger images; furthermore, the fact that all parts of an image are used as input to the next layer means that there is no spatial information processed.
 
-In contrast, in a CNN the matrix used is a small kernel matrix typically of size 3x3, 5x5, or 7x7. This kernel matrix is then "dragged" across an image. If you have learned about the "flip and drag" technique when learning about convolutions in your systems and signals class, this is where the "Convolutional" in Convolutional Neural Networks comes from (minus the flip part)!
+In contrast, in a CNN the matrix used is a small kernel matrix typically of size 3x3, 5x5, or 7x7. This kernel matrix is then "dragged" across an image to produce a convolved result that is passed on to further layers. If you have learned about the "flip and drag" technique when learning about convolutions in your systems and signals class, this is where the "Convolutional" in Convolutional Neural Networks comes from (minus the flip part)! As each pixel at the output of the convolutional layer is based on a portion of the input, we are able to encode information spatially, which we could not do with Fully Connected Neural Networks.
 
 ![Kernel](https://media4.giphy.com/media/i4NjAwytgIRDW/giphy.gif)
 
 Each kernel can be used to extract an individual feature of the image, for example, pointy ears or triangular-shaped nose of a cat. By adding multiple layers of kernels, we are able to extract multiple features of an image.
 
 ![Different Layers](https://miro.medium.com/max/1641/1*md0LLXeexbcA8AnUC7It8w.png)
+
+In general, to detect lower level features we use smaller kernel sizes, while to detect higher level features larger kernel sizes can be used as they can incorporate more information at once. 
+
+If an image has multiple channels, say a color RGB image, our 3x3 matrix would be replaced with a 3x3x3 tensor (for a 3 channel image). The dragging mechanism is the same as for a 2D kernel matrix.
+
+![3D kernel](https://miro.medium.com/v2/resize:fit:1400/1*MD3v02UY8-3iqsxPWto8vQ.png)
+
+# Additional layers present in a typical CNN model
+## The Max-pool layer
+asdf
+## Fully Connected Layers
+asdf
+
+# Putting it all together
+asdf
+
+#Applications
+asdf
+
+#Sample Code
+Below is some sample code of a Convolutional Neural Network Model.
 
 
 
