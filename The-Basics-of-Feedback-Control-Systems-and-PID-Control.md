@@ -12,6 +12,9 @@ In a closed loop control system, the output: _y(t)_ is fed through the sensor to
 
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/86886275/648a50b0-0935-4b58-99d3-5d191f6bb74a)
 
+With this in mind, we have the prerequisite background to begin exploring PID Controllers.
+
+# PID Controllers
 
 References:
 
