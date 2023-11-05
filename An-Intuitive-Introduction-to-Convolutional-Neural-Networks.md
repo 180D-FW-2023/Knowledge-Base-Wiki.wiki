@@ -52,7 +52,7 @@ asdf
 # Applications
 asdf
 
-#Sample Code
+# Sample Code
 Below is some sample code of a Convolutional Neural Network Model.
 
 
