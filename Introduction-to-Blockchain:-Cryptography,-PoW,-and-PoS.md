@@ -14,3 +14,12 @@ Imagine you're at a bike store and you're about to buy a new bike for $1,000. Yo
 
 How did this transaction work? Your friend contacted the bank and requested the transfer. Then, the bank entered the transaction into their (probably digital) transaction database, giving you the money.
 
+INSERT BIKE STORE IMAGE HERE
+
+Using this process, you and your friend are placing _trust in the bank_.
+Why is this a problem? The bank acts as a single point of failure. What if the bank records a transfer of $1,000 or the software the bank uses to store the transaction in the database is hacked? What if the database becomes corrupted?
+
+In summary, the problem is that trusting a single entity to serve as the middleman can have harsh consequences.
+
+So, can we do better?
+
