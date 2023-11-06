@@ -142,25 +142,14 @@ There is one addition to our high level protocol which, combined with our soluti
 
 Now, if one member wants to tamper with a previous transaction, they have to recompute the hash of all the pages in the ordering _**AND**_ be faster than the collective resources of everyone else to create the longest chain, a task which is effectively impossible.
 
+### Why Do Work?
 
+An observation: performing _**work**_ to compute the next stamp seems to be without incentive; why would an individual member attempt to find the next stamp if they could just wait for someone else to do it?
 
-### A Note on Terminology
-<body>
-    <table>
-        <tr>
-            <th style="font-weight: bold;">Term We've been Using</th>
-            <th style="font-weight: bold;">Technical Term</th>
-        </tr>
-        <tr>
-            <td>Ledger Page</td>
-            <td>Block</td>
-        </tr>
-        <tr>
-            <td>Data 3</td>
-            <td>Data 4</td>
-        </tr>
-    </table>
-</body>
+A final addition to our protocol: finding the stamp for a page automatically adds a transaction at the top of the page giving the finder some amount of money. Note that this transaction will not be used in the hash computation for the page, as it was already found.
+
+In the context of Bitcoin, putting in _**work**_ to find stamps is known as __**Bitcoin mining**_.
+
 
 # References/Sources
 
