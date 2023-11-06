@@ -47,13 +47,13 @@ The Max-pool layer takes a certain area - typically 2x2, and pools it together, 
 
 ![Maxpool](https://production-media.paperswithcode.com/methods/MaxpoolSample2.png)
 
-Typically, the areas that are pooled together do not overlap. Rather, when the max-pool algorithm moves from one area to the next, it shifts over by 2 pixels instead of 1. Thus, we can say that it (commonly) has a stride of 2. In contrast, with the Convolutional layer a stride of 1 is common, though you can change it to whatever you like.
+Typically, the areas that are pooled together do not overlap. Rather, when the max-pool algorithm moves from one area to the next, it shifts over by 2 pixels instead of 1. Thus, we can say that it has a _stride_ of 2. In contrast, with the Convolutional layer a stride of 1 is common.
 
 Why exactly do we use max-pooling? The intuitive understanding is that it reduces the training parameters and thus the training cost, and the reduction in parameters also controls overfitting. In general, overfitting is when a model is trained too closely to its training set, generalizing poorly to test data. Ultimately, by overfitting, the model is able to tolerate distortions in the image. 
 
 ![Overfitting](https://www.mathworks.com/discovery/overfitting/_jcr_content/mainParsys/image.adapt.full.medium.svg/1686825007300.svg)
 
-Furthermore, by max-pooling, we are able to take out less important information, leaving the larger, more important values. This is an example of _downsampling_. By reducing computational intensity, reducing overfitting, and stripping out unnecessary detail, we are killing 3 birds with one stone.
+Furthermore, by max-pooling, we are able to take out less important information, leaving the larger, more important values. This is an example of _downsampling_. By reducing computational intensity, reducing overfitting, and stripping out unnecessary detail, we are killing 3 birds with one stone through the use of the max-pool layer.
 
 ## Fully Connected Layers
 Typically, after multiple pairs of convolutional and max-pool layers, we have a small fully-connected neural network. Why do we still include it if we talked about how it can't process information spatially and scales poorly with images?
