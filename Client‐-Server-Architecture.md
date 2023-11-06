@@ -31,4 +31,4 @@ There are tiers in a client-server architecture, whereas in a two-tier architect
 # Drawbacks and Challenges
 We can also say that there are lots of drawbacks to a client-server architecture where servers can become a single point of failure, which means that if a server goes down or crashes, it can disrupt services for multiple clients. When the scale of the servers and clients is too big, they can be slow, there can be latency, and it can also consume high bandwidth. The more layers and tiers there are in the architecture, the more complex and challenging it becomes, not to mention the cost, which can also be high. 
 
-# Code to build a simple client-server:
+# Sample code
