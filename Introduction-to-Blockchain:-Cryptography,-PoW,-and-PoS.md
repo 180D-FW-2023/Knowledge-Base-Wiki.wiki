@@ -16,7 +16,7 @@ What's really behind all of this? Should you turn away from anything even remote
 
 This article aims to explain the single technology underlying all of these: blockchain. It will cover why it was invented, how it works, variations of it you should be aware of, and thoughts on its future.
 
-Ultimately, we are seeking the truth about blockchain.
+Ultimately, we are seeking the truth about blockchain and we will use the Bitcoin protocol as a starting point in doing so.
 
 <p align="center">
 <img src="https://cdn-icons-png.flaticon.com/512/2091/2091665.png" alt="drawing" width="200"/>
@@ -148,9 +148,27 @@ An observation: performing _**work**_ to compute the next stamp seems to be with
 
 A final addition to our protocol: finding the stamp for a page automatically adds a transaction at the top of the page giving the finder some amount of money. Note that this transaction will not be used in the hash computation for the page, as it was already found.
 
-In the context of Bitcoin, putting in _**work**_ to find stamps is known as __**Bitcoin mining**_.
+In the context of Bitcoin, putting in _**work**_ to find stamps is known as _**Bitcoin mining**_.
 
+# Alternatives: Proof of Stake
 
+Thus far, we have covered the blockchain model in the context of Bitcoin, which operates with a Proof of Work (PoW) mechanism.
+
+Now we will briefly cover an alternative to this mechanism: Proof of Stake (PoS).
+
+## A Problem: Energy
+
+Recall that mining Bitcoin requires putting in _**work**_ via computer hardware and electricity.
+
+A question: in total, how much electricity does this entire process require?
+
+In short, a tremendous amount.
+
+<p align="center">
+<img src="https://cdn.statcdn.com/Infographic/images/normal/18632.jpeg" alt="drawing" width="500"/>
+</p>
+
+So, in conclusion, we may have solved the single point of failure problem, but in doing so, we consumed a massive amount of energy. Arguably, the amount of energy consumed outweighs the benefits of removing the middleman, one of the _**primary arguments against the use of Bitcoin**_.
 # References/Sources
 
 [1] https://static.vecteezy.com/system/resources/previews/008/822/064/non_2x/3d-design-bitcoin-cryptocurrency-white-background-free-png.png
