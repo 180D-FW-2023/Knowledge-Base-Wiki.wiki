@@ -88,13 +88,27 @@ Find a number that which, when appended to the end of the ledger page, produces 
 
 INSERT CRYPTO HASH IMAGE HERE
 
-Now, given the properties of our hash function, the only reliable way to achieve the goal is via brute force, which requires time and electricity.
-
-In other words, it takes _**work**_ to accomplish the goal.
-
-Now, we return to our original question: what to do with the completed ledger page? Imagine that we "stamped" each page with something that the entire group agrees on that is based on the contents of the letter itself. Then, any change to the contents of the ledger would be blatantly obvious to everyone in the group. If we "stamped" every such ledger page, it would become effectively impossible to rewrite transaction history in favor of anyone.
+Now, we return to our original question: what to do with the completed ledger page? Imagine that we "stamped" each page with something that the entire group agrees on that is based on the contents of the letter itself. Then, any change to the contents of the ledger would be blatantly obvious to everyone in the group. If we "stamped" every such ledger page, it would become effectively impossible to rewrite transaction history in favor of anyone. Perhaps we can use a cryptographic hash function to create such "stamps".
 
 ## Proof of Work
+
+Recall that completing our goal of finding a number for our hash function takes time and electricity.
+
+In other words, it requires _**work**_.
+
+Now, consider the idea of using the number found via this work as the "stamp" on our ledger page. Now, it is effectively impossible for someone to change a transaction on the ledger and and seal it with the "stamp", as the stamp would have changed since the contents of the page changed.
+
+This is great! It appears to solve the problem of fraudulent transactions via the following protocol:
+
+1. Whenever someone makes a transaction, they broadcast it to the entire group
+2. When the ledger page gets filled, whoever performs the _**work**_ first and finds the stamp for the page broadcasts it to the rest of the group
+3. When everyone receives the stamp, they confirm is is a valid stamp (i.e. achieves the goal mentioned before) and if so, files away the page with the stamp
+
+Now, if someone attempted to make a fraudulent transaction, once someone broadcasts a stamp, the one who received the fraudulent transaction would be unable to verify their ledger with the stamp and would know that something is wrong!
+
+### More Problems
+
+
 
 # References/Sources
 
