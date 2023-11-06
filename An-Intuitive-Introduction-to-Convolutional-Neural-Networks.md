@@ -26,7 +26,7 @@ CNNs can be set up to extract lower level features, mid-level features, and high
 
 If you are familiar with Fully Connected Neural Networks, you may know that between different layers of such a network, the matrix that multiplies from one layer to the next is equal to the dimensions of the sizes of the two layers (e.g. if each data point in layer 1 had 10 variables and each data point in layer 2 had 15 variables, then the matrix connecting them is of size 10x15, which is equivalent to 150 trainable parameters). This does not scale well with larger images; furthermore, the fact that all parts of an image are used as input to the next layer means that there is no spatial information processed.
 
-In contrast, in a CNN the matrix used is a small kernel matrix typically of size 3x3, 5x5, or 7x7. This kernel matrix is then "dragged" across an image to produce a convolved result that is passed on to further layers. If you have learned about the "flip and drag" technique when learning about convolutions in your systems and signals class, this is where the "Convolutional" in Convolutional Neural Networks comes from (minus the flip part)! As each pixel at the output of the convolutional layer is based on a portion of the input, we are able to encode information spatially, which we could not do with Fully Connected Neural Networks.
+In contrast, in a CNN the matrix used is a small kernel matrix typically of size 3x3 or 5x5. This kernel matrix is then "dragged" across an image to produce a convolved result that is passed on to further layers. If you have learned about the "flip and drag" technique when learning about convolutions in your systems and signals class, this is where the "Convolutional" in Convolutional Neural Networks comes from (minus the flip part)! As each pixel at the output of the convolutional layer is based on a portion of the input, we are able to encode information spatially, which we could not do with Fully Connected Neural Networks.
 
 ![Kernel](https://media4.giphy.com/media/i4NjAwytgIRDW/giphy.gif)
 
@@ -64,6 +64,7 @@ The fact that CNN layers process parts of an image at a time means that it is ab
 Now that we have learned about the convolutional layer, max-pool layer and the reasoning behind having fully connected layers, we are able to put together a CNN deep learning model.  A typical architecture can be seen below:
 
 ![CNN Architecture](https://miro.medium.com/v2/resize:fit:1400/1*7_BCJFzekmPXmJQVRdDgwg.png)
+
 As you can see, a typical model consists of pairs of convolutional and max-pool layers, followed by some fully-connected layers and a softmax layer to classify probabilties in a 0-1 range. We now have a Convolutional Neural Network! 
 
 # Applications
@@ -72,10 +73,12 @@ CNNs have found varied applications within the world of technology. Here are som
 As an autonomous vehicle is driving on the road, it needs to be able to detect outside objects such as pedestrians, pets, other vehicles, buses, etc. By training a CNN on common features of those objects, such as headlights for cars and buses, bipedal motion for human pedestrians, colored for and four-legged motion for dogs, and more, a CNN is able to detect objects on the road and signal the autonomous vehicle to react accordingly.
 
 ![Autonomous Vehicle Object Detection](https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/blogs/22606/images/2eb44de-bc20-bead-638a-bbb7353d5_CNN_3.png)
+
 ## Medical Diagnosis
 CNNs can be trained on X-rays, MRIs, and other types of medical imaging to diagnose disease via detection of abnormalities. By training a CNN on images of brain tumors, for example, it is able to learn common features of brain tumors and detect them in future images. Thus, a convolutional neural network can be used for the noble purpose of saving lives.
 
 ![Brain Tumors](https://i.ibb.co/YjpWZ4X/download.png)
+
 ## Pose Detection
 CNNs can be used to detect human body postures as well. By training a model on different human features such as eyes, ears and hands, and mapping them all together, we can detect the posture that the human is making based on how the various features are in relation to one another. For example, if features associated with a head (e.g. eyes, nose, and mouth) are level to the hips, then it can be reasonably inferred that the human is bowing down or is hunched over.
 
@@ -149,6 +152,11 @@ To run the code above in a Python Notebook environment, you can click on the lin
 
 Hopefully this has been a nice intro to Convolutional Neural Networks. Have fun!
 
-
+# References
+1. https://cs231n.github.io/
+2. https://stackoverflow.com/questions/56320862/what-is-the-difference-between-different-kernel-sizes1x1-3x3-5x5-in-a-convol
+3. https://machinelearningmastery.com/pooling-layers-for-convolutional-neural-networks/
+4. https://www.analyticsvidhya.com/blog/2021/09/posture-detection-using-posenet-with-real-time-deep-learning-project/
+5. https://www.tensorflow.org/tutorials/images/cnn
 
 
