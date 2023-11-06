@@ -58,6 +58,8 @@ As you may have guessed, it does come with its own challenges, a proposed soluti
 
 # How it Works
 
+## Introduction
+
 Suppose a group of people decide that they are going to stop using the bank as a middleman and maintain a ledger of transactions themselves.
 
 In this scenario, we'll imagine that each person has their own ledger which they use to mark transactions. Now, whenever one member of the group wants to transfer funds to another, they will announce this action to the group. Then, each person in the group will add the transaction to their own ledger.
@@ -68,7 +70,31 @@ _**What should everyone do with their current, filled page?**_
 
 The simplest solution is to have everyone file their page away in their own folder and continue on a new page for new transactions. However, this is clearly a horrible strategy: what if someone (or multiple people) sent fraudulent transactions to others?
 
-For example, what if Bob tells Jim that he sent Jim $100, but doesn't tell anyone else? In this scenario, Jim thinks he has $100 and Bob has $100 less than before, but everyone else in the group thinks nothing happened. 
+For example, what if Bob tells Jim that he sent Jim $100, but doesn't tell anyone else? In this scenario, Jim thinks he has $100 and Bob has $100 less than before, but everyone else in the group thinks nothing happened.
+
+INSERT LYING IN A GROUP IMAGE HERE
+
+Now, how can we prevent such schemes from occurring?
+
+## Cryptography
+
+To prevent such schemes, we can use a powerful tool of math and computer science: _**cryptography**_.
+
+Specifically, what if we used a function that maps an arbitrary sized input to a fixed size binary string such that it is easy to compute the output given the input but computationally infeasible to determine which input produced the given output. Additionally, any change to the input, no matter how slight, must produce an unpredictable change in the output so that no patterns can be discovered easily. Such a function is called a _**cryptographic hash function**_.
+
+Now, let's specify a goal as follows:
+
+Find a number that which, when appended to the end of the ledger page, produces an output from the cryptographic function that starts with X number of 0's. For example, we could set X = 30.
+
+INSERT CRYPTO HASH IMAGE HERE
+
+Now, given the properties of our hash function, the only reliable way to achieve the goal is via brute force, which requires time and electricity.
+
+In other words, it takes _**work**_ to accomplish the goal.
+
+Now, we return to our original question: what to do with the completed ledger page? Imagine that we "stamped" each page with something that the entire group agrees on that is based on the contents of the letter itself. Then, any change to the contents of the ledger would be blatantly obvious to everyone in the group. If we "stamped" every such ledger page, it would become effectively impossible to rewrite transaction history in favor of anyone.
+
+## Proof of Work
 
 # References/Sources
 
