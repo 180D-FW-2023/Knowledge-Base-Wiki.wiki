@@ -23,7 +23,7 @@ A significant portion of the signals that we encounter are not continuous but di
 
 ![](https://github.com/HaydenFriedman/180DA-WarmUp/blob/main/DFT%20V.jpg)
 
-
+_Figure 3 & 4: Discrete Fourier transform analysis formula and visualization of DFT on a discrete signal_
 
 
 ## The FFT and early applications
