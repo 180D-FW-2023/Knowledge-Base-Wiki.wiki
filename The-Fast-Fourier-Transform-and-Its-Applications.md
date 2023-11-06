@@ -35,6 +35,7 @@ The Fourier transform is named after French Mathematician Jean-Baptiste Joseph F
 
 _Figure 5: Diagram visually highlighting the recursive binary division of computations in a fast Fourier Transform_
 
+# Compression
 
 # References
 https://sites.northwestern.edu/elannesscohn/2019/07/30/developing-an-intuition-for-fourier-transforms/
