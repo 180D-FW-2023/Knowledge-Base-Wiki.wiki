@@ -1,16 +1,34 @@
 # Introduction
-Client-server architecture often has two components: clients and servers. It is a very common model in computer networking where there is a framework. Where there are networked applications and services, a proper architecture is necessary for smooth functioning.
+The architecture of client-server is a fundamental aspect of contemporary networking, which establishes distinct roles for clients that request resources and servers that provide them. This framework plays a crucial role in networked applications by facilitating the organized allocation of resources and efficient communication. Its ability to scale makes it easily adaptable for expansion, while its centralized control streamlines maintenance procedures and bolsters security measures. By supporting the diverse provision of services with reliability, this model serves as the foundation for the smooth operation of today's digital environment.
 
 # How Client-Server Architecture Is Formed and Its Users
-<img width="324" alt="Picture1" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/80bcac89-c4aa-46d4-accd-abcfd86d272b">
+<img width="778" alt="Picture1" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/80bcac89-c4aa-46d4-accd-abcfd86d272b">
 
 The figure above shows how a client-server architecture is formed. The client can be an end-user device or an application that requests services or resources from the server. Clients can vary from computers, phones, or software applications that are developed where they request servers for resources. Whereas a server is a more powerful software that can provide those services that the clients want. Servers are designed to be powerful and can handle multiple client requests and they can perform several tasks simultaneously, such as data storage, computation, or network management.
 
-There are also file servers that function to store and manage the files that are shared by clients over the internet. They are commonly used in enterprise file sharing and network-attached storage systems. There are also database servers that manage databases and handle data-related requests. These types of servers are important for applications that require storage of data and information, and the retrieval and editing of data such as e-commerce platforms or even social media company's servers. 
+There are also file servers that function to store and manage the files that are shared by clients over the internet. They are commonly used in enterprise file sharing and network-attached storage systems. There are also database servers that manage databases and handle data-related requests. These types of servers are important for applications that require storage of data and information, and the retrieval and editing of data such as e-commerce platforms or even social media companies' servers. 
 
 # Performance Enhancement Through Load Balancing and Scalability
 We look at load balancers that distribute incoming requests from the clients across various multiple server instances that can ensure a balanced utilization of resources which can lead to performance enhancements. Also, the horizontal scalability makes sure to add more server nodes to the system to handle increased load. There is also vertical scalability in a client-server model as it involves enhancing the capacity of existing servers by adding more resources like CPU, memory, or storage.
 
-# Key Characteristics of Client-Server Architecture
+# Key Characteristics
 There are some key characteristics in a client-server architecture such as the server having centralized control, meaning that one component can handle and is responsible for responding to other clients. Clients are decentralized and can be located anywhere but servers need a fixed space, or they need a database that can store information. Clients send requests to servers and the servers respond accordingly and allow the clients the necessary resources. This request-response model forms based on client-server communication.
 Servers are also designed to handle multiple client connections simultaneously, which allows multiple requests and multiple interactions with a single server. The client-server model can scale up by adding more clients or servers as much is needed.  It also allows the use of various hardware and software applications as clients such as HTTP, FTP, and more.
+
+# Model
+<img width="704" alt="Picture2" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/9eea43a9-6b1f-43db-b6af-cbedca21e8c6">
+
+The diagram above shows us the basis of the architecture model, and we can see how there are general-purpose servers that are connected with database servers where they extract information and data and then send it back to the clients. Some of the most common examples of a client-server architecture are web servers and email servers (Terra). The steps are, when we go into our web browser, and enter the webpage that we want to visit, the web browser then requests the DNS for an IP address for the web page. The DNS server looks for the requested IP and sends it to the browser that the person is trying to run. The browser creates an HTTP request, and the server sends the client the right information and data, and then the process is done repeatedly.
+
+# Security
+There is also ample security in a client-server architecture such as a secure interaction between the two requires authentication to ensure the identity of clients. The data that is transmitted between clients and servers is often encrypted to protect it from unauthorized access or hacking. The two security protocols that are used for encryption of the data that is being transferred are SSL and TLS.
+
+# Understanding Tiers
+There are tiers in a client-server architecture, whereas in a two-tier architecture, there is a client that interacts only and directly with a server where the client looks at the user interface and the server handles the data storage and processing. Similarly, in a three-tier client-server architecture, the software application is divided into three logical and physical computing tiers. It is also shown in the figure below. 
+
+<img width="684" alt="Picture3" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/8b0c863c-a31b-463a-bf98-9947967de9a1">
+
+# Drawbacks and Challenges
+We can also say that there are lots of drawbacks to a client-server architecture where servers can become a single point of failure, which means that if a server goes down or crashes, it can disrupt services for multiple clients. When the scale of the servers and clients is too big, they can be slow, there can be latency, and it can also consume high bandwidth. The more layers and tiers there are in the architecture, the more complex and challenging it becomes, not to mention the cost, which can also be high. 
+
+# Code to build a simple client-server:
