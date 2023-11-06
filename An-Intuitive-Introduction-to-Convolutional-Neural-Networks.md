@@ -137,7 +137,7 @@ test_loss, test_acc = model.evaluate(test_images,  test_labels, verbose=2)
 print(test_acc)
 
 ```
-To run the code above in a Python Notebook environment, you can click on the link to this `[Google Colab](https://colab.research.google.com/github/tensorflow/docs/blob/master/site/en/tutorials/images/cnn.ipynb)`.
+To run the code above in a Python Notebook environment, you can click on the link to this [Google Colab Notebook](https://colab.research.google.com/github/tensorflow/docs/blob/master/site/en/tutorials/images/cnn.ipynb). Alternatively, you can download it [here](https://storage.googleapis.com/tensorflow_docs/docs/site/en/tutorials/images/cnn.ipynb).
 
 Hopefully this has been a nice intro to Convolutional Neural Networks. Have fun!
 
