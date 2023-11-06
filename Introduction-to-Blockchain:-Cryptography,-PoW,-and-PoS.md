@@ -54,6 +54,21 @@ It recorded our transaction in its ledger. That's it.
 
 So, what if everyone agreed not to use the bank and maintain a ledger collectively? This may help solve the problem of a single point of failure, but does it come with its own challenges?
 
+As you may have guessed, it does come with its own challenges, a proposed solution to which is _**the blockchain**_.
+
+# How it Works
+
+Suppose a group of people decide that they are going to stop using the bank as a middleman and maintain a ledger of transactions themselves.
+
+In this scenario, we'll imagine that each person has their own ledger which they use to mark transactions. Now, whenever one member of the group wants to transfer funds to another, they will announce this action to the group. Then, each person in the group will add the transaction to their own ledger.
+
+Eventually, everyone will run out of of space on their ledger page to record transactions so they will need to begin a new one. But first, a critical question:
+
+_**What should everyone do with their current, filled page?**_
+
+The simplest solution is to have everyone file their page away in their own folder and continue on a new page for new transactions. However, this is clearly a horrible strategy: what if someone (or multiple people) sent fraudulent transactions to others?
+
+For example, what if Bob tells Jim that he sent Jim $100, but doesn't tell anyone else? In this scenario, Jim thinks he has $100 and Bob has $100 less than before, but everyone else in the group thinks nothing happened. 
 
 # References/Sources
 
