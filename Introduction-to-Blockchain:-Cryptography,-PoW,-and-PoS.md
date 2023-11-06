@@ -82,7 +82,7 @@ To prevent such schemes, we can use a powerful tool of math and computer science
 
 Specifically, what if we used a function that maps an arbitrary sized input to a fixed size binary string such that it is easy to compute the output given the input but computationally infeasible to determine which input produced the given output. Additionally, any change to the input, no matter how slight, must produce an unpredictable change in the output so that no patterns can be discovered easily. Such a function is called a _**cryptographic hash function**_.
 
-Now, let's specify a goal as follows:
+Now, let's specify a goal, denoted the hashing goal, as follows:
 
 Find a number that which, when appended to the end of the ledger page, produces an output from the cryptographic function that starts with X number of 0's. For example, we could set X = 30.
 
@@ -109,8 +109,58 @@ Now, if someone attempted to make a fraudulent transaction, once someone broadca
 ### More Problems
 
 There are still two looming problems:
-1. 
+1. How can we ensure nobody dominates the "stamp" finding process, thus enabling them to spread fraudulent transactions continuously?
+2. How can we ensure nobody tampers with previous ledgers?
 
+Let's address the first problem.
+
+Recall that the stamp finding process requires work. Since we know this means it requires time and electricity, we can break this down further in that the stamp finding process requires the following resources:
+1. Computational power (i.e. computer hardware)
+2. The energy required to run (1), so electricity
+
+Observe that in our scenario, the compute power is distributed among all the members of the group. Therefore, in order to continuously win the stamp finding race, one member's compute resources must repeatedly find such a stamp faster than all of the other member's resources combined.
+
+Clearly, with a large enough network of members, the resources of one member is incredibly unlikely to continuously outcompete everyone else's combined resources, and therefore will be unable to continuously broadcast false transactions and back them up with stamps. 
+
+Now let's address the second problem.
+
+We previously described that altering any transaction on a ledger requires recomputing a stamp so that the page will still solve the hashing problem. However, given enough time, clearly it is possible for a member to perform such a computation, thus changing the transactions in a page.
+
+How can we solve this problem (henceforth denoted the tamperable problem)?
+
+### Solving the Tamperable Problem
+
+An idea: order the pages in such a way as to make them all more tamper resistant.
+
+Take a page which we have filled and computed the stamp of. Now, take this hash output and prepend it to the next page. Now, when computing the stamp of this next page, the hash of the previous page will be taken into account. Therefore, any changes in one of the pages will ripple down the ordering and invalidate the following page stamps (since the contents of each page will have changed).
+
+![blockchain](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72483526/3a84fa2f-5aa1-4e1f-9d4b-0b6c84e4c83b)
+
+It follows that in order to tamper with any of the pages in our ordering, the tamperer will need to recompute the pages all the way to the current page.
+
+There is one addition to our high level protocol which, combined with our solution to the tamperable problem, will complete our solutions to problems we have discussed: each member of the group accepts _**the longest ordering of pages with stamps that they know of**_ as the true list of pages.
+
+Now, if one member wants to tamper with a previous transaction, they have to recompute the hash of all the pages in the ordering _**AND**_ be faster than the collective resources of everyone else to create the longest chain, a task which is effectively impossible.
+
+
+
+### A Note on Terminology
+<body>
+    <table>
+        <tr>
+            <th style="font-weight: bold;">Term We've been Using</th>
+            <th style="font-weight: bold;">Technical Term</th>
+        </tr>
+        <tr>
+            <td>Ledger Page</td>
+            <td>Block</td>
+        </tr>
+        <tr>
+            <td>Data 3</td>
+            <td>Data 4</td>
+        </tr>
+    </table>
+</body>
 
 # References/Sources
 
