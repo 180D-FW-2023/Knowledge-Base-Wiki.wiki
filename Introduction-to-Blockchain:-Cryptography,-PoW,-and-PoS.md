@@ -108,6 +108,8 @@ Now, if someone attempted to make a fraudulent transaction, once someone broadca
 
 ### More Problems
 
+There are still two looming problems:
+1. 
 
 
 # References/Sources
