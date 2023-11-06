@@ -12,4 +12,4 @@ As presented in the figure above, the Fourier Transform is an integral formula t
 
 ![](https://github.com/HaydenFriedman/180DA-WarmUp/blob/main/5bps_FFT.gif)
 
-_Figure 2: Visual representation of Fourier Transform for an elementary signal _
+_Figure 2: Visual representation of Fourier Transform for an elementary signal_
