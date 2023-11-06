@@ -68,7 +68,7 @@ While essential components in various electronic systems, current ADCs come with
 
 ## **Accuracy**
 
-Accuracy in ADCs refers to how closely the digital output represents the true analog input. Several factors can affect ADC accuracy. 
+Several factors can affect ADC accuracy:
 
 Resolution of an ADC is determined by the number of bits used in quantization. Higher resolution ADCs can represent signals more accurately but tend to be more expensive and power-hungry. Quantization error, also known as quantization noise, is inherent in the process of converting continuous analog signals into discrete digital values. It arises because the analog signal value must be rounded to the nearest quantization level. This error decreases as the number of bits (resolution) increases. Additionally, ADCs may exhibit non-linearity, where the digital output deviates from a straight line when compared to the true analog input signal. Non-linearity can result from imperfections in the electronic components and circuitry. ADCs also possess gain and offset errors: Gain error refers to inaccuracies in the scaling of the analog input signal, while offset error involves a DC shift in the output. These errors can impact the overall accuracy of the conversion. Finally, external noise and interference can corrupt the analog signal before it's converted into a digital format. Shielding, filtering, and careful design are essential to minimize these effects.
 
