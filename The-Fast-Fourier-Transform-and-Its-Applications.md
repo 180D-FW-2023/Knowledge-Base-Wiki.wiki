@@ -37,6 +37,7 @@ _Figure 5: Diagram visually highlighting the recursive binary division of comput
 
 # Compression
 
+The genesis of the fast Fourier transform occurred through the analysis of seismograph readings. However, the power of the FFT algorithm is ubiquitous in signal processing and is critical in a wide variety of applications. One such application is that of compression, specifically image compression. Much of the data stored on modern machines is derived from digital images. In their raw form, digital images are expensive in terms of their cost of memory storage, and the fast Fourier transform plays a pivotal role in reducing this burden. A given digital image can be decomposed into individual pixels, where each pixel represents a single sample point. A fast Fourier transform can then be applied to the collection of pixels, where the number of frequencies extracted from the image is equivalent to the total number of pixels. 
 # References
 https://sites.northwestern.edu/elannesscohn/2019/07/30/developing-an-intuition-for-fourier-transforms/
 https://www.iflscience.com/the-algorithm-that-almost-stopped-the-development-of-nuclear-weapons-67750
