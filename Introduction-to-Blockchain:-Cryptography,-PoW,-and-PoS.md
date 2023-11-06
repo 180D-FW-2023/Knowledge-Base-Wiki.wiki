@@ -32,7 +32,7 @@ Imagine you're at a bike store and you're about to buy a new bike for $1,000. Yo
 
 How did this transaction work? Your friend contacted the bank and requested the transfer. Then, the bank entered the transaction into their (probably digital) transaction database, giving you the money.
 
-INSERT BIKE STORE IMAGE HERE
+![Bike Money Request](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72483526/dbb6eb5c-285a-4088-bb69-9add330d2eea)
 
 Using this process, you and your friend are placing _**trust in the bank**_.
 Why is this a problem? The bank acts as a single point of failure:
