@@ -6,8 +6,10 @@ While we are most comfortable investigating information within the time domain, 
 
 ![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQg6T4XqoXISCyIqTwpsrZpAHHXPdfFsNcuGg&usqp=CAU)
 
-_Figure 1: Fourier Transform Analysis and Synthesis Equations_
+_Figure 1: Fourier Transform analysis and synthesis equations_
 
 As presented in the figure above, the Fourier Transform is an integral formula that determines the presence of frequencies in a signal by calculating their "weight" through a summation of the product of a complex exponential of the respective frequency and the signal of interest. In essence, the Fourier Transform converts information into a circular framework, which is achieved by the complex exponential component, and identifies the strength of specific frequencies by calculating their center of mass within the framework, a process executed by the integration. 
 
 ![](https://github.com/HaydenFriedman/180DA-WarmUp/blob/main/5bps_FFT.gif)
+
+_Figure 2: Visual representation of Fourier Transform for an elementary signal _
