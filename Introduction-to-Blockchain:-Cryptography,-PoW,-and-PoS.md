@@ -183,6 +183,8 @@ Don't have everyone compete to find the next stamp because it causes a massive a
 
 If everyone is in agreement, the page will be accepted as truth and the proposer and validators will be rewarded with currency. In this way, we eliminate the need for massive energy consumption while maintaining integrity of the system.
 
+![pos](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72483526/4485647d-25a3-403f-a3a1-60eb93d25729)
+
 Note that this is just a brief introduction to the staking mechanism and one should be aware that many variations exist.
 
 # Final Remarks
