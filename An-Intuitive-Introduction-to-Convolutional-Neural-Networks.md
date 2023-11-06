@@ -44,11 +44,15 @@ If an image has multiple channels, say a color RGB image, our 3x3 matrix would b
 Besides the Convolutional Layer, other types of layers are typically present in a CNN model. Let's now talk about them.
 ## The Max-pool layer
 The Max-pool layer takes a certain area - typically 2x2, and pools it together, taking the maximum value within that pool and outputting it. An example is shown below.
+
 ![Maxpool](https://production-media.paperswithcode.com/methods/MaxpoolSample2.png)
+
 Typically, the areas that are pooled together do not overlap. Rather, when the max-pool algorithm moves from one area to the next, it shifts over by 2 pixels instead of 1. Thus, we can say that it (commonly) has a stride of 2. In contrast, with the Convolutional layer a stride of 1 is common, though you can change it to whatever you like.
 
 Why exactly do we use max-pooling? The intuitive understanding is that it reduces the training parameters and thus the training cost, and the reduction in parameters also controls overfitting. In general, overfitting is when a model is trained too closely to its training set, generalizing poorly to test data. Ultimately, by overfitting, the model is able to tolerate distortions in the image. 
+
 ![Overfitting](https://www.mathworks.com/discovery/overfitting/_jcr_content/mainParsys/image.adapt.full.medium.svg/1686825007300.svg)
+
 Furthermore, by max-pooling, we are able to take out less important information, leaving the larger, more important values. This is an example of _downsampling_. By reducing computational intensity, reducing overfitting, and stripping out unnecessary detail, we are killing 3 birds with one stone.
 
 ## Fully Connected Layers
@@ -58,6 +62,7 @@ The fact that CNN layers process parts of an image at a time means that it is ab
 
 # Putting it all together
 Now that we have learned about the convolutional layer, max-pool layer and the reasoning behind having fully connected layers, we are able to put together a CNN deep learning model.  A typical architecture can be seen below:
+
 ![CNN Architecture](https://miro.medium.com/v2/resize:fit:1400/1*7_BCJFzekmPXmJQVRdDgwg.png)
 As you can see, a typical model consists of pairs of convolutional and max-pool layers, followed by some fully-connected layers and a softmax layer to classify probabilties in a 0-1 range. We now have a Convolutional Neural Network! 
 
@@ -65,12 +70,15 @@ As you can see, a typical model consists of pairs of convolutional and max-pool 
 CNNs have found varied applications within the world of technology. Here are some example of usage of CNNs, but this is by no means an exhaustive list.
 ## Autonomous Vehicles
 As an autonomous vehicle is driving on the road, it needs to be able to detect outside objects such as pedestrians, pets, other vehicles, buses, etc. By training a CNN on common features of those objects, such as headlights for cars and buses, bipedal motion for human pedestrians, colored for and four-legged motion for dogs, and more, a CNN is able to detect objects on the road and signal the autonomous vehicle to react accordingly.
+
 ![Autonomous Vehicle Object Detection](https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/blogs/22606/images/2eb44de-bc20-bead-638a-bbb7353d5_CNN_3.png)
 ## Medical Diagnosis
 CNNs can be trained on X-rays, MRIs, and other types of medical imaging to diagnose disease via detection of abnormalities. By training a CNN on images of brain tumors, for example, it is able to learn common features of brain tumors and detect them in future images. Thus, a convolutional neural network can be used for the noble purpose of saving lives.
+
 ![Brain Tumors](https://i.ibb.co/YjpWZ4X/download.png)
 ## Pose Detection
 CNNs can be used to detect human body postures as well. By training a model on different human features such as eyes, ears and hands, and mapping them all together, we can detect the posture that the human is making based on how the various features are in relation to one another. For example, if features associated with a head (e.g. eyes, nose, and mouth) are level to the hips, then it can be reasonably inferred that the human is bowing down or is hunched over.
+
 ![Pose Detection](https://editor.analyticsvidhya.com/uploads/96263posnet_keypoints.png)
 
 # Sample Code
