@@ -87,6 +87,7 @@ Now, let's specify a goal, denoted the hashing goal, as follows:
 Find a number that which, when appended to the end of the ledger page, produces an output from the cryptographic function that starts with X number of 0's. For example, we could set X = 30.
 
 ![cryptographic_hash](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72483526/131c8b97-ecb7-4aa8-9f80-ccc737710160)
+[4]
 
 Now, we return to our original question: what to do with the completed ledger page? Imagine that we "stamped" each page with something that the entire group agrees on that is based on the contents of the letter itself. Then, any change to the contents of the ledger would be blatantly obvious to everyone in the group. If we "stamped" every such ledger page, it would become effectively impossible to rewrite transaction history in favor of anyone. Perhaps we can use a cryptographic hash function to create such "stamps".
 
@@ -135,6 +136,7 @@ An idea: order the pages in such a way as to make them all more tamper resistant
 Take a page which we have filled and computed the stamp of. Now, take this hash output and prepend it to the next page. Now, when computing the stamp of this next page, the hash of the previous page will be taken into account. Therefore, any changes in one of the pages will ripple down the ordering and invalidate the following page stamps (since the contents of each page will have changed).
 
 ![blockchain](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72483526/3a84fa2f-5aa1-4e1f-9d4b-0b6c84e4c83b)
+[4]
 
 It follows that in order to tamper with any of the pages in our ordering, the tamperer will need to recompute the pages all the way to the current page.
 
@@ -167,6 +169,7 @@ In short, a tremendous amount.
 <p align="center">
 <img src="https://cdn.statcdn.com/Infographic/images/normal/18632.jpeg" alt="drawing" width="500"/>
 </p>
+[5]
 
 So, in conclusion, we may have solved the single point of failure problem, but in doing so, we consumed a massive amount of energy. Arguably, the amount of energy consumed outweighs the benefits of removing the middleman, one of the _**primary arguments against the use of Bitcoin**_.
 
@@ -195,4 +198,10 @@ Please not that the author does not endorse cryptocurrencies or its related comp
 [1] https://static.vecteezy.com/system/resources/previews/008/822/064/non_2x/3d-design-bitcoin-cryptocurrency-white-background-free-png.png
 [2] https://cryptologos.cc/logos/ethereum-eth-logo.png
 [3] https://cdn-icons-png.flaticon.com/512/2091/2091665.png
+[4] https://www.youtube.com/watch?v=bBC-nXj3Ng4
+[5] https://cdn.statcdn.com/Infographic/images/normal/18632.jpeg
 
+
+Ideas from:
+[A] https://www.youtube.com/watch?v=M3EFi_POhps
+[B] https://www.youtube.com/@3blue1brown
