@@ -72,7 +72,7 @@ The simplest solution is to have everyone file their page away in their own fold
 
 For example, what if Bob tells Jim that he sent Jim $100, but doesn't tell anyone else? In this scenario, Jim thinks he has $100 and Bob has $100 less than before, but everyone else in the group thinks nothing happened.
 
-INSERT LYING IN A GROUP IMAGE HERE
+![Lying in a Group](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72483526/de3cbb61-98e7-4897-8566-01f971c68075)
 
 Now, how can we prevent such schemes from occurring?
 
@@ -86,7 +86,7 @@ Now, let's specify a goal as follows:
 
 Find a number that which, when appended to the end of the ledger page, produces an output from the cryptographic function that starts with X number of 0's. For example, we could set X = 30.
 
-INSERT CRYPTO HASH IMAGE HERE
+![cryptographic_hash](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72483526/131c8b97-ecb7-4aa8-9f80-ccc737710160)
 
 Now, we return to our original question: what to do with the completed ledger page? Imagine that we "stamped" each page with something that the entire group agrees on that is based on the contents of the letter itself. Then, any change to the contents of the ledger would be blatantly obvious to everyone in the group. If we "stamped" every such ledger page, it would become effectively impossible to rewrite transaction history in favor of anyone. Perhaps we can use a cryptographic hash function to create such "stamps".
 
