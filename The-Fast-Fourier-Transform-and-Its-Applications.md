@@ -29,3 +29,11 @@ The discrete Fourier transform in Figure 3 closely resembles the continuous form
 
 ## The FFT and early applications
 The Fourier transform is named after French Mathematician Jean-Baptiste Joseph Fourier, who devised the key insight of translating functions into expanded trigonometric series through the study of the propagation of heat through solid bodies. The significance of Fourier's insight bloomed as tools for signal processing became more sophisticated. The watershed moment for the Fourier Transform occurred in 1965 when the world's circumstances necessitated the creation of a more efficient algorithm, ultimately resulting in the creation of the Fast Fourier Transform. Post World War II, nations overzealously entered a nuclear arms race and quickly thereafter strived to ban atomic bomb tests. The greatest challenge faced by the world's leading scientists was discovering whether nuclear weapons were being detonated underground. This information could be derived from seismograph readings through a Fourier transform; the frequency profile extracted from a detonation could discriminate it from other seismic activity and provide information such as the testing depth and the explosion power. However, the number of computations required to complete the traditional transformation was much too intense for the technology at the time and would take years to complete. 
+
+
+
+# References
+https://sites.northwestern.edu/elannesscohn/2019/07/30/developing-an-intuition-for-fourier-transforms/
+https://www.iflscience.com/the-algorithm-that-almost-stopped-the-development-of-nuclear-weapons-67750
+https://www.cs.cmu.edu/afs/andrew/scs/cs/15-463/2001/pub/www/notes/fourier/fourier.pdf
+https://lpsa.swarthmore.edu/Fourier/Xforms/FXformIntro.html
