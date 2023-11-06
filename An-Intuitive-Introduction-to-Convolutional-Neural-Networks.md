@@ -22,7 +22,7 @@ CNNs can be set up to extract lower level features, mid-level features, and high
 
 ![Challenges](https://cs231n.github.io/assets/challenges.jpeg)
 
-# Learning Features
+# Learning Features with Convolutional Layers
 
 If you are familiar with Fully Connected Neural Networks, you may know that between different layers of such a network, the matrix that multiplies from one layer to the next is equal to the dimensions of the sizes of the two layers (e.g. if each data point in layer 1 had 10 variables and each data point in layer 2 had 15 variables, then the matrix connecting them is of size 10x15, which is equivalent to 150 trainable parameters). This does not scale well with larger images; furthermore, the fact that all parts of an image are used as input to the next layer means that there is no spatial information processed.
 
