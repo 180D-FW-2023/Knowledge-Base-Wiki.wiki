@@ -15,8 +15,18 @@ In a closed loop control system, the output: _y(t)_ is fed through the sensor to
 With this in mind, we have the prerequisite background to begin exploring PID Controllers.
 
 # PID Controllers
+For our discussion on PID controllers, let us use the following controls diagram as the centerpiece of our following discussion:
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/86886275/28c61834-5fca-470f-83ff-81a674e09eb6)
+
+The output of a PID controller  
 
 References:
 
-1. https://www.electronics-tutorials.ws/systems/closed-loop-system.html
-2.https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/11%3A_Control_Architectures/11.01%3A_Feedback_control-_What_is_it%3F_When_useful%3F_When_not%3F_Common_usage.
+1. 
+https://www.electronics-tutorials.ws/systems/closed-loop-system.html
+
+2. https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/11%3A_Control_Architectures/11.01%3A_Feedback_control-_What_is_it%3F_When_useful%3F_When_not%3F_Common_usage.
+
+3. 
+https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=ControlPID
