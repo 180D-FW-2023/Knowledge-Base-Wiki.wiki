@@ -55,7 +55,7 @@ The purpose of the integral term then is to minimize our steady state error. We 
 ## Derivative Term
 Our derivative term is equal to:
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/86886275/32194752-8270-49e6-bd9e-af61410b8a5a)
-\[I(t) = \int_{0}^{t} e(\tau) \, d\tau \]   
+\[I(t) = \int_{0}^{t} e(\tau) \, d\tau\]   
 
 References:
 
