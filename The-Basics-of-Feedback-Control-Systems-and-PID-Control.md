@@ -45,7 +45,17 @@ And so, our proportional term is written as: Kp*e(t)
 When choosing a value for Kp, the goal is to have enough error correction such that a closer-to-desired outcome is achieved, without having it too high so as to avoid dealing with potential overshoot corrections. 
 
 ## Integral Term
+For our integral term, it is equal to:
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/86886275/09763cc6-f8b4-4873-ae1a-c1a693fb7048)
  
+It is important to note that it is proportional not only to the magnitude of previous error values, but also to the duration of error (since we are integrating from the start of our process up to the current moment in our process). When we compute our integral, it gives us our steady-state error, which is an error that in an ideal scenario should not exist. We can think of our steady state error as an error that still exists even after our system has settled, it's like a constant offset that prevents our system from settling to the desired value. And so, this accumulated error is multiplied by _Ki_, our integral gain, and then it is added to the output of our controller.
+
+The purpose of the integral term then is to minimize our steady state error. We will not reach our desired outcome perfectly, but the goal of the integral term is to minimize this error, not to get rid of it totally and completely, which would be unrealistic and unattainable. 
+
+## Derivative Term
+Our derivative term is equal to:
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/86886275/32194752-8270-49e6-bd9e-af61410b8a5a)
+   
 
 References:
 
