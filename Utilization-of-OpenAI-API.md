@@ -1,1 +1,2 @@
 # Introduction
+Most people know that the OpenAI ChatGPT is one of the most innovative, helpful assistant that has been released in the recent year, being popularized as an intelligent tool and an AI companion. However, there is much more that could be done by using the API, which can not only generate text, but also convert speech to text, generate images, process image inputs, and more. An API is a service essentially allows a user to use programs from a third party, where the user requests and the API responds. 
