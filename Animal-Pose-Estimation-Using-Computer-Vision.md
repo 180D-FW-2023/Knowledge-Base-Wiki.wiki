@@ -118,20 +118,12 @@ cv2_imshow(rgb_annotated_image)
 ```
 
 # Reference
-"Attention Is All You Need" by Vaswani et al. in 2017.
-
-AP-10K: A Benchmark for Animal Pose Estimation in the Wild by Yu et al. in 2021
-
-https://machinelearningmastery.com/the-transformer-model/ 
-
-https://supervisely.com/blog/animal-pose-estimation/ 
-
-https://supervisely.com/blog/vitpose-state-of-the-art-pose-estimation-model-in-supervisely/ 
-
-https://supervisely.com/blog/train-yolov8-on-custom-data-no-code/ 
-
-https://learnopencv.com/yolov7-pose-vs-mediapipe-in-human-pose-estimation/ 
-
-https://www.youtube.com/watch?v=kb03ufEkOdA 
-
-https://developers.google.com/mediapipe/solutions/vision/pose_landmarker/python
+1. "Attention Is All You Need" by Vaswani et al. in 2017.
+2. AP-10K: A Benchmark for Animal Pose Estimation in the Wild by Yu et al. in 2021
+3. https://machinelearningmastery.com/the-transformer-model/ 
+4. https://supervisely.com/blog/animal-pose-estimation/ 
+5. https://supervisely.com/blog/vitpose-state-of-the-art-pose-estimation-model-in-supervisely/ 
+6. https://supervisely.com/blog/train-yolov8-on-custom-data-no-code/ 
+7. https://learnopencv.com/yolov7-pose-vs-mediapipe-in-human-pose-estimation/ 
+8. https://www.youtube.com/watch?v=kb03ufEkOdA 
+9. https://developers.google.com/mediapipe/solutions/vision/pose_landmarker/python
