@@ -98,7 +98,7 @@ _Figure 12: FFT of an AM modulated signal on an oscilloscope
 The fast Fourier transform is often regarded as the most important algorithm ever invented; the ingenuity of its derivation combined with its utility has granted it the status of an irreplaceable staple in applied sciences. The algorithm's application spans countless fields of interest and continues to spearhead proposed solutions to complicated engineering problems. It would be nearly impossible to traverse the modern world without encountering a piece of technology harnessing the fast Fourier Transform, which inextricably ties its importance to humanity's natural dependence on sensory input and guarantees it eternal relevance.  
  
 # References
-
+Word Count: 2,245
 
 [1]. https://sites.northwestern.edu/elannesscohn/2019/07/30/developing-an-intuition-for-fourier-transforms/
 
