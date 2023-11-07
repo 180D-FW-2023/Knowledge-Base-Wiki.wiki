@@ -62,8 +62,17 @@ Naturally, a desirable goal for a system engineer is discovering a method to app
 
 <img width="1023" alt="Screen Shot 2023-11-06 at 7 37 16 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/92016349/88832eec-267d-48ee-b7f6-22b3018924ff">
 
-
+The FFT 
 _Figure 8: Reconstruction of an image using different threshold values for the IFFT_
+
+Utilizing this hyper-efficient modification of the FFT, technology such as Medical Imaging systems can be improved and accelerate treatment and diagnosis in the health sector. In the medical field, it is critical to possess detailed images of patients in order to successfully perform surgeries and other operations, though the sheer number of recorded images warrants the use of compression. Along with the IWD algorithm previously discussed, biomedical engineers propose additional stages to the traditional compression process in order to refine medical imaging. The main proposal is the implementation of Entropy encoding or Huffman encoding to achieve near-lossless compression. This encoding revolves around the concept of identifying patterns within a data set and assigning varying weights to these patterns based on how frequently they occur. Integrating this technique with the FFT and hardware such as FPGAs enables healthcare workers to efficiently process and analyze Medical Images. 
+
+
+<img width="505" alt="Screen Shot 2023-11-06 at 8 22 54 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/92016349/a9ee2644-83f6-46c4-96d1-e36f0d7418bb">
+
+
+_Figure 9: PET scan realized through an involved FFT procedure_
+
 # References
 
 
