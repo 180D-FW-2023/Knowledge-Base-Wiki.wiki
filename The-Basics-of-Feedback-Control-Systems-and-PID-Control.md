@@ -55,7 +55,11 @@ The purpose of the integral term then is to minimize our steady state error. We 
 ## Derivative Term
 Our derivative term is equal to:
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/86886275/32194752-8270-49e6-bd9e-af61410b8a5a)
-\[I(t) = \int_{0}^{t} e(\tau) \, d\tau\]   
+
+We calculate this term by taking the derivative of the instantaneous error, and then multiplying that derivative by our derivative gain, _Kd_. The derivative term is predictive by nature (utilizes the rate of change as its core deterministic value) and so we can think of it as a term that predicts the behavior of our system and attempts to stabilize it. For example, our derivative term can be used to minimize the overshoot of our system, as it can detect that there is a potentially large rate of change for our error, and reduce the incoming intensity of that change accordingly, and prevent hyper-intense overcorrection. 
+
+# Conclusion
+And so, this gives us an understanding of PID control and the behavior of each term within this controller. We can now associate the proportional term with current error, the integral term with past error/cumulative error, and our derivative term with the rate of change of error. So, we see that all the individual terms of this PID controller work in tandem to provide us with a feedback based controller that results in our control system outputting a stable output that is close to our desired output (assuming we have selected our gain terms appropriately). 
 
 References:
 
