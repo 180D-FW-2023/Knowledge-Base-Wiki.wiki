@@ -15,18 +15,44 @@ In a closed loop control system, the output: _y(t)_ is fed through the sensor to
 With this in mind, we have the prerequisite background to begin exploring PID Controllers.
 
 # PID Controllers
-For our discussion on PID controllers, let us use the following controls diagram as the centerpiece of our following discussion:
+Before we discuss how a PID controller actually works, it would make sense to give more background information so that it is clear as to why we would need to learn about a PID controller in the first place.
 
-![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/86886275/28c61834-5fca-470f-83ff-81a674e09eb6)
+## Background
+A PID controller is a control loop feedback mechanism which is widely used in industrial control systems. It is the most commonly used control algorithm in industry, which can be attributed to its great performance as well as its approachable functionality, which makes it not too difficult for engineers to operate. 
 
-The output of a PID controller  
+So, because the PID controller is so widely used, and incredibly common in countless practical applications, it would make sense to dedicate a good portion of this wiki post to understanding this particular control algorithm, so that we have a certain familiarity should we come across one. 
+
+## Core Functionality
+A PID controller utilizes a closed feedback loop structure, and so it still calculates an error as _e(t)_ = _r(t)_ - _y(t)_. Similarly to a regular closed loop control system, the goal and ultimate function of the controller is to minimize the error. 
+ 
+Let us use the following controls diagram as the centerpiece of our following discussion:
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/86886275/cca4df2a-321c-47b4-8a65-53ef455cb5e9)
+
+Assuming the controller in the above diagram is a PID controller, the output of a PID controller for the above diagram would be:
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/86886275/a810087a-2242-4f54-94d4-70deda12e764)
+
+From this equation and the above diagram we can gleam the meaning of the acronym PID, it is proportional, integral, and derivative.
+
+To deconstruct and understand this equation and diagram, it would be helpful to investigate the PID controller one term at a time, and so that is exactly what we will do.
+
+## Proportional Term   
+In essence, the proportional term is related to the current, real-time error value of our system. It doesn't take previous or potential future error values into account. So if our error is large at a particular instant in time, the output of our proportional term will also be large. For the proportional term, the real-time error is multiplied by Kp, which we call the proportional gain. This gain is responsible for determining how heavily our present error is weighted relative to our past error and potential future error, as the proportional gain simply changes the scaling of our present error. 
+
+And so, our proportional term is written as: Kp*e(t) 
+
+When choosing a value for Kp, the goal is to have enough error correction such that a closer-to-desired outcome is achieved, without having it too high so as to avoid dealing with potential overshoot corrections. 
+
+## Integral Term
+ 
 
 References:
 
-1. 
-https://www.electronics-tutorials.ws/systems/closed-loop-system.html
+1. https://www.electronics-tutorials.ws/systems/closed-loop-system.html
 
 2. https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/11%3A_Control_Architectures/11.01%3A_Feedback_control-_What_is_it%3F_When_useful%3F_When_not%3F_Common_usage.
 
-3. 
-https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=ControlPID
+3. https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=ControlPID
+
+4. https://medium.com/autonomous-robotics/pid-control-85596db59f35
