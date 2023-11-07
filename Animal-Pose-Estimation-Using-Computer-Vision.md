@@ -9,12 +9,21 @@ Sample Code
 # Overview of Animal Pose Estimation 
 Pose estimation is one of the computer vision techniques that aims for detection and identification of spatial position and pose of objects. It is achieved by identifying body joints or body parts in a captured image frame. Unlike object recognition, it produces a skeleton animation and provides precise coordinates of the object rather than the bounding box. Some of the main types of pose estimation such as human pose estimation and object pose estimation. Human pose estimation is used in many virtual reality and human-computer interaction technologies. 
 
+<img width="631" alt="Screen Shot 2023-11-06 at 11 06 39 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/a56c0f9a-7592-4340-914e-dabef33f14a5">
+
 Animal pose estimation is an emerging area derived from human pose estimation. It imposes challenges to researchers as there is a wide variety of animal types, each characterized by its own distinct body size and skeleton. However, the development of this technique on animals benefits humans as it provides aid to agriculture, animal research, and animal health improvements by monitoring and analyzing animal behaviors. Machine Learning researchers have been actively developing it by establishing animal pose dataset as well as fine tuning technology tailored for specific animals.
+
+<img width="631" alt="Screen Shot 2023-11-06 at 11 06 49 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/f26c863b-cc62-425c-9990-dfd9d292cabc">
 
 # Fundamental Technology Behind Pose Recognition: Transformer and Vision Transformer(Vit)
 The deep learning architect transformer was developed for Natural Language Processing(NLP). It is a semi-supervised learning technique, and it works by transforming one sequence into another. It takes input as sequences of tokens and uses an encoder to predict the next sequence. Through iterating in encoder layers, it passes down the predicted sequence to the next layers. and a decoder will generate an output. Noticeably, since it uses an attention mechanism that draws global dependencies between input and output rather than sequential, it can run multiple sequences in parallel, which also improves scalability.
 
+<img width="340" alt="Screen Shot 2023-11-06 at 11 07 20 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/08c87008-2f80-4e60-8164-9c0f0f96bbe5">
+
+
 Now it is also widely used for computer vision.  Specifically ViT, a vision transformer, is used for most pose estimation techniques. For image processing, it splits an image into fixed-size patches and feeds the resulting sequence of vectors to a standard transformer encoder. It also adds a “classification token” to complete any classification process. 
+
+<img width="426" alt="Screen Shot 2023-11-06 at 11 07 28 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/b40b7f1e-9eab-4968-b1b7-bb310a313c4e">
 
 # Utilize Existing Tools for Animal Pose Estimation
 ## Dataset
@@ -32,7 +41,13 @@ Most animal pose estimations are developed based on human pose estimation. Some 
 
 VitPose extends the capacity of plain vision transformers. It incorporates a streamlined decoder, which balances inference speed and performance. YOLOv8 is an updated version of YOLO, and it can take the result of VitPose and fine tune it with animal-specific dataset such as the Stanford Dogs Dataset.
 
+<img width="615" alt="Screen Shot 2023-11-06 at 11 07 43 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/1f765ce4-1f4a-4d5b-882d-2e7bdebda543">
+
+
+
 The Animal Body Pose API by Apple Vision supported in iOS17 and macOS Sonoma. Apple Vision identifies 19 body joints for humans and 25 for animals. It is a complete API that is able to identify animal types and animal pose. It also identifies groups of body parts.
+
+<img width="355" alt="Screen Shot 2023-11-06 at 11 07 54 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/74286f3e-869a-4caf-be7e-dcae73ad68a5">
 
 # Sample Code
 ## YOLOv7
@@ -63,6 +78,7 @@ python pose-estimate.py --source 0 --view-img
 #For External Camera
 python pose-estimate.py --source 1 --view-img
 ```
+<img width="621" alt="Screen Shot 2023-11-06 at 11 08 15 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/e0dea31c-7c78-4147-8535-5a6797df936f">
 
 ## Mediapipe
 ```
@@ -108,12 +124,20 @@ cv2_imshow(rgb_annotated_image)
 ```
 
 # Reference
-https://machinelearningmastery.com/the-transformer-model/ 
-https://supervisely.com/blog/animal-pose-estimation/ 
-https://supervisely.com/blog/vitpose-state-of-the-art-pose-estimation-model-in-supervisely/ 
-https://supervisely.com/blog/train-yolov8-on-custom-data-no-code/ 
-https://learnopencv.com/yolov7-pose-vs-mediapipe-in-human-pose-estimation/ 
-https://www.youtube.com/watch?v=kb03ufEkOdA 
-https://developers.google.com/mediapipe/solutions/vision/pose_landmarker/python
 "Attention Is All You Need" by Vaswani et al. in 2017.
+
 AP-10K: A Benchmark for Animal Pose Estimation in the Wild by Yu et al. in 2021
+
+https://machinelearningmastery.com/the-transformer-model/ 
+
+https://supervisely.com/blog/animal-pose-estimation/ 
+
+https://supervisely.com/blog/vitpose-state-of-the-art-pose-estimation-model-in-supervisely/ 
+
+https://supervisely.com/blog/train-yolov8-on-custom-data-no-code/ 
+
+https://learnopencv.com/yolov7-pose-vs-mediapipe-in-human-pose-estimation/ 
+
+https://www.youtube.com/watch?v=kb03ufEkOdA 
+
+https://developers.google.com/mediapipe/solutions/vision/pose_landmarker/python
