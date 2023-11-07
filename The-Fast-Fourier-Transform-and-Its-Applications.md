@@ -2,7 +2,7 @@
 Our existence in this universe is entirely governed by the reception of stimuli; Whether it be the shade of a certain color, a musical note, or the vibration from a passing car our experiences and perception rest on sensory input. Thus, the study of signal processing, a field concerned with analyzing any function that delivers information, is an indispensable and uniquely important aspect of Electrical Engineering. The extent to which signal processing applies to the operation of everyday life in the modern world has garnered it the status as the crown jewel of engineering; within this field, the single most crucial concept is the Fast Fourier transform algorithm. 
 # The FFT and Its History 
 ## The Fourier Transform
-While we are most comfortable investigating information within the time domain, it is possible and extraordinarily important to perform our analysis through the lens of the frequency domain. Rather than characterizing a signal through its temporal behavior, a signal can be decomposed into a collection of independent sine and cosine functions. In particular, we can leverage complex exponentials, which are equivalent to the superposition of a real cosine and imaginary sine wave by Euler's identity, as a basis to convert mathematical computations into the realm of frequencies. The Fourier Transform is the primary tool utilized to carry out this conversion.
+While we are most comfortable investigating information within the time domain, it is possible and extremely useful to perform our analysis through the lens of the frequency domain. Rather than characterizing a signal through its temporal behavior, a signal can be decomposed into a collection of independent sine and cosine functions. In particular, we can leverage complex exponentials, which are equivalent to the superposition of a real cosine and imaginary sine wave by Euler's identity, as a basis to convert mathematical computations into the realm of frequencies. The Fourier Transform is the primary tool utilized to carry out this conversion.
 
 
 ![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQg6T4XqoXISCyIqTwpsrZpAHHXPdfFsNcuGg&usqp=CAU)
@@ -92,21 +92,34 @@ In continuation to the radio frequency application discussed above, the FFT is a
 
 <img width="799" alt="Screen Shot 2023-11-07 at 12 35 33 AM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/92016349/d0b70296-7268-415a-9d77-f3875a6feb97">
 
-_Figure 12: FFT of an AM modulated signal on an oscilloscope_
+_Figure 12: FFT of an AM modulated signal on an oscilloscope
 
+# Conclusion
+The fast Fourier transform is often regarded as the most important algorithm ever invented; the ingenuity of its derivation combined with its utility has granted it the status of an irreplaceable staple in applied sciences. The algorithm's application spans countless fields of interest and continues to spearhead proposed solutions to complicated engineering problems. It would be nearly impossible to traverse the modern world without encountering a piece of technology harnessing the fast Fourier Transform, which inextricably ties its importance to humanity's natural dependence on sensory input and guarantees it eternal relevance.  
  
 # References
 
 
-https://sites.northwestern.edu/elannesscohn/2019/07/30/developing-an-intuition-for-fourier-transforms/
-https://www.iflscience.com/the-algorithm-that-almost-stopped-the-development-of-nuclear-weapons-67750
-https://www.cs.cmu.edu/afs/andrew/scs/cs/15-463/2001/pub/www/notes/fourier/fourier.pdf
-https://lpsa.swarthmore.edu/Fourier/Xforms/FXformIntro.html
-https://databookuw.com/databook.pdf
-https://www.dspguide.com/ch27/6.htm
-https://www.ripublication.com/ijaer18/ijaerv13n6_54.pdf
-https://hicraigchen.medium.com/digital-image-processing-using-fourier-transform-in-python-bcb49424fd82
-https://resources.pcb.cadence.com/blog/2023-fast-fourier-transform-fundamentals
-https://www.jsr.org/hs/index.php/path/article/download/1467/706/8164
-https://resources.pcb.cadence.com/blog/2023-fast-fourier-transform-fundamentals
-https://www.siglenteu.com/application-note/measuring-the-modulation-index-of-an-am-signal-using-an-fft/
+[1]. https://sites.northwestern.edu/elannesscohn/2019/07/30/developing-an-intuition-for-fourier-transforms/
+
+[2]. https://www.iflscience.com/the-algorithm-that-almost-stopped-the-development-of-nuclear-weapons-67750
+
+[3]. https://www.cs.cmu.edu/afs/andrew/scs/cs/15-463/2001/pub/www/notes/fourier/fourier.pdf
+
+[4]. https://lpsa.swarthmore.edu/Fourier/Xforms/FXformIntro.html
+
+[5]. https://databookuw.com/databook.pdf
+
+[6]. https://www.dspguide.com/ch27/6.htm
+
+[7]. https://www.ripublication.com/ijaer18/ijaerv13n6_54.pdf
+
+[8]. https://hicraigchen.medium.com/digital-image-processing-using-fourier-transform-in-python-bcb49424fd82
+
+[9]. https://resources.pcb.cadence.com/blog/2023-fast-fourier-transform-fundamentals
+
+[10]. https://www.jsr.org/hs/index.php/path/article/download/1467/706/8164
+
+[11]. https://resources.pcb.cadence.com/blog/2023-fast-fourier-transform-fundamentals
+
+[12]. https://www.siglenteu.com/application-note/measuring-the-modulation-index-of-an-am-signal-using-an-fft/
