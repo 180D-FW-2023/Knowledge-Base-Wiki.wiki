@@ -1,4 +1,3 @@
-## Nick Brandis
 # Developing an Understanding of the Ethereum Network
 
 In this article, we will begin with an overview of the blockchain data structure, introduce Bitcoin and the Proof of Work mechanism, and talk about Ethereum and how it is different from Bitcoin.
@@ -107,6 +106,8 @@ In conclusion, Ethereum is a decentralized blockchain-based system that provides
 [4]: https://www.asynclabs.co/blog/blockchain-development/proof-of-work-what-it-is-and-how-does-it-work/ 
 [5]: https://michaelnielsen.org/ddi/how-the-bitcoin-protocol-actually-works/ 
 [6]: https://www.researchgate.net/publication/366170214_Fundraising_Tracking_System_Using_Blockchain 
+
+Author: Nick Brandis
  
 Sources:
 
