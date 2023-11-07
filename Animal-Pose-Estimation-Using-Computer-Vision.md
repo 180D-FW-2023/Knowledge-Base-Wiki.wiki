@@ -35,10 +35,12 @@ VitPose extends the capacity of plain vision transformers. It incorporates a str
 The Animal Body Pose API by Apple Vision supported in iOS17 and macOS Sonoma. Apple Vision identifies 19 body joints for humans and 25 for animals. It is a complete API that is able to identify animal types and animal pose. It also identifies groups of body parts.
 
 # Sample Code
+## YOLOv7
 `git clone https://github.com/RizwanMunawar/yolov7-pose-estimation.git
 `
 
-`python pose-estimate.py
+```
+python pose-estimate.py
 
 #if you want to change source file
 python pose-estimate.py --source "your custom video.mp4"
@@ -59,9 +61,59 @@ python pose-estimate.py --source "your IP Camera Stream URL" --device 0 --view-i
 python pose-estimate.py --source 0 --view-img
 
 #For External Camera
-python pose-estimate.py --source 1 --view-img`
+python pose-estimate.py --source 1 --view-img
+```
 
+## Mediapipe
+```
+!pip install -q mediapipe==0.10.0
 
+!wget -q -O efficientdet.tflite -q https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite
 
+# Download test image
+!wget -q -O image.jpg https://storage.googleapis.com/mediapipe-tasks/object_detector/cat_and_dog.jpg
 
+IMAGE_FILE = 'image.jpg'
 
+import cv2
+from google.colab.patches import cv2_imshow
+
+img = cv2.imread(IMAGE_FILE)
+cv2_imshow(img)
+
+# Running inference and visualizing the results
+# STEP 1: Import the necessary modules.
+import numpy as np
+import mediapipe as mp
+from mediapipe.tasks import python
+from mediapipe.tasks.python import vision
+
+# STEP 2: Create an ObjectDetector object.
+base_options = python.BaseOptions(model_asset_path='efficientdet.tflite')
+options = vision.ObjectDetectorOptions(base_options=base_options,
+                                       score_threshold=0.5)
+detector = vision.ObjectDetector.create_from_options(options)
+
+# STEP 3: Load the input image.
+image = mp.Image.create_from_file(IMAGE_FILE)
+
+# STEP 4: Detect objects in the input image.
+detection_result = detector.detect(image)
+
+# STEP 5: Process the detection result. In this case, visualize it.
+image_copy = np.copy(image.numpy_view())
+annotated_image = visualize(image_copy, detection_result)
+rgb_annotated_image = cv2.cvtColor(annotated_image, cv2.COLOR_BGR2RGB)
+cv2_imshow(rgb_annotated_image)
+```
+
+#References
+https://machinelearningmastery.com/the-transformer-model/ 
+https://supervisely.com/blog/animal-pose-estimation/ 
+https://supervisely.com/blog/vitpose-state-of-the-art-pose-estimation-model-in-supervisely/ 
+https://supervisely.com/blog/train-yolov8-on-custom-data-no-code/ 
+https://learnopencv.com/yolov7-pose-vs-mediapipe-in-human-pose-estimation/ 
+https://www.youtube.com/watch?v=kb03ufEkOdA 
+https://developers.google.com/mediapipe/solutions/vision/pose_landmarker/python
+"Attention Is All You Need" by Vaswani et al. in 2017.
+AP-10K: A Benchmark for Animal Pose Estimation in the Wild by Yu et al. in 2021
