@@ -1,11 +1,5 @@
 This Wiki page aims to provide an overview of animal pose estimation technology, including its fundamental principles, existing tools and resources, and sample code on how to develop fine tune estimation for animals.
 
-# Table of Contents
-Overview of Animal Pose Estimation 
-Fundamental Technologies Behind Pose recognition
-Utilize Existing Tools for Animal Pose Estimation
-Sample Code
-
 # Overview of Animal Pose Estimation 
 Pose estimation is one of the computer vision techniques that aims for detection and identification of spatial position and pose of objects. It is achieved by identifying body joints or body parts in a captured image frame. Unlike object recognition, it produces a skeleton animation and provides precise coordinates of the object rather than the bounding box. Some of the main types of pose estimation such as human pose estimation and object pose estimation. Human pose estimation is used in many virtual reality and human-computer interaction technologies. 
 
