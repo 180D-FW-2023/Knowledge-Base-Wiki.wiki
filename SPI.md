@@ -79,8 +79,9 @@ Despite the advantages, there will always be disadvantages. The first is that it
 Through its powerful capabilities, SPI has become a strong communication method to interface devices together, most commonly microcontrollers with other sensors. It has numerous advantages that make it a top candidate for being included in personal projects to bolster the strength and speed of your system. 
 
 # References
-<p>
-[1] https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/all <br>
-[2] https://www.circuitbasics.com/basics-of-the-spi-communication-protocol/ <br>
+
+[1] https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/all
+
+[2] https://www.circuitbasics.com/basics-of-the-spi-communication-protocol/
+
 [3] https://www.techtarget.com/whatis/definition/serial-peripheral-interface-SPI
-</p>
