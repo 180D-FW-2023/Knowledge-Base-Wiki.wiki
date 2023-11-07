@@ -2,7 +2,7 @@
 
 **Hongchang Kuang**
 
-**Word count: 2196 (including Latex formula and HTML code)**
+**Word count: 2296 (including Latex formula and HTML code)**
 
 ## Introduction
 In recent decades, as technology advancing and social ethics system maturing, a
@@ -13,7 +13,7 @@ progress that facilitates brain mapping, the most sanguine of them comparing the
 growing ability to tremendous advances that led to the unimaginable success of 
 the BMI projects. Companies like NeuralLink and Paradromics, as well as government
 agency have invested on the projects to test the possibilities and work on the
-real world applications. This articles briefly introduces one of the prevailing 
+real world applications [1]. This articles briefly introduces one of the prevailing 
 technology in BMI: the application of Kalman filter in neural signal decoding, 
 discussing its advantages and potential improvements.
 
@@ -46,7 +46,7 @@ planning future actions and the control of movement.
 
 <p align="middle">
 Source: Principles of Neural Science, Fourth Edition. Eric R. Kandel, James H. Schwartz, 
-Thomas M. Jessell
+Thomas M. Jessell [2]
 </p>
 
 ### Neurons
@@ -67,7 +67,7 @@ like the following:
 
 <p align="middle">
 Source: Principles of Neural Science, Fourth Edition. Eric R. Kandel, James H. Schwartz, 
-Thomas M. Jessell
+Thomas M. Jessell [2]
 </p>
 
 ### Neural Signal (Action Potential)
@@ -89,7 +89,7 @@ of action potentials per unit time.
 
 <p align="middle">
 Source: Principles of Neural Science, Fourth Edition. Eric R. Kandel, James H. Schwartz, 
-Thomas M. Jessell
+Thomas M. Jessell [2]
 </p>
 
 ## Methods
@@ -112,7 +112,7 @@ etc.
 </p>
 
 <p align="middle">
-Source: Slides from EC ENGR C143A "Neural Signal Processing" Lecture 14 by professor Jonathan Kao
+Source: Slides from EC ENGR C143A "Neural Signal Processing" Lecture 14 by professor Jonathan Kao [3]
 </p>
 
 
@@ -324,27 +324,32 @@ y axis represent the coordinates of hand positions.
 </p>
 
 <p align="middle">
-Source: EC ENGR C143A Spring 2023 HW6Q4 by Hongchang Kuang
+Source: EC ENGR C143A Spring 2023 HW6Q4 by Hongchang Kuang [4]
 </p>
 
 ## Conclusion
 This article introduces the motivation of choosing Kalman Filter in decoding 
 neural signal, and the basic mathematical recursion in arriving at the final answer.
 In general, when it comes to decode continous data, Kalman Filter is a powerful 
-technique which incorporates factors like history, law of physics, and the characteristics 
+technique which incorporates factors like history, law of physics, and the characteristics of decoded data
 into the decoding process. It presents ideal accuracy and robustness. In our project, 
 for example, we can choose to use Kalman Filter in smoothing the data collected from 
 the IMU. Nevertheless, it also has some drawbacks. Kalman Filter can easily experience 
-overshoot since it may weight too heavily on the history. Some potential improvements 
+overshoot since it may weight too heavily on the history [3]. Some potential improvements 
 in neural signal processing include rotating the velocity toward the destination 
 (take angles into consideration) or use **Closed Loop Decoder Adaptation** (CLDA). 
 In modern decoder with more advanced features, **Deep Neural Network** is also 
-widely used.
+widely used. In the near future, we can expect that neural signal decoder would provide 
+more advanced functionality like speech decoding [5].
 
 ## References
-Principles of Neural Science, Fourth Edition. Eric R. Kandel, James H. Schwartz, 
+1. AI's Next Frontier: Are Brain-Computer Interfaces The Future Of Communication? Bernard Marr, Forbes. https://www.forbes.com/sites/bernardmarr/2023/08/11/ais-next-frontier-are-brain-computer-interfaces-the-future-of-communication/?sh=61d3d2b851d9
+
+2. Principles of Neural Science, Fourth Edition. Eric R. Kandel, James H. Schwartz, 
 Thomas M. Jessell
 
-Slides from EC ENGR C143A "Neural Signal Processing" by professor Jonathan Kao
+3. Slides from EC ENGR C143A "Neural Signal Processing" by professor Jonathan Kao
 
-Homework answers from EC ENGR C143A "Neural Signal Processing" by Hongchang Kuang
+4. Homework answers from EC ENGR C143A "Neural Signal Processing" by Hongchang Kuang
+
+5. SCIENTISTS SAY NEW BRAIN-COMPUTER INTERFACE LETS USERS TRANSMIT 62 WORDS PER MINUTE. Victor Tangermann, Futurism. https://futurism.com/neoscope/scientists-new-brain-computer-interface-type-62-words-per-minute
