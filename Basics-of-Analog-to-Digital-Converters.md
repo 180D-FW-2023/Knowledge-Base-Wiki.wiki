@@ -90,18 +90,31 @@ In applications like audio and communications, jitter can lead to the creation o
 
 # Current Research and Breakthroughs
 
-Explore recent developments in ADC technology.
-Highlight innovative solutions and breakthroughs in addressing ADC limitations.
-Discuss emerging trends in ADC design and applications.
+Recent developments in Analog-to-Digital Converter (ADC) technology have been driven by the increasing demand for higher performance, lower power consumption, and greater integration in various applications.
+
+**High Resolution ADCs**
+
+There has been a continuous trend towards higher-resolution ADCs, with some devices now offering 24 bits or more. These high-resolution ADCs are used in applications that require precise measurements, such as scientific instrumentation, medical imaging, and audio recording.
 
 **Mitigating Jitter**
 
+Jitter is often caused by non-ideality of electrically-generated clock signals. The discrepancy can be reduced to a few nanoseconds at best, and while this doesn't seem like it would significantly affect the quality of the represented signal, accuracy is crucial in medical/military situations. Photonic sampling for clock signals is a novel approach that utilizes photonic technologies to sample and generate clock signals for various applications. This technology is gaining attention for its potential to provide high-precision and high-speed clocking in electronic systems, as it completely mitigates any jitter in clock signals that have been present all this time. The CKY group of UCLA's ECE department is making breakthroughs in higher performance ADCs that utilize photonic sampling to provide ultra-high resolution digital conversions.
 
+**Multi-Mode ADCs**
+
+Some ADCs are designed to operate in multiple modes, adapting to the specific requirements of different applications. This flexibility allows them to balance performance and power consumption effectively.
+
+**Integrated ADCs in SoCs**
+
+System-on-Chip (SoC) designs are increasingly integrating ADCs with other components, reducing the need for external components and minimizing board space. This integration is particularly beneficial in applications like smartphones, IoT devices, and automotive systems.
 
 # Conclusion
 
-Summarize the key points discussed in the article.
-Reiterate the importance of ADCs in the digital age.
-Offer a closing thought or prediction about the future of ADC technology.
+ADCs are essential because they bridge the gap between the continuous analog world and the digital realm. They enable us to process, store, and transmit information more effectively, ensuring accuracy, versatility, and reliability in various applications such as audio recording, sensors, communication systems, and more. ADCs work by sampling analog signals at regular intervals, quantizing these samples into discrete values, and encoding them into binary format. ADCs have limitations, including accuracy issues due to quantization, non-linearity, and noise. Jitter can impact performance by introducing timing variations. However, these limitations can be addressed through various methods and techniques. Recent developments in ADC technology include advancements in high-resolution ADCs, energy-efficient designs, wide-bandwidth and high-speed ADCs, noise-reduction techniques, and calibration mechanisms. The future of ADC technology is likely to bring even more remarkable advancements. We can anticipate ADCs becoming more integrated into System-on-Chip (SoC) designs, offering improved power efficiency, and supporting emerging technologies like quantum computing and photonics. As electronic systems continue to evolve and demand higher performance, ADCs will play an increasingly vital role in meeting these demands, enabling a new era of digital innovation.
 
 # References
+
+https://en.wikipedia.org/wiki/Analog-to-digital_converter
+https://opg.optica.org/oe/fulltext.cfm?uri=oe-20-4-4454&id=227555
+https://www.ti.com/lit/an/slyt423a/slyt423a.pdf?ts=1699385546291&ref_url=https%253A%252F%252Fwww.google.com%252F
+https://www.sciencedirect.com/topics/engineering/analog-to-digital-converter#:~:text=An%20analog%2Dto%2Ddigital%20converter,have%20built%2Din%20ADC%20converters.
