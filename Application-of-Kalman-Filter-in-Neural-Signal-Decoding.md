@@ -44,6 +44,11 @@ planning future actions and the control of movement.
   <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79689927/00692862-cdb8-4995-8166-b97aaa3d7476" alt="drawing" width="400"/>
 </p>
 
+<p align="middle">
+Source: Principles of Neural Science, Fourth Edition. Eric R. Kandel, James H. Schwartz, 
+Thomas M. Jessell
+</p>
+
 ### Neurons
 Nerve cells (neurons) are the basic units of the brain. Just like VLSI transistors,
 Even though they have relatively basic morphology and architecture, approximately
@@ -58,6 +63,11 @@ like the following:
 
 <p align="middle">
   <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79689927/f4ef53e5-fe10-4657-8c36-5f3423c1bc4f" alt="drawing" width="400"/>
+</p>
+
+<p align="middle">
+Source: Principles of Neural Science, Fourth Edition. Eric R. Kandel, James H. Schwartz, 
+Thomas M. Jessell
 </p>
 
 ### Neural Signal (Action Potential)
@@ -77,6 +87,11 @@ of action potentials per unit time.
   <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79689927/23585cee-b861-4200-aacd-3e107b2b18af" alt="drawing" width="400"/>
 </p>
 
+<p align="middle">
+Source: Principles of Neural Science, Fourth Edition. Eric R. Kandel, James H. Schwartz, 
+Thomas M. Jessell
+</p>
+
 ## Methods
 
 ### Motor Prothesis Concept
@@ -91,6 +106,15 @@ activity follows the plan activity, and is specially tuned for direction and spe
 arm movement. As a result, we will be mainly concerned with the neural movement 
 activity and the corresponding kinematics like hand position, velocity, acceleration,
 etc.
+
+<p align="middle">
+  <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79689927/7135a3a2-c3ca-4d61-96bc-6d6792f9a8d1" alt="drawing" width="600"/>
+</p>
+
+<p align="middle">
+Source: Slides from EC ENGR C143A "Neural Signal Processing" Lecture 14 by professor Jonathan Kao
+</p>
+
 
 ### Decoding Data and Notation
 We first set up the following experimental context: a monkey is asked to perform a 
@@ -295,10 +319,13 @@ movement of all the reach in the experiment marked by different colors, where x 
 y axis represent the coordinates of hand positions.
 
 <p align="middle">
-    <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79689927/a4d402ea-665b-4489-9fa6-18a3a63b7dac" alt="Decoded Image" width=500>
-    <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79689927/a2ac2ef6-bc93-4fda-bd32-5fe2702f3b30" alt="Hand Image" width=500>
+    <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79689927/a4d402ea-665b-4489-9fa6-18a3a63b7dac" alt="Decoded Image" width=400>
+    <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79689927/a2ac2ef6-bc93-4fda-bd32-5fe2702f3b30" alt="Hand Image" width=400>
 </p>
 
+<p align="middle">
+Source: EC ENGR C143A Spring 2023 HW6Q4 by Hongchang Kuang
+</p>
 
 ## Conclusion
 This article introduces the motivation of choosing Kalman Filter in decoding 
@@ -319,3 +346,5 @@ Principles of Neural Science, Fourth Edition. Eric R. Kandel, James H. Schwartz,
 Thomas M. Jessell
 
 Slides from EC ENGR C143A "Neural Signal Processing" by professor Jonathan Kao
+
+Homework answers from EC ENGR C143A "Neural Signal Processing" by Hongchang Kuang
