@@ -44,7 +44,13 @@ The genesis of the fast Fourier transform occurred through the analysis of seism
 
 _Figure 6: Parseval's theorem_
 
+Parrseval's theorem dictates that because only a small amount of energy is lost when the negligible frequency coefficients are disregarded, only a small amount of energy is lost in the time domain as well; when an inverse fast Fourier transform is performed on the filtered frequency domain image, the resulting image will be nearly identical to the original with minimal loss in quality. Therefore it is possible to store and recreate a given digital image using only a fraction of the data present through the employment and manipulation of a fast Fourier transform. This serves as the core of the JPEG storage format, and the high-level process of all image compression follows 5 main steps:
 
+1. Implement and compute the fast Fourier transform of an image to translate data into the frequency domain
+2. Normalize FFT data set by shifting the DC offset to the center of the frequency spectrum
+3. Apply thresholding by leveraging different filter types (Butterworth, Gaussian, Chebyshev) to create a bandpass that isolates visible frequencies
+4. Invert step 2 by decentralizing the data set and moving the DC offset to its original position 
+5. Perform inverse fast Fourier transform to recover the image back from the frequency domain
 # References
 https://sites.northwestern.edu/elannesscohn/2019/07/30/developing-an-intuition-for-fourier-transforms/
 https://www.iflscience.com/the-algorithm-that-almost-stopped-the-development-of-nuclear-weapons-67750
