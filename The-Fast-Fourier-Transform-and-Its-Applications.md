@@ -43,3 +43,4 @@ https://sites.northwestern.edu/elannesscohn/2019/07/30/developing-an-intuition-f
 https://www.iflscience.com/the-algorithm-that-almost-stopped-the-development-of-nuclear-weapons-67750
 https://www.cs.cmu.edu/afs/andrew/scs/cs/15-463/2001/pub/www/notes/fourier/fourier.pdf
 https://lpsa.swarthmore.edu/Fourier/Xforms/FXformIntro.html
+https://databookuw.com/databook.pdf
