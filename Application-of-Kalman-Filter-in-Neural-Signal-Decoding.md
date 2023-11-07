@@ -343,13 +343,13 @@ widely used. In the near future, we can expect that neural signal decoder would 
 more advanced functionality like speech decoding [5].
 
 ## References
-1. AI's Next Frontier: Are Brain-Computer Interfaces The Future Of Communication? Bernard Marr, Forbes. https://www.forbes.com/sites/bernardmarr/2023/08/11/ais-next-frontier-are-brain-computer-interfaces-the-future-of-communication/?sh=61d3d2b851d9
+[1] AI's Next Frontier: Are Brain-Computer Interfaces The Future Of Communication? Bernard Marr, Forbes. https://www.forbes.com/sites/bernardmarr/2023/08/11/ais-next-frontier-are-brain-computer-interfaces-the-future-of-communication/?sh=61d3d2b851d9
 
-2. Principles of Neural Science, Fourth Edition. Eric R. Kandel, James H. Schwartz, 
+[2] Principles of Neural Science, Fourth Edition. Eric R. Kandel, James H. Schwartz, 
 Thomas M. Jessell
 
-3. Slides from EC ENGR C143A "Neural Signal Processing" by professor Jonathan Kao
+[3] Slides from EC ENGR C143A "Neural Signal Processing" by professor Jonathan Kao
 
-4. Homework answers from EC ENGR C143A "Neural Signal Processing" by Hongchang Kuang
+[4] Homework answers from EC ENGR C143A "Neural Signal Processing" by Hongchang Kuang
 
-5. SCIENTISTS SAY NEW BRAIN-COMPUTER INTERFACE LETS USERS TRANSMIT 62 WORDS PER MINUTE. Victor Tangermann, Futurism. https://futurism.com/neoscope/scientists-new-brain-computer-interface-type-62-words-per-minute
+[5] SCIENTISTS SAY NEW BRAIN-COMPUTER INTERFACE LETS USERS TRANSMIT 62 WORDS PER MINUTE. Victor Tangermann, Futurism. https://futurism.com/neoscope/scientists-new-brain-computer-interface-type-62-words-per-minute
