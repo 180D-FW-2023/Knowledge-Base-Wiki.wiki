@@ -107,7 +107,7 @@ rgb_annotated_image = cv2.cvtColor(annotated_image, cv2.COLOR_BGR2RGB)
 cv2_imshow(rgb_annotated_image)
 ```
 
-#References
+# Reference
 https://machinelearningmastery.com/the-transformer-model/ 
 https://supervisely.com/blog/animal-pose-estimation/ 
 https://supervisely.com/blog/vitpose-state-of-the-art-pose-estimation-model-in-supervisely/ 
