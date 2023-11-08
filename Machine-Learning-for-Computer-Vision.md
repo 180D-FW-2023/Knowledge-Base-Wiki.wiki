@@ -15,7 +15,7 @@ Yet another thing we take for granted is our brains. We form complex thoughts an
 ## Types of Machine Learning in Computer Vision
 Computer vision has come to be referred to as a subsect of machine learning but there is a distinction. Nearly everything done in computer vision can theoretically be done using old methods prior to the usage of machine learning with more image processing approaches. The difference now is with machine learning the same things are done quicker and to a higher level of reliability.
 
-There are many different ways to categorize computer vision algorithms with different ideologies on why or how they should be categorized. We will talk about the more traditional descriptions of supervised, unsupervised, and semi-supervised learning. 
+There are many different ways to categorize computer vision algorithms with different ideologies on why or how they should be categorized. We will talk about the more traditional descriptions of supervised, unsupervised, and semi-supervised learning. In the realm of machine learning reinforcement learning is also very popular but is currently less used in the realm of computer vision.
 ## Supervised Learning
 With supervised we provide a labeled dataset that gets divided into a training model and an answer key or validation model.
 
@@ -34,6 +34,11 @@ The process for unsupervised learning follows the same as supervised except labe
 ## Semi-Supervised learning
 Semi-supervised learning is the middle ground between the supervised and unsupervised where some of our images would be labeled and some would not.
 
+# Paradigms for Computer Vision
+While machine learning is now used for many of the paradigms of computer vision three of the big ones are support vector machines, neural networks, and probabilistic graphical models.
+
+## Support Vector Machines
+SVMs work to create a binary between our data, a dichotomy of true and false. With the goal to create a hyperplane that maximizes our margin between the two categories. Our margin is built through support vectors which are the data points closest to the hyperplane. One advantage to SVMs is it can handle nonlinear classification tasks by way of a kernel to transform the input into higher dimensions for division into the two categories. Some common kernels are linear, polynomial, and sigmoid.
 
 # References/Sources
 
