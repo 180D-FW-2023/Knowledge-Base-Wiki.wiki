@@ -40,6 +40,17 @@ While machine learning is now used for many of the paradigms of computer vision 
 ## Support Vector Machines
 SVMs work to create a binary between our data, a dichotomy of true and false. With the goal to create a hyperplane that maximizes our margin between the two categories. Our margin is built through support vectors which are the data points closest to the hyperplane. One advantage to SVMs is it can handle nonlinear classification tasks by way of a kernel to transform the input into higher dimensions for division into the two categories. Some common kernels are linear, polynomial, and sigmoid.
 
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/118077001/a37f2662-d724-49d9-a816-66da20cae84f)
+
+# Neural networks 
+A structure that is modeled after the human with a network made from interconnected nodes called neurons. An overview of a neural network is the input layer which is where we pass the features to the network output layer where the predictions and or outcomes based on the inputs are finalized and the hidden layers in-between the input and output layers. There are weights between connections of neurons, the neurons use activation functions, like ReLU to introduce non-linearity to the network, and there is backpropagation of the error to adjust weights all in an attempt to reduce the difference between our predicted and actual outputs. 
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/118077001/6a73da26-49f2-43ec-8901-fcd5e6f41775)
+
+Deep learning is a subset of this that uses a multitude of hidden layers in order to create a more hierarchical representation of data. A good example of a deep learning convolutional neural network (The convolutional aspect makes it better suited for images) model used in computer vision is ResNet. Convolutional neural networks or CNNs are used in image recognition and classification. 
+
+<img width="898" alt="image" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/118077001/76c09487-fb24-4650-94fd-b81fbe4b4746">
+
 # References/Sources
 
 [1] https://www.youtube.com/watch?v=1FZ0A1QCMWc
