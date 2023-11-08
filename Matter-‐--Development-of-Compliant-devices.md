@@ -84,7 +84,7 @@ During this stage, the authorized third party testing facility will procure Prot
 https://csa-iot.org/certification/tools/pics-tool/ 
 
 ### 6. Submit Certification Application
-Utilizing Connectivity Standards Alliance Certification Tool manufacturer can submit certification applications to the Alliance. 
+Utilizing Connectivity Standards Alliance Certification Tool, manufacturers can submit certification applications to the Alliance. 
 
 ### 7. Application Pending
 During this time the Alliance team may reach out to the manufacturer to request changes or specific information to determine approval or rejection. 
