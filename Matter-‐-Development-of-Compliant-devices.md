@@ -43,9 +43,14 @@ This document outlines the fundamental requirements of the Matter standard to en
 ### Matter Application Cluster Specification [[3]](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292382/Matter-1.2-Application-Cluster-Specification.pdf)
 This defines the Matter Application Cluster Library (MACL). Clusters combine functions that are commonly used together into a building block for larger applications. An example of a cluster would be an On/Off cluster which tells a group of things to turn on and off. If one were to combine the On/Off cluster with a Level control cluster, it would be possible to configure groups of lights to dim to a defined level and to turn on and off in unison. 
 
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/105705018/d51e6cec-67d1-4ceb-af7c-fa59ea87d3e0)
+
+(Courtesy of The ESP Journal) 
+[[2]](https://blog.espressif.com/matter-clusters-attributes-commands-82b8ec1640a0)
+
 [1] https://en.wikipedia.org/wiki/Matter_(standard)
 
-[2] 
+[2] [Matter: Clusters, Attributes, Commands](https://blog.espressif.com/matter-clusters-attributes-commands-82b8ec1640a0)
 
 [3] [Matter-1.2-Application-Cluster-Specification.pdf](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292382/Matter-1.2-Application-Cluster-Specification.pdf)
 
