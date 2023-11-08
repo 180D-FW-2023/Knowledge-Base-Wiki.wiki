@@ -1,3 +1,5 @@
+Word count: 1084
+
 # Trade-offs of RTOS in Embedded Systems
 ## I. What is an OS?
 On modern computers, the scheduling of all running processes is virtually invisible: most
