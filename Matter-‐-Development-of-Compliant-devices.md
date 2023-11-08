@@ -19,8 +19,11 @@ This updated added support for: “Refrigerators, Dishwashers, Laundry Washers, 
 # Specification Documents
 These are documents released by the governing body of Matter, Connectivity Standards Alliance (CSA). The information provided in the documents establishes the specifications for supported devices and their implementation. 
 
+### Matter Core Specification [[4]](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292383/Matter-1.2-Core-Specification.pdf)
+This document outlines the fundamental requirements of the Matter standard to enable it to function over Internet Protocol or TCP/IP. An example of an important definition in the core specification is the product identifier (Product ID, PID). This is a 16-bit number that identifies the product under a certain vendor. These PIDs must be unique for each product under the vendor’s Vendor ID or VID. For example if Test Vendor #1 with VID `0xFFF1` uses the the PID `0x0001`, Test Vendor #2 with VID `0xFFF2` may also use the PID `0x0001` regardless of the device types. On the other hand if Test Vendor #1 has two products they can not both share PID `0x0001`. 
+
 ### Matter Standard Namespace Specification [[6]](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292385/Matter-1.2-Standard-Namespace-Specification.pdf)
-The purpose of namespaces is to establish unique identifiers for devices and their associated properties. For example Matter defines the namespace “Common Compass Direction Namespace” by ID `0x02`. The subsequent tags or properties associated with this namespace are as follows: 
+The purpose of namespaces is to establish unique global identifiers for devices and associated properties. For example Matter defines the namespace “Common Compass Direction Namespace” by ID `0x02`. The subsequent tags or properties associated with this namespace are as follows: 
 `0x00 Northward`
 `0x01 North-Eastward`
 `0x02 Eastward`
@@ -30,15 +33,20 @@ The purpose of namespaces is to establish unique identifiers for devices and the
 `0x06 Westward`
 `0x07 North-Westward`
 
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/105705018/bd4ae965-19a1-4dae-8cc8-ce009e0716a4)
+
+(Courtesy of Geeks for Geeks) 
+[[8]](https://www.geeksforgeeks.org/namespaces-and-scope-in-python/#)
 
 ### Matter Device Library Specification [[5]](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292384/Matter-1.2-Device-Library-Specification.pdf)
 The purpose of this device library specification is to define “fundamental requirements for Matter Device Types” [[5]](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292384/Matter-1.2-Device-Library-Specification.pdf). For example, a contact sensor, ID `0x0015` must have the following properties in order to be considered a contact sensor within the Matter standard:
 `0x0003 Identity `
 `0x0045 Boolean State`
 
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/105705018/f4996195-6fe3-4e8e-a2e7-f287d9f666d8)
 
-### Matter Core Specification [[4]](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292383/Matter-1.2-Core-Specification.pdf)
-This document outlines the fundamental requirements of the Matter standard to enable it to function over Internet Protocol or TCP/IP. An example of an important definition in the core specification is the product identifier (Product ID, PID). This is a 16-bit number that identifies the product under a certain vendor. These PIDs must be unique for each product under the vendor’s Vendor ID or VID. For example if Test Vendor #1 with VID `0xFFF1` uses the the PID `0x0001`, Test Vendor #2 with VID `0xFFF2` may also use the PID `0x0001` regardless of the device types. On the other hand if Test Vendor #1 has two products they can not both share PID `0x0001`. 
+(Courtesy of Google Developer Center)
+[[7]](https://developers.home.google.com/matter/primer/device-data-model)
 
 ### Matter Application Cluster Specification [[3]](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292382/Matter-1.2-Application-Cluster-Specification.pdf)
 This defines the Matter Application Cluster Library (MACL). Clusters combine functions that are commonly used together into a building block for larger applications. An example of a cluster would be an On/Off cluster which tells a group of things to turn on and off. If one were to combine the On/Off cluster with a Level control cluster, it would be possible to configure groups of lights to dim to a defined level and to turn on and off in unison. 
@@ -59,3 +67,7 @@ This defines the Matter Application Cluster Library (MACL). Clusters combine fun
 [5] [Matter-1.2-Device-Library-Specification.pdf](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292384/Matter-1.2-Device-Library-Specification.pdf)
 
 [6] [Matter-1.2-Standard-Namespace-Specification.pdf](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292385/Matter-1.2-Standard-Namespace-Specification.pdf)
+
+[7] [Google Developer Center - The Device Data Model](https://developers.home.google.com/matter/primer/device-data-model)
+
+[8] [Geeks for Geeks - Namespaces and Scope in Python](https://www.geeksforgeeks.org/namespaces-and-scope-in-python/#)
