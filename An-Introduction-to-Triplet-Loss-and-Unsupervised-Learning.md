@@ -17,7 +17,9 @@ The triplet loss function is designed to take three input examples; an anchor, a
 - **Negative**: A data point with a different identity from the anchor.
   
 ### Visual Representation of Triplet Loss
-![Triplet Loss Diagram](triplet_loss.webp)
+![triplet_loss_diagram](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/ead665bb-d0da-48b9-91ae-4c782bb35a23)
+
+
 The aim is to make the distance between the anchor and the positive example smaller than the distance between the anchor and the negative example by at least a margin
 α. Mathematically, the triplet loss for a single triplet (anchor a, positive p, and negative n) is given by:
 
@@ -112,7 +114,8 @@ except:
 ```
 
 ### Model Embedding Outputs
-![embeddings](mnist.png)
+<img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/4c358741-cb65-4542-b809-c6581b6b49e2" alt="mnist" width="500"/>
+
 
 As shown in the visualized embeddings, the model was able to cluster the various digits without having to ever see the labels.
 ## Practical Applications
@@ -122,8 +125,10 @@ Triplet Loss has proven useful in various real-world scenarios:
 - **Image Search Engines:** Powers the ability to find visually similar images in vast databases.
 - **Surveillance:** Assists in recognizing abnormal behavior by learning what constitutes normal patterns.
   
-**Case Study:** Face Recognition
-![Face Recognition](face.webp)
+**Example:** Face Recognition
+
+<img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/42b21165-2c2c-46e7-89d8-8db3951174d0" alt="Face Recognition" width="500"/>
+
 In a face recognition system, Triplet Loss enables the model to distinguish between different individuals' facial features, even when those features are subject to changes in lighting, expression, and angle.
 
 
