@@ -18,23 +18,19 @@ DFS explores a graph or tree by going as far along each branch before backtracki
 Breadth-First Search (BFS):
 BFS, on the other hand, explores the graph level by level. Starting from the root node, it examines all its neighbors, then for each of those neighbor nodes, it explores their unvisited neighbors, and so on. You can visualize it as creating a ripple effect from the starting node, reaching out to all accessible nodes layer by layer. BFS uses a queue to keep track of the next location to search. By processing nodes in the order they were discovered, BFS ensures that the earliest discovered paths are the shortest.
 
-Flood Fill
+Flood Fill:
 When it comes to Micromouse, an algorithm called Flood Fill is extremely popular, especially amongst collegiate projects. This is a versatile method (typically employed in computer graphics and game development) to determine a connected area around a given node. Beginning with a target node, it expands outward, checking and filling adjacent nodes if they meet specific criteria. More specifically, using the information a robot gathers about the presence of walls, a variation of Flood Fill can assign values to each cell, representing their Manhattan distance to the target, thereby creating a gradient that guides the robot to the destination by following a sequence of increasing or decreasing values.
 
 There are many other algorithms that one can use for their Micromouse maze-solving logic. For example Dijkstra's and the A* Search Algorithm enhance pathfinding efficiency by integrating weighted graphs and heuristic functions respectively, which optimizes path selection.
 
 Design and Engineering of Micromouse Robots
-
 A Micromouse robot's true capabilities is determined by its components. Infrared and ultrasonic sensors detect walls, helping the robot navigate; the microcontroller processes sensor data to make decisions; motors execute these decisions; and the power supply ensures the robot can operate throughout its journey. Material choice matters as well, especially in higher level competitions. Lightweight materials and compact designs that enhance speed and maneuverability can make or break a winning time.
 
 Machine Learning and AI in Micromouse Robots
-
 The inclusion of machine learning and AI has revolutionized Micromouse robots, allowing them to learn from past experiences and improve over time. Implementing neural networks and reinforcement learning, some robots now adapt to different mazes with unprecedented proficiency. The promise of AI in this domain is vast, and the possibilities are endless.
 
 Challenges and Future Directions
-
 Despite the progress, challenges remain. A major battle faced in the further development of Micromouse deals with miniaturization without compromising power and the high costs of sophisticated sensors. Simulation plays a growing role, allowing for extensive testing without physical prototypes. That being said, advancements in robotics and AI are creating more capable and autonomous Micromouse robots- and these little machines suggest the promise of far-reaching, incredible technology in our future.
 
 Conclusion
-
 Micromouse robots exemplify the rapid advancement in robotics, encapsulating the challenges- and also the difficulties- of the field. Their continued evolution is relevant not only to competitions, but also greatly contributes to the broader landscape of robotics, with impressive implications for things like autonomous vehicles. With every passing moment, these machines push the envelope even further, paving the way for a brilliant robotics future.
