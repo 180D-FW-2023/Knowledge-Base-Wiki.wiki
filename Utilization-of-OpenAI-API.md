@@ -18,7 +18,7 @@ Ensure that the library is installed with `pip list`, checking if the library is
 ### Step 2: Setting Up the API Key
 Next, the API key needs to be set up so that the API recognizes the person who is requesting for a response. This means that the user must register for an account first, which will give you $5 of API usage for free upon sign up. After that, however, the user has to pay to use the API. After signing up, go to the [API keys](https://platform.openai.com/api-keys) page and create a key.
 
-The following instructions will be for Windows users. 
+The API key that was just created needs to be recognized as an environment variable. Although this can be done in the code, it's unsafe to share the key, so setting the variable permanently will speed up the process in the future. The following instructions will be for Windows users. 
 - Go to "This PC" or "My Computer" and select "Properties". 
 - Go to "Advanced system settings".
 - In the popup, click on the "Environment Variables" button".
@@ -62,12 +62,17 @@ Some models are able to do embeddings well, while others specialize in chat comp
 
 ## Models
 Provided with continuous updates overtime, the OpenAI API offers a wide selection of models with varying capabilities, each at a different price point for input, output, and possible fine-tuning. Here are some of the models available:
+
 | Model | Description |
 | ----------- | ----------- |
-| GPT-4 and GPT-4 Turbo | An improvement to GPT-3.5, this model can hold a conversation and code |
+| GPT-4 | An improvement to GPT-3.5, this model can hold a conversation and code |
 | GPT-3.5 | Improving on GPT-3, the Turbo version is used by ChatGPT and it can hold a conversation and code |
 | DALL·E | Specializes in generating and editing images with conversational prompts |
 | TTS | Converts text to human-like speech |
 | Whisper | Given an audio, turns it into text |
 | Moderation | Used to detect whether text may be inappropriate for children |
 | GPT-3 (Legacy) | The affordable models that can hold a conversation and code |
+
+These are not the only models available, but they will achieve most functions that are popular. More models can be found on the [OpenAI Models](https://platform.openai.com/docs/models) page. Models also have a "context window," which limit the number of tokens that can be input and output in total. Some models have up to 128,000 tokes, like the `gpt-4-1106-preview` from the list of GPT-4 models. Others, like the GPT-3 models, have only 2049 max tokens. 
+
+The cost of a request is determined by the number of tokens used and the model. For the most popular GPT-4(`gpt-4`) model, the input takes $0.03 per 1000 tokens and the output takes $0.06 per 1000 tokens. The ChatGPT equivalent model, GPT-3.5 Turbo(`gpt-3.5-turbo-1106`), takes a much lower $0.0010 per 1000 tokens for input, and $0.0020 per 1000 tokens for output. The older models tend to be far more affordable, and for some, fine-tuning takes a step further in lowering the cost.
