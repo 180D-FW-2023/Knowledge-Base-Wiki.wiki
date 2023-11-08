@@ -1,3 +1,5 @@
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/105705018/d334921e-d38a-48c6-a4b1-0013b60d9f88)
 # Background
 Beginning as Project Connected Home over IP, Matter is a standard started by some of the most influential technology companies – Amazon, Apple, Google, Samsung, and the Zigbee Alliance. The ultimate goal of matter is to enable interoperability between smart devices created by different manufacturers and brands. As the original name suggests the standard utilizes the widely used Internet Protocol (IP) (commonly known as TCP/IP) as a foundation for the protocol. Addressing a common problem of cloud dependency, an intrinsic property of many current smart home devices, Matter allows for products to run over the local network and does not require proprietary hardware. 
 
