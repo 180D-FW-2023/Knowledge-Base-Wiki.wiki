@@ -7,6 +7,7 @@ This paper outlines the significant improvements in computer memory and speed fr
 
 
 # Intermediate Evolutions
+https://www.unite.ai/wp-content/uploads/2023/03/moores-law-photo.jpg
 
 # Exponential Advancements
 
