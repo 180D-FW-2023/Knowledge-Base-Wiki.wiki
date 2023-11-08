@@ -43,6 +43,56 @@ This defines the Matter Application Cluster Library (MACL). Clusters combine fun
 (Courtesy of The ESP Journal) 
 [[2]](https://blog.espressif.com/matter-clusters-attributes-commands-82b8ec1640a0)
 
+# Certification Process
+The three major phases of certification are:
+1. Product development
+2. Certification testing at an Authorized Test Provider
+3. Application for certification with the Alliance
+
+
+Broken down into more detail, the certification steps are as follows:
+
+### 1. Become a member
+There are currently four classes of membership in the CSA alliance: 
+* Associate Member - Members that do not build or manufacture IoT products. This allows for certification of white-label products (products produced by other manufactures and branded by the associate member).
+* Adopter Member - Members of this tier may use existing specifications as a foundation for products and may certify manufactured products via certification programs.
+* Participant Member - These members may contribute to the standard and develop extensions of the standard. Participant members will also have early access to new specifications and testing. 
+* Promoter Members - Members of this tier will lead development of the Alliance and have a part in the final approval of standards set forth by the Alliance. Benefits include a seat on the board of directors and the ability to lead and participate in board committees.  
+
+https://csa-iot.org/become-member/
+
+### 2. Request a Manufacturer ID/Vendor ID
+At this phase in the process manufacturers will request a unique identification number that will be used to denote the manufacturer of the product within the standard. 
+
+https://csa-iot.org/contact-us/
+
+### 3. Select a Compliant Platform or Network Transport 
+Matter has the ability to function over Zigbee, compliant platforms are enumerated for manufacturers on the CSA website. 
+
+https://csa-iot.org/csa-iot_products/?p_type=17#products
+
+Alternatively, Matter products over network transport, these networks include Wi-Fi, Thread, and Ethernet. In order to use these networks, certification from the respective standards organizations are required before certification of Matter within the Alliance. 
+
+### 4. Choose a Testing Provider
+When ready, authorized third party testing providers are designated by CSA. The list of authorized providers can be found on the CSA website.
+ 
+https://csa-iot.org/certification/testing-providers/
+
+### 5. Send Product to be Tested
+During this stage, the authorized third party testing facility will procure Protocol Implementation Conformance Statements (PICS).
+
+https://csa-iot.org/certification/tools/pics-tool/ 
+
+### 6. Submit Certification Application
+Utilizing Connectivity Standards Alliance Certification Tool manufacturer can submit certification applications to the Alliance. 
+
+### 7. Application Pending
+During this time the Alliance team may reach out to the manufacturer to request changes or specific information to determine approval or rejection. 
+
+### 8. Approval
+After approval by the Alliance, a certification will be issued and use of the Certified Product Logo according to guidelines is allowed -- the product is at this point added to the Matter ledger. 
+
+
 # Versions
 ### Version 1.0 (October 4, 2022)
 The initial release of the Matter provided a framework for power plugs, lights, and light switches, locks, air conditioners, thermostats, motorized window treatments, TVs, motion sensors, and contact sensors (doors and windows). 
@@ -53,7 +103,7 @@ This update to Matter was a behind the scenes update and did not provide any new
 
 
 ### Version 1.2 (October 23, 2023)
-This updated added support for: “Refrigerators, Dishwashers, Laundry Washers, Robotic Vacuums, Smoke and Carbon Monoxide Alarms, Air Quality Sensors, Air Purifiers, and Fan” [1] and improved the specification, certification process, and testing tools for Matter.
+This updated added support for: “Refrigerators, Dishwashers, Laundry Washers, Robotic Vacuums, Smoke and Carbon Monoxide Alarms, Air Quality Sensors, Air Purifiers, and Fan” [[1]](https://en.wikipedia.org/wiki/Matter_(standard)) and improved the specification, certification process, and testing tools for Matter.
 
 
 [1] https://en.wikipedia.org/wiki/Matter_(standard)
