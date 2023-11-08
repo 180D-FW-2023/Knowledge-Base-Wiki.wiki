@@ -27,3 +27,34 @@ The following instructions will be for Windows users.
 To check that the environment variable is set up correctly, check it in Command Prompt with `echo %OPENAI_API_KEY%`.
 
 ### Step 3: Sending a Request to the API
+You can send a request with the library installed in the earlier step. Create a new Python file and try out the following examples:
+
+```python
+# Chat Completion
+from openai import OpenAI
+client = OpenAI()
+
+completion = client.chat.completions.create(
+  model = "gpt-3.5-turbo",
+  messages = [
+    {"role": "system", 
+    "content": "You are a personal fitness assistant who specializes in creating exercise sets for people from all stages of life."},
+    {"role": "user",
+    "content": "Generate an exercise plan for a 25-year-old, 240lb man who wants to build strength."}
+  ]
+
+print(completion.choices[0].message)
+```
+
+```python
+# Embeddings
+from openai import OpenAI
+client = OpenAI()
+
+response = client.embeddings.create(
+  model = "text-embedding-ada-002",
+  input = "I love Japanese curry and I went to..."
+)
+
+print(response)
+```
