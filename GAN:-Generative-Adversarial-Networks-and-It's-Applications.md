@@ -1,1 +1,0 @@
-# GANs: Generative Adversarial Networks and It's Applications
