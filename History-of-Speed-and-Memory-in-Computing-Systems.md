@@ -39,6 +39,11 @@ These advancements have not only enhanced the speed and reliability of computers
 
 # References
 https://www.hp.com/ca-en/shop/offer.aspx?p=computer-history-all-about-the-eniac
+
 https://www.techtarget.com/whatis/definition/integrated-circuit-IC#:~:text=An%20integrated%20circuit%20(IC)%2C,diodes%20and%20transistors%20are%20fabricated.
+
 https://www.investopedia.com/terms/m/mooreslaw.asp
+
 https://www.techtarget.com/searchvirtualdesktop/definition/GPU-graphics-processing-unit#:~:text=Graphics%20processing%20units%20came%20to,intensive%20tasks%20unrelated%20to%20graphics.
+
+
