@@ -3,4 +3,27 @@ Most people know that the OpenAI ChatGPT is one of the most innovative, helpful 
 
 ## The OpenAI API
 An API is a service that allows a user to use programs from a third party, where the user requests and the API responds. For OpenAI, this means that the user will be able to use different models by creating requests that specify which model they would like to use, with the proper parameters, settings, and content. 
-There are some things to note regarding the API. The text generation models, or generative pre-trained transformers (GPT), have been trained to receive and process input to understand what it means. As a result, the user must design inputs that are known as "prompts", which may include instructions or examples that help the model understand its objective.
+There are some things to note regarding the API. The text generation models, or generative pre-trained transformers (GPT), have been trained to receive and process input to understand what it means. As a result, the user must design inputs that are known as "prompts", which may include instructions or examples that help the model understand its objective. With the input, some models that use text embedding, which is a vector representation of a piece of data that has parts of its meaning and content saved, to achieve functions like searching, classification, recommendation, completing the blanks, etc. The input is broken up into tokens, which are commonly occurring sequences of characters and usually about 4 characters per token. The number of tokens that can be input and output in total is limited to a max number depending on the model. 
+
+## Getting Started
+
+### Step 1: Setting Up Python and OpenAI Library
+Ensure that [Python](https://www.python.org/downloads/) is installed already with version `>=3.7.1`.
+Then, to install the OpenAI Python library, run:
+```python
+pip install --upgrade openai
+```
+Ensure that the library is installed with `pip list`, checking if the library is there.
+
+### Step 2: Setting Up the API Key
+Next, the API key needs to be set up so that the API recognizes the person who is requesting for a response. This means that the user must register for an account first, which will give you $5 of API usage for free upon sign up. After that, however, the user has to pay to use the API. After signing up, go to the [API keys](https://platform.openai.com/api-keys) page and create a key.
+
+The following instructions will be for Windows users. 
+- Go to "This PC" or "My Computer" and select "Properties". 
+- Go to "Advanced system settings".
+- In the popup, click on the "Environment Variables" button".
+- In the bottom "System variables', select "New..." and set `OPENAI_API_KEY` to `your_api_key` in the name and value blanks accordingly.
+
+To check that the environment variable is set up correctly, check it in Command Prompt with `echo %OPENAI_API_KEY%`.
+
+### Step 3: Sending a Request to the API
