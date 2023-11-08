@@ -11,6 +11,7 @@ Computer architecture took its first significant steps in the 1940s with machine
 In 1958, Jack Tilby created the first integrated circuit, a revolutionary item that allowed for the miniaturization of electronic circuits. Before integrated circuits, components like transistors, resistors, and capacitors were individually soldered onto circuit boards, which took up a lot of space and often failed to heat and stress. Integrated circuits changed the game by packing these components onto a single small chip of semiconductor material, usually silicon. This drastically reduced the size and cost of electronic devices while also increasing their reliability and performance. 
 Imaging comparing the size of a giant tube of the ENIAC to an integrated circuit; it is clear that data can travel orders of magnitude faster through the small distance of the integrated circuit. Furthermore, because so much data can be packed into small area, that meant that computers could have much more memory immediately available for usage. 
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79722474/ea3efc45-f685-4298-abc8-4ef302cc1e84)
+In 1965, Gordon Moore, co-founder of Intel, made an astute observation: the number of transistors on an integrated circuit roughly doubled every two years. He predicted that this amazing exponential improvements in technology would continue for a long time. As can be seen in the picture above, Moore was correct.
 # Exponential Advancements
 
 # Modern Times
