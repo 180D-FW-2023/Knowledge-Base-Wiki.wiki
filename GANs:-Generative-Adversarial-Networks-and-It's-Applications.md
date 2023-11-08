@@ -16,6 +16,51 @@ The generator output is connected directly to the discriminator input. Through b
 
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/f8f551ba-24d5-49b1-96c1-5a8c7f9ac86a)
 
+## The Generator
+
+The generator component of a GAN continuously refines its ability to produce synthetic data by incorporating feedback from the discriminator. It strives to produce outputs that can deceive the discriminator into classifying them as genuine. Training the generator necessitates a more intimate connection between the generator and the discriminator than training the discriminator does. The generator training component of a GAN encompasses:
+* Random input
+* Generator network, which transforms the random input into a data instance
+* Discriminator network, which classifies the generated data
+* Discriminator output
+* Generator loss, which penalizes the generator for failing to fool the discriminator
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/dfba0962-074b-46ba-9bb5-9489eae33e3b)
+
+Generator is trained using following procedures:
+
+* Using sample random noise.
+* Producing generator output from sampled random noise.
+* Getting discriminator "Real" or "Fake" classification for generator output.
+* Calculating loss from discriminator classification.
+* Backpropagating through both the discriminator and generator to obtain gradients.
+* Using gradients to change only the generator weight.
+
+## The Discriminator
+
+The discriminator's training data comes from two sources:
+
+* **Real data** instances, such as real pictures of people. The discriminator uses these instances as positive examples during training.
+* **Fake data** instances created by the generator. The discriminator uses these instances as negative examples during training.
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/a1346b73-2c11-4e3f-ba78-4609336d8da1)
+
+During discriminator training:
+
+* The discriminator classifies both real data and fake data from the generator.
+* The discriminator loss penalizes the discriminator for misclassifying a real instance as fake or a fake instance as real.
+* The discriminator updates its weights through backpropagation from the discriminator loss through the discriminator network.
+
+## Training GAN
+
+Since GAN contains two separately trained neural networks, its training has to be done in alternating periods.
+
+* The discriminator trains for one or more epochs.
+* The generator trains for one or more epochs.
+
+During discriminator training, the generator remains unchanged. The discriminator must learn to identify the generator's flaws as it attempts to distinguish between genuine and artificial data. This presents a different challenge for a well-trained generator compared to an untrained generator that produces random output. Similarly, the discriminator remains unchanged during generator training. Otherwise, the generator would be pursuing a moving target and might never converge.
+
+As the generator improves with training, the discriminator's performance deteriorates because it becomes more difficult to distinguish between real and fake data. If the generator achieves perfect accuracy, the discriminator's accuracy drops to 50%. This progression presents a convergence issue for the GAN as a whole. The discriminator's feedback loses significance over time. If GAN training continues beyond the point where the discriminator provides entirely random feedback, the generator begins to train on useless feedback, and its own quality may deteriorate.
 
 # Applications of GANs
 
