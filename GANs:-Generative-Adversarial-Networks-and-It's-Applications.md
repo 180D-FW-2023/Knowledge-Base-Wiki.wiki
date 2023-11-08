@@ -77,6 +77,8 @@ GANs have become really popular these days due to its ability to generate a vari
 In addition to these creative applications, GANs are also being used in a variety of research applications, such as:
 
 * Drug discovery: GANs can be used to generate new molecules that may have desirable properties.
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/c21b54ae-7923-465f-81bf-f46a0aac14b7)
+
 * Medical imaging: GANs can be used to improve the quality of medical images.
 
 # Open-source GAN Implementations
@@ -92,3 +94,11 @@ GANs are a rapidly developing field, and there are a number of exciting research
 * Improved training stability: GANs can be difficult to train, and often suffer from instability.
 * New GAN architectures: New GAN architectures are being developed that may improve the performance of GANs.
 * Applications of GANs to new domains: GANs are being applied to a variety of new domains, such as natural language processing and robotics.
+
+# References
+1. [https://developers.google.com/machine-learning/gan/gan_structure](https://developers.google.com/machine-learning/gan/gan_structure)
+2. [https://en.wikipedia.org/wiki/Generative_adversarial_network](https://en.wikipedia.org/wiki/Generative_adversarial_network)
+3. [https://machinelearningmastery.com/what-are-generative-adversarial-networks-gans/](https://machinelearningmastery.com/what-are-generative-adversarial-networks-gans/)
+4. [https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14](https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14)
+5. [https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608](https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608)
+
