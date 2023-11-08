@@ -4,12 +4,12 @@ This paper outlines the significant improvements in computer memory and speed fr
 
 # Early Beginnings
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79722474/1e53c8d8-5399-4f22-8d9e-7ef795677cd8)
-Computer architecture took its first significant steps in the 1940s with machines like the ENIAC (pictured above), which were large and not very fast - the ENIAC took up 1500 square feet and had 70,000 resistors. In terms of speed, the ENIAC could compute 5000 additions per second - a very impressive amount for its time. It was based on a type of memory called "delay line memory", a complex system where tubes were filled with mercury and sound waves traveling through the tubes represented data. It is obvious now that such a system is quite clunky and slow, but the ENIAC and its designs paved the way for the exponential technological growth that soon followed.
+Computer architecture took its first significant steps in the 1940s with machines like the ENIAC (pictured above), which were large and not very fast - the ENIAC took up 1500 square feet and had 70,000 resistors. In terms of speed, the ENIAC could compute 5000 additions per second - a very impressive amount for its time. It was based on a type of memory called "delay line memory", a complex system where tubes were filled with mercury and sound waves traveling through the tubes represented data. The most significant downside of this type of memory is that it was totally volatile. If the storage lost power, all memory would be lost. It is obvious now that such a system is quite clunky and slow, but the ENIAC and its designs paved the way for the exponential technological growth that soon followed.
 
 
 # Intermediate Evolutions
+In 1958, Jack Tilby created the first integrated circuit, a revolutionary item that allowed for the miniaturization of electronic circuits. Before integrated circuits, components like transistors, resistors, and capacitors were individually soldered onto circuit boards, which took up a lot of space and often failed to heat and stress. Integrated circuits changed the game by packing these components onto a single small chip of semiconductor material, usually silicon. This drastically reduced the size and cost of electronic devices while also increasing their reliability and performance. 
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79722474/ea3efc45-f685-4298-abc8-4ef302cc1e84)
-
 # Exponential Advancements
 
 # Modern Times
