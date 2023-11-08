@@ -16,9 +16,12 @@ In 1965, Gordon Moore, co-founder of Intel, made an astute observation: the numb
 
 
 # Exponential Advancements
-The acceleration of integrated circuit technology was matched by advancements in other areas as well. When integrated circuits were first introduced, 
+Before the integrated circuit, memory was constructed from magnetic core technology, which was slow, large, and had to be made manually. The acceleration of integrated circuit technology allowed for the replacemen 
 
 # Modern Times
+At this point, Moore's Law has started to hit a wall. Making transistors tinier is running into problems with physics and cost. To further shrink the size of the already miniscule transistors requires extremely advanced fabrication methods. The power density also becomes extremely high, causing heat generation that interferes with the operation and reliability of the transistors. Therefore, advancements in computer architecture are now often based on the innovation of specialized technologies designed to perform specific tasks with exceptional speed.
+
+One example is the evolution of GPUs into parallel processing powerhouses. Originally designed for rendering graphics, GPUs evolved to accelerate a range of computing tasks, from scientific simulations to deep learning algorithms. With the surge in artificial intelligence and machine learning tasks, the computational prowess of GPUs became essential. Furthermore, with the advent of general-purpose GPUs (GPGPUs), systems could perform complex calculations more quickly than traditional CPUs in many applications.
 
 # Conclusion
 In conclusion, this paper has traced the journey of computer memory and processing speed from their early stages to the advanced systems used today. The transition from early, bulky computers to streamlined devices was driven by the shift from large mechanical components to tiny microchips, with a particular focus on the integrated circuit's impact in the 1960s.
