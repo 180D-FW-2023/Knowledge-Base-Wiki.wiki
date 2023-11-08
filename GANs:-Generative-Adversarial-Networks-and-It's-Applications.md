@@ -67,7 +67,10 @@ As the generator improves with training, the discriminator's performance deterio
 GANs have become really popular these days due to its ability to generate a variety of impressive results, including:
 
 * Photorealistic images: GANs can be used to generate images that are indistinguishable from real photographs.
-![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/79373f1d-0bb8-4d56-913c-46014941cf75)
+
+<p align="center">
+  <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/79373f1d-0bb8-4d56-913c-46014941cf75)" alt="drawing" width="600"/>
+</p>
 
 * Realistic videos: GANs can also be used to generate realistic videos.
 * New music: GANs can even be used to generate new music.
@@ -77,7 +80,10 @@ GANs have become really popular these days due to its ability to generate a vari
 In addition to these creative applications, GANs are also being used in a variety of research applications, such as:
 
 * Drug discovery: GANs can be used to generate new molecules that may have desirable properties.
-![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/c21b54ae-7923-465f-81bf-f46a0aac14b7)
+
+<p align="center">
+  <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/c21b54ae-7923-465f-81bf-f46a0aac14b7)" alt="drawing" width="400"/>
+</p>
 
 * Medical imaging: GANs can be used to improve the quality of medical images.
 
