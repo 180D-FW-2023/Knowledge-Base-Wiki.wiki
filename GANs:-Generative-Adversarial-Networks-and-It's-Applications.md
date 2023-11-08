@@ -10,13 +10,24 @@ Generative Adversarial Networks or GANs is a deep learning method that allows ge
 
 Since the generator and discriminator are trained in an adversarial manner, these models becomes as good as possible at their respective tasks. The adversarial training process forces the generator to create increasingly realistic data. This is because the discriminator is constantly getting better at distinguishing between real and fake data, so the generator has to work harder to fool it.
 
+# GAN Architecture
+
+The generator output is connected directly to the discriminator input. Through backpropagation, a backward pass to adjust a neural network model's parameters, the discriminator's classification provides a signal that the generator uses to update its weights.
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/f8f551ba-24d5-49b1-96c1-5a8c7f9ac86a)
+
+
 # Applications of GANs
 
 GANs have become really popular these days due to its ability to generate a variety of impressive results, including:
 
 * Photorealistic images: GANs can be used to generate images that are indistinguishable from real photographs.
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/79373f1d-0bb8-4d56-913c-46014941cf75)
+
 * Realistic videos: GANs can also be used to generate realistic videos.
 * New music: GANs can even be used to generate new music.
+
+    [GANSynth: Making music with GANs](https://magenta.tensorflow.org/gansynth)
 
 In addition to these creative applications, GANs are also being used in a variety of research applications, such as:
 
@@ -27,8 +38,8 @@ In addition to these creative applications, GANs are also being used in a variet
 
 There are a number of open-source GAN implementations available, such as:
 
-* Tensor Flow GAN
-* PyTorch GAN
+* [Tensor Flow GAN](https://www.tensorflow.org/tutorials/generative/dcgan)
+* [PyTorch GAN](https://pytorch.org/tutorials/beginner/dcgan_faces_tutorial.html)
 
 # Future Directions for GANs
 GANs are a rapidly developing field, and there are a number of exciting research directions being pursued. Some of these directions include:
