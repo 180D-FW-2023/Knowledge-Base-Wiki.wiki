@@ -14,4 +14,4 @@ This update to Matter was a behind the scenes update and did not provide any new
 
 
 ### Version 1.2 (October 23, 2023)
-This updated added support for: “Refrigerators, Dishwashers, Laundry Washers, Robotic Vacuums, Smoke and Carbon Monoxide Alarms, Air Quality Sensors, Air Purifiers, and Fan” [Wikipedia] and improved the specification, certification process and testing tools for Matter.
+This updated added support for: “Refrigerators, Dishwashers, Laundry Washers, Robotic Vacuums, Smoke and Carbon Monoxide Alarms, Air Quality Sensors, Air Purifiers, and Fan” [Wikipedia] and improved the specification, certification process, and testing tools for Matter.
