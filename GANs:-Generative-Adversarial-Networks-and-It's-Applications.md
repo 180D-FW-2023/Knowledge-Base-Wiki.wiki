@@ -89,7 +89,7 @@ In addition to these creative applications, GANs are also being used in a variet
 
 # Open-source GAN Implementations
 
-There are a number of open-source GAN implementations available, such as:
+There are a number of open-source GAN implementations available such as:
 
 * [Tensor Flow GAN](https://www.tensorflow.org/tutorials/generative/dcgan)
 * [PyTorch GAN](https://pytorch.org/tutorials/beginner/dcgan_faces_tutorial.html)
