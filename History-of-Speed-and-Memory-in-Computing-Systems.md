@@ -36,3 +36,9 @@ One example is the evolution of GPUs into parallel processing powerhouses. Origi
 This paper has traced the journey of computer memory and processing speed from their early stages to the advanced systems used today. The transition from early, bulky computers to streamlined devices was driven by the shift from large mechanical components to tiny microchips, with a particular focus on the integrated circuit's impact in the 1960s.
 
 These advancements have not only enhanced the speed and reliability of computers but have also broadened their accessibility. While Moore's Law faces challenges, the rise of specialized technologies, such as GPUs and AI optimizations, continues to propel advancements in computer architecture. 
+
+# References
+https://www.hp.com/ca-en/shop/offer.aspx?p=computer-history-all-about-the-eniac
+https://www.techtarget.com/whatis/definition/integrated-circuit-IC#:~:text=An%20integrated%20circuit%20(IC)%2C,diodes%20and%20transistors%20are%20fabricated.
+https://www.investopedia.com/terms/m/mooreslaw.asp
+https://www.techtarget.com/searchvirtualdesktop/definition/GPU-graphics-processing-unit#:~:text=Graphics%20processing%20units%20came%20to,intensive%20tasks%20unrelated%20to%20graphics.
