@@ -47,9 +47,13 @@ Now that we understand the usefulness of the skeleton model, we must implement i
 
 (6) The MediaPipe representation of the hand skeleton model.
 
-Using the MediaPipe library and its mp.solutions.hands family of functions, we can easily detect hands in a monochromatic image and overlay their hand landmark system over top of it.
+Using the MediaPipe library and its mp.solutions.hands family of functions, we can easily detect hands in a monochromatic image and overlay their hand landmark system over top of it. As mentioned previously, we can track the pixel-position of these landmarks, and compare them with one another, for both hand tracking, and gesture recognition.
+
 MediaPipe has an excellent tutorial for python found here: https://developers.google.com/mediapipe/solutions/vision/hand_landmarker/python#image_2 .
 
+
+## 3. Conclusion
+By using the OpenCV and MediaPipe libraries as a foundation, a developer can easily create more sophisticated hand tracking and gesture recognition modules; by first performing image pre-processing in OpenCV through the threshold and blur functions, and then performing post-processing functions using the landmark functionality of MediaPipes mp.solutions.hands functions.
 ## References
 (1) https://commons.wikimedia.org/wiki/File:Hsl-hsv_models.svg
 
