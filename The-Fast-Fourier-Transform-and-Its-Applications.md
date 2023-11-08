@@ -1,5 +1,6 @@
 # Introduction
-Word Count: 2,245
+_Word Count: 2,245_
+
 Our existence in this universe is entirely governed by the reception of stimuli; whether it be the shade of a certain color, a musical note, or the vibration from a passing car our experiences and perceptions rest on sensory input. Thus, the study of signal processing, a field concerned with analyzing any function that delivers information, is an indispensable and uniquely important aspect of Electrical Engineering. The extent to which signal processing applies to the operation of everyday life in the modern world has garnered it the status as the crown jewel of engineering; within this field, the single most crucial concept is the fast Fourier transform algorithm. 
 # The FFT and Its History 
 ## The Fourier Transform
