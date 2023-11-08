@@ -1,4 +1,162 @@
-Introduction
+# Introduction
 Wireless communication theory governs many aspects of long-distance and short-distance information transfer. A user may wish to transmit voice, video, or countless other types of data. Data transferred over the air is most often carried by electromagnetic waves, which are subject to noise and distortion. To make such communication more robust, signal data is converted to a digital format and encoded, before being modulated onto an EM wave. 
 
 There are many encoding and modulation methods that have been developed to protect the signal as it travels from transmitter to receiver. Different methods come with benefits and trade-offs, so simulations are useful in determining what may be best for a certain scenario. This tutorial will cover the methodology to create a computer simulation of a simple communications channel. 
+
+# Basic Principles
+## System Overview 
+
+<img width="771" alt="image" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/76273302/185e3134-0bdf-49c1-9867-bf63267bd838">
+
+The full communication system can be represented by a combination of multiple smaller systems. An input signal is initially sampled and discretized into a string of bits. This step is required for analog signals, such as voice, to convert them into a digital data format. Next, in the encoding phase, some redundant information is added to the data. The purpose of this is to trade-off data throughput to gain a higher chance of error correction and detection at the receiver. Next, the data is modulated onto a carrier wave to be sent over the air. This is necessary to send information at specific frequencies, as is the case for RF communication. The signal then travels through the channel, where it may encounter various forms of distortions. One example is noise, which can be modeled as a random variable that adds to the signal energy and causes information loss. The signal is received at the demodulator, which makes a decision about which bits the wave represents. A decoder then attempts to detect or correct possible decision errors.   
+
+## Modulation
+Modulation is a method used in wireless communication to convert digital information into a signal that can be sent over the air. Bits are broken up into symbols, each of which can be represented using a set of basis functions. These basis functions are chosen in such a way that they can be easily distinguished by the receiver; namely, they are orthogonal. 
+
+Following is an example of breaking up a string of 8 bits into 4 different symbols. From this, it is known that each symbol will be 8/4 = 2 bits, so there are 2^2 = 4 possible symbols that need to be accounted for. 
+
+`00110001`
+
+`00 11 00 01`
+
+|Symbol|Bit Representation|
+|------|------------------|
+|0     | 00               |
+|1     | 01               |
+|2     | 10               |
+|3     | 11               |
+
+Next, the symbols should be represented as a combination of basis functions. For this example, the basis function psi1 = Acos(wt + phi) can be used with 4 different values of A, the signal energy. This is known as Amplitude Shift Keying (ASK). 
+ 
+Visually, the basis function and symbols can be represented in a constellation graph. For ASK, since there is a single basis function, it lies on a single line on the psi axis.  
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/76273302/3c5f257b-4527-418f-aa34-02a5fc8f4093)
+
+There are multiple other possible selections of basis functions. 
+
+* Phase Shift Keying (PSK): Each symbol uses a summation of two basis functions, 90 degrees out of phase (ex: sin and cosine). The amplitudes of the basis functions are confined to have a constant magnitude, so they lie on a single ring.
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/76273302/8ecae2cf-8d7a-45aa-a649-72c66cab2876)
+
+*8-PSK*
+
+* Amplitude Phase Shift Keying (APSK): A combination of PSK and ASK. The basis functions from PSK are used, but no longer with confined amplitudes. The result is that any location on the constellation graph may be used. A special case of this is Quadrature Amplitude Modulation (QAM), which confines the symbols to a rectangular pattern. 
+* Frequency Shift Keying (FSK): Multiple basis functions with varying frequency. Frequency spacing can be chosen with spacing to ensure orthogonality, leading to an M-dimensional constellation. 
+
+## Parameters
+The performance of the communication system is quantified using a few figures of merit. 
+* M: The number of symbols
+* m: Bits per symbol. Related to M and B by m = log2(M)
+* Rs: Symbol rate, in symbols per second.
+* Rb: Bit rate, measured in bits per second.
+* Es: Average energy per symbol. 
+* SNR: Signal to noise ratio. Ratio of average energy in a signal to the energy of noise. 
+* N0: Noise power. 
+* e: Symbol error rate. Probability of classifying a signal incorrectly.
+
+# Software
+## NumPy and Matplotlib
+Python NumPy will be used for this tutorial, but other software such as MATLAB may be used. NumPy is a Python library mainly used for numerical computing and array operations. This makes it a good choice for signal processing applications. Matplotlib will be used in conjunction with Numpy for visualization. 
+
+To begin each tutorial, import Numpy and Matplotlib with
+```
+import numpy as np
+import matplotlib.pyplot as plt
+```
+
+# Basic Tutorial: Modulation with Binary PSK
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/76273302/78250063-b04d-48aa-a489-142909c88450)
+
+For the first tutorial, Binary Amplitude Shift Keying (BPSK) will be used to demonstrate the basics of simulation. As a binary modulation, BPSK uses two symbols, with each symbol representing one bit (“0” or “1”). The constellation is shown above. A red decision boundary is drawn leaving equal area on either side between each symbol. 
+
+## Specifying Parameters
+```
+signal_energy = 1
+SNR = 1
+noise_energy = signal_energy/SNR
+```
+
+To begin, create a variable to store signal energy and set it to 1. Next, create a variable for the signal-to-noise ratio. Initially, set this to 1. A SNR of 1 means there is equal noise power to signal power, and is thus expected to result in a large error rate. This will be varied later in the tutorial. Noise power is then calculated from these values.
+
+```
+sample_size = 10**5
+signal = np.random.randint(0, 2, sample_size)
+```
+## Modulation
+Next, create a test signal using numpy’s random.randint method. This will create an array of zeros and ones of a given sample size. 
+
+```
+def modulate(signal, signal_energy):
+ modulated_signal = 2*(signal - 0.5)*np.sqrt(signal_energy)
+ return modulated_signal
+```
+
+This signal will be directly modulated. Encoding will be skipped for this tutorial. Create a function that can take the signal array and signal energy as input. This function should return a modulated signal that can either be of value -sqrt(Es) or sqrt(Es). This simulates the constellation of the BPSK modulation scheme. For this tutorial, 0 is represented by the negative coefficient, and 1 by the positive. 
+
+## Channel
+```
+def channel(signal, noise_energy):
+ mean = 0
+ variance = noise_energy/2
+ std = np.sqrt(variance)
+ noise = np.random.normal(mean, std, len(signal))
+
+ signal_plus_noise = signal + noise
+
+ return signal_plus_noise
+```
+
+The next function will simulate the channel. For this tutorial, an Additive White Noise Gaussian (AWGN) channel will be assumed. This means that noise is a Guassian random variable that adds to the signal in all of its dimensions. Since BPSK is one-dimensional, a random value can simply be added to the input signal using Numpy random.normal. The variance of this variable is related to the noise power by VAR = ½*N0. 
+
+## Demodulation
+
+```
+def demodulate(signal_plus_noise):
+ demodulated_signal = signal_plus_noise.copy()
+ demodulated_signal[signal_plus_noise < 0] = 0
+ demodulated_signal[signal_plus_noise >= 0] = 1
+ return demodulated_signal
+```
+The demodulator function classifies each signal as 0 or 1 based on the decision boundary. Return an array of bits based on this decision. 
+
+## Error
+```
+def calculate_error(signal, demodulated_signal):
+ errors = np.abs(demodulated_signal - signal)
+ average_error = np.mean(errors)
+ return average_error
+```
+
+## Varying SNR
+
+Finally, to check the error, the above function will compare the output and input signals by subtracting them and averaging the number of ones, which represent the number of mismatches. For non-binary modulation methods, any other counting method may be employed. 
+
+```
+signal_energy = 1
+sample_size = 10**7
+
+SNR_array = np.linspace(0,5,10)
+error_array = np.zeros(len(SNR_array))
+
+for i, SNR in np.ndenumerate(SNR_array):
+  noise_energy = signal_energy/SNR
+
+  signal = np.random.randint(0, 2, sample_size)
+  demodulated_signal = demodulate(channel(modulate(signal, signal_energy), noise_energy))
+  error = calculate_error(signal, demodulated_signal)
+
+  error_array[i] = error
+
+plt.yscale("log")
+plt.scatter(SNR_array, error_array)
+plt.ylabel("Symbol Error Rate")
+plt.xlabel("SNR")
+```
+
+Now that average error can be calculated, it would be interesting to see how error changes with varying SNR. The following script graphs the average error for different SNR levels. 
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/76273302/5391be5b-3870-447e-89c4-ef3e093c3168)
+
+As expected, high SNR greatly reduces the error rate. 
+
+
