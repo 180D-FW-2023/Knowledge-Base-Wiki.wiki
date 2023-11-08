@@ -3,19 +3,6 @@
 # Background
 Beginning as Project Connected Home over IP, Matter is a standard started by some of the most influential technology companies – Amazon, Apple, Google, Samsung, and the Zigbee Alliance. The ultimate goal of matter is to enable interoperability between smart devices created by different manufacturers and brands. As the original name suggests the standard utilizes the widely used Internet Protocol (IP) (commonly known as TCP/IP) as a foundation for the protocol. Addressing a common problem of cloud dependency, an intrinsic property of many current smart home devices, Matter allows for products to run over the local network and does not require proprietary hardware. 
 
-
-# Versions
-### Version 1.0 (October 4, 2022)
-The initial release of the Matter provided a framework for power plugs, lights, and light switches, locks, air conditioners, thermostats, motorized window treatments, TVs, motion sensors, and contact sensors (doors and windows). 
-
-
-### Version 1.1 (May 18, 2023)
-This update to Matter was a behind the scenes update and did not provide any new functionality. The focus was on bug fixes and revision of the existing code base. 
-
-
-### Version 1.2 (October 23, 2023)
-This updated added support for: “Refrigerators, Dishwashers, Laundry Washers, Robotic Vacuums, Smoke and Carbon Monoxide Alarms, Air Quality Sensors, Air Purifiers, and Fan” [1] and improved the specification, certification process, and testing tools for Matter.
-
 # Specification Documents
 These are documents released by the governing body of Matter, Connectivity Standards Alliance (CSA). The information provided in the documents establishes the specifications for supported devices and their implementation. 
 
@@ -55,6 +42,19 @@ This defines the Matter Application Cluster Library (MACL). Clusters combine fun
 
 (Courtesy of The ESP Journal) 
 [[2]](https://blog.espressif.com/matter-clusters-attributes-commands-82b8ec1640a0)
+
+# Versions
+### Version 1.0 (October 4, 2022)
+The initial release of the Matter provided a framework for power plugs, lights, and light switches, locks, air conditioners, thermostats, motorized window treatments, TVs, motion sensors, and contact sensors (doors and windows). 
+
+
+### Version 1.1 (May 18, 2023)
+This update to Matter was a behind the scenes update and did not provide any new functionality. The focus was on bug fixes and revision of the existing code base. 
+
+
+### Version 1.2 (October 23, 2023)
+This updated added support for: “Refrigerators, Dishwashers, Laundry Washers, Robotic Vacuums, Smoke and Carbon Monoxide Alarms, Air Quality Sensors, Air Purifiers, and Fan” [1] and improved the specification, certification process, and testing tools for Matter.
+
 
 [1] https://en.wikipedia.org/wiki/Matter_(standard)
 
