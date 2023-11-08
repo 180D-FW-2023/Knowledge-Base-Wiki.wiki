@@ -159,4 +159,8 @@ Now that average error can be calculated, it would be interesting to see how err
 
 As expected, high SNR greatly reduces the error rate. 
 
+# Conclusion
+While this tutorial provides fundamentals for wireless simulations, there are many more layers of complexity that can be added. Higher order modulations, channel division, and encoding schemes are a few examples of further topics to explore. 
 
+# References
+* *Fundamentals of Wireless Communication* by David Tse and Pramod Viswanath
