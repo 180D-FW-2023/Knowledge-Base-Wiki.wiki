@@ -46,4 +46,4 @@ https://www.investopedia.com/terms/m/mooreslaw.asp
 
 https://www.techtarget.com/searchvirtualdesktop/definition/GPU-graphics-processing-unit#:~:text=Graphics%20processing%20units%20came%20to,intensive%20tasks%20unrelated%20to%20graphics.
 
-
+"Computer Organization and Design" by Pattersson and Hennessy.
