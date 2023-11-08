@@ -1,0 +1,4 @@
+Introduction
+Wireless communication theory governs many aspects of long-distance and short-distance information transfer. A user may wish to transmit voice, video, or countless other types of data. Data transferred over the air is most often carried by electromagnetic waves, which are subject to noise and distortion. To make such communication more robust, signal data is converted to a digital format and encoded, before being modulated onto an EM wave. 
+
+There are many encoding and modulation methods that have been developed to protect the signal as it travels from transmitter to receiver. Different methods come with benefits and trade-offs, so simulations are useful in determining what may be best for a certain scenario. This tutorial will cover the methodology to create a computer simulation of a simple communications channel. 
