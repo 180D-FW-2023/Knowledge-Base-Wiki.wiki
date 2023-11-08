@@ -94,7 +94,7 @@ In continuation to the radio frequency application discussed above, the FFT is a
 
 <img width="799" alt="Screen Shot 2023-11-07 at 12 35 33 AM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/92016349/d0b70296-7268-415a-9d77-f3875a6feb97">
 
-_Figure 12: FFT of an AM modulated signal on an oscilloscope
+_Figure 12: FFT of an AM modulated signal on an oscilloscope, revealing the carrier signal and sideband signals_
 
 # Conclusion
 The fast Fourier transform is often regarded as the most important algorithm ever invented; the ingenuity of its derivation combined with its utility has granted it the status of an irreplaceable staple in applied sciences. The algorithm's application spans countless fields of interest and continues to spearhead proposed solutions to complicated engineering problems. It would be nearly impossible to traverse the modern world without encountering a piece of technology harnessing the fast Fourier Transform, which inextricably ties its importance to humanity's natural dependence on sensory input and guarantees it eternal relevance.  
