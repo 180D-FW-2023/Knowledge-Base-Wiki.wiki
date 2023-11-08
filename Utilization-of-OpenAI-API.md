@@ -1,7 +1,7 @@
 # Introduction
 Most people know that the OpenAI ChatGPT is one of the most innovative, helpful assistant that has been released in the recent year of 2022, being popularized as an intelligent tool and an AI companion. However, there is much more that could be done by using the API, which can not only generate text, but also convert speech to text, generate images, process image inputs, and more. The basis of ChatGPT is built up from the models that can be accessed through the API, where a variety of them offer different services and at various price points. Some models are built to communicate like humans, and others to use embeddings, meaning that it helps to search, classify, and compare text. Since some models are developed before and after ChatGPT, they can be both less and more advanced in capabilities.
 
-## The OpenAI API
+# The OpenAI API
 An API is a service that allows a user to use programs from a third party, where the user requests and the API responds. For OpenAI, this means that the user will be able to use different models by creating requests that specify which model they would like to use, with the proper parameters, settings, and content. 
 There are some things to note regarding the API. The text generation models, or generative pre-trained transformers (GPT), have been trained to receive and process input to understand what it means. As a result, the user must design inputs that are known as "prompts", which may include instructions or examples that help the model understand its objective. With the input, some models that use text embedding, which is a vector representation of a piece of data that has parts of its meaning and content saved, to achieve functions like searching, classification, recommendation, completing the blanks, etc. The input is broken up into tokens, which are commonly occurring sequences of characters and usually about 4 characters per token. The number of tokens that can be input and output in total is limited to a max number depending on the model. 
 
@@ -58,3 +58,16 @@ response = client.embeddings.create(
 
 print(response)
 ```
+Some models are able to do embeddings well, while others specialize in chat completions. They have different strengths, and there are many models to choose from, so keep that in mind while selecting one for your task!
+
+## Models
+Provided with continuous updates overtime, the OpenAI API offers a wide selection of models with varying capabilities, each at a different price point for input, output, and possible fine-tuning. Here are some of the models available:
+| Model | Description |
+| ----------- | ----------- |
+| GPT-4 and GPT-4 Turbo | An improvement to GPT-3.5, this model can hold a conversation and code |
+| GPT-3.5 | Improving on GPT-3, the Turbo version is used by ChatGPT and it can hold a conversation and code |
+| DALL·E | Specializes in generating and editing images with conversational prompts |
+| TTS | Converts text to human-like speech |
+| Whisper | Given an audio, turns it into text |
+| Moderation | Used to detect whether text may be inappropriate for children |
+| GPT-3 (Legacy) | The affordable models that can hold a conversation and code |
