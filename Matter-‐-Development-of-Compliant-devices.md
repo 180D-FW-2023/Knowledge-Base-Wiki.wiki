@@ -15,3 +15,35 @@ This update to Matter was a behind the scenes update and did not provide any new
 
 ### Version 1.2 (October 23, 2023)
 This updated added support for: “Refrigerators, Dishwashers, Laundry Washers, Robotic Vacuums, Smoke and Carbon Monoxide Alarms, Air Quality Sensors, Air Purifiers, and Fan” [Wikipedia] and improved the specification, certification process, and testing tools for Matter.
+
+# Specification Documents
+These are documents released by the governing body of Matter, Connectivity Standards Alliance (CSA). The information provided in the documents establishes the specifications for supported devices and their implementation. 
+
+### Matter Standard Namespace Specification
+[Version 1.2: ](https://drive.google.com/file/d/1yoKsiMNq7J7Hrcj5feCBBKJDIYEdRzyS/view?usp=sharing)
+The purpose of namespaces is to establish unique identifiers for devices and their associated properties. For example Matter defines the namespace “Common Compass Direction Namespace” by ID `0x02`. The subsequent tags or properties associated with this namespace are as follows: 
+`0x00 Northward`
+`0x01 North-Eastward`
+`0x02 Eastward`
+`0x03 South-Eastward`
+`0x04 Southward`
+`0x05 South-Westward`
+`0x06 Westward`
+`0x07 North-Westward`
+
+
+### Matter Device Library Specification
+[Version 1.2: ](https://drive.google.com/file/d/1D9jIocr2h-lY-8N_bn0RlcIGDL9iPNC6/view?usp=sharing)
+The purpose of this device library specification is to define “fundamental requirements for Matter Device Types” [CSA]. For example, a contact sensor, ID `0x0015` must have the following properties in order to be considered a contact sensor within the Matter standard:
+`0x0003 Identity `
+`0x0045 Boolean State`
+
+
+### Matter Core Specification
+[Version 1.2: ](https://drive.google.com/file/d/1E8XDoLhTrMGrTHKLJrpz2B1-7vHZh8gx/view?usp=sharing)
+This document outlines the fundamental requirements of the Matter standard to enable it to function over Internet Protocol or TCP/IP. An example of an important definition in the core specification is the product identifier (Product ID, PID). This is a 16-bit number that identifies the product under a certain vendor. These PIDs must be unique for each product under the vendor’s Vendor ID or VID. For example if Test Vendor #1 with VID `0xFFF1` uses the the PID `0x0001`, Test Vendor #2 with VID `0xFFF2` may also use the PID `0x0001` regardless of the device types. On the other hand if Test Vendor #1 has two products they can not both share PID `0x0001`. 
+
+### Matter Application Cluster Specification
+[Version 1.2: ](https://drive.google.com/file/d/1CtuEbdsgNYyGfIa7D9-5rzXaCkSpRHAj/view?usp=sharing)
+This defines the Matter Application Cluster Library (MACL). Clusters combine functions that are commonly used together into a building block for larger applications. An example of a cluster would be an On/Off cluster which tells a group of things to turn on and off. If one were to combine the On/Off cluster with a Level control cluster, it would be possible to configure groups of lights to dim to a defined level and to turn on and off in unison. 
+
