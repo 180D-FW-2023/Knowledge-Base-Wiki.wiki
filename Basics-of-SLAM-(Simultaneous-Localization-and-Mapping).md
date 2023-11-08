@@ -33,7 +33,7 @@ The SLAM system depicted hinges on a complex interplay between front-end sensor 
 
 In SLAM, the primary challenge lies in graph optimization—correcting for the drift and integrating disparate data snapshots into a unified model. The system must iteratively refine this graph to correct any deviations and ensure the robot's understanding of its environment remains accurate, a task complicated by the need to balance computational efficiency with precision.
 
-### Odometry
+### What is Odometry
 
 <img align="right" src="http://www.fsd.mw.tum.de/wp-content/uploads/NAV_Odometry.png">
 
@@ -41,7 +41,7 @@ Odometry involves the use of data from motion sensors to estimate changes in an 
 
 <div style="clear: both;"></div>
 
-### PointClouds
+### What are PointClouds
 
 Point clouds are sets of data points in space, usually produced by 3D scanners or stereo cameras. These scanners emit various forms of radiation (like laser light) and measure the reflected signals to calculate the distance of objects from the scanner, thus generating a "point cloud" that represents the environment. Point clouds are essential in SLAM as they provide the raw data for the map of the environment that the SLAM system is trying to create.
 
@@ -49,7 +49,34 @@ Point clouds are sets of data points in space, usually produced by 3D scanners o
 
 ## Intuition
 
-At its core, SLAM is about acquiring data from sensors to make informed decisions about the environment and the agent's position. The challenge lies in the uncertainty and noise associated with sensor data and the constantly changing environment. SLAM systems must be robust to these challenges and be able to operate in dynamic and complex environments.
+**Ideal Situation** 
+
+<img height="200px" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/12295627/a573e3b8-2979-444b-8375-a0f08b63d809">
+<img height="200px" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/12295627/7ce9b83e-163d-4db9-891d-70a3271bda43">
+
+We start off by approaching this problem naively by considering the behaviors in an ideal world. We will be able to solve the localization part of the problem simply through the odometry data from the robot (left image). At the same time, there will also be no uncertainty or errors in the lidar measurements, which gives the robot perfect information about its surroundings, solving the mapping part of the problem too.
+
+<img height="200px" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/12295627/b932225c-28a6-4e50-8696-64130e430fc2">
+
+As the robot drives around the environment, it continues picking up more lidar points about its surroundings and also keeps track of its relative position using its odometry data while doing so.
+
+**Less Ideal Situation - Lidar is accurate but large uncertainty in Odometry**
+
+<img height="200px" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/12295627/514c4c79-ba2e-4c96-a815-d343ceb7d4a2">
+
+Now consider our less ideal situation where the lidar is accurate but the odometry sensor isn't as accurate (e.g. wheel slippage is a common source of error for wheel encoders). When the robot moves around in the real world, the computer estimates the point cloud points relative to the odometry, causing mismatch between the ground truth point cloud and the recorded point cloud.
+
+**Using Pose Graph Optimization**
+
+<img height="200px" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/12295627/5e2bf290-386e-4734-bd98-07ca566d0a97">
+
+The crux of SLAM algorithms lies in the pose graph optimization solution. In pose graph nomenclature, a "pose" refers to the positional data from the lidar and the odometry at a point in time, and an "edge" refers to the constraints between poses. By optimizing the constraints, we can align the point cloud data between poses to obtain the best approximation possible of the entire environment.
+
+**Loop Closure**
+
+<img height="200px" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/12295627/bfffc29d-35b9-4edd-a9d0-c71c41423e99">
+
+Finally, to identify and correct for previously visited areas, we can "close the loop" and reduce cumulative errors in the map and location estimates. This step is crucial for maintaining accurate mapping over time by reconciling the robot's current understanding of its location with past observations.
 
 ## Algorithms
 
@@ -74,3 +101,9 @@ SLAM's versatility enables its application across diverse sectors:
 - Underwater Exploration: Autonomous underwater vehicles use SLAM to explore the ocean's depths, where GPS signals cannot penetrate.
 
 These applications showcase SLAM's ability to empower machines to understand and move through the world with a degree of autonomy that was previously unattainable.
+
+# 4. References
+
+[1] H. Durrant-Whyte and T. Bailey, "Simultaneous localization and mapping: part I," in IEEE Robotics & Automation Magazine, vol. 13, no. 2, pp. 99-110, June 2006, doi: 10.1109/MRA.2006.1638022.
+[2] https://www.mathworks.com/discovery/slam.html
+[3] https://www.baeldung.com/cs/slam
