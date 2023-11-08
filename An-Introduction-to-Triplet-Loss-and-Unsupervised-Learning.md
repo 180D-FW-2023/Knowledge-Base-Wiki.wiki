@@ -45,7 +45,11 @@ Addressing Common Challenges
 
 
 ## TensorFlow Code Example
-Below is a simple TensorFlow code snippet that illustrates how to use the tensorflow_addons triplet loss function. We create a simple neural network with a single dense layer for embedding the mnist number dataset. The TripletSemiHardLoss() function calculates the triplet loss and the model is a Keras model that computes the embeddings for the anchor, positive, and negative input tensors.
+Below is a simple TensorFlow code snippet that illustrates how to use the tensorflow_addons triplet loss function. We create a simple neural network with a single dense layer for embedding the MNIST handwritten digit dataset. The dataset contains a large collection of handwritten digits commonly used for training various image processing systems.
+
+<img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/350d71d6-9899-41ef-b00b-81eed003bd3d" alt="mnist" width="500"/>
+
+The TripletSemiHardLoss() function calculates the triplet loss and the model is a Keras model that computes the embeddings for the anchor, positive, and negative input images from the MNIST dataset. Our goal is to be able to have the model learn the distinctions between the various digits.
 ```
 pip install -U tensorflow-addons
 ```
