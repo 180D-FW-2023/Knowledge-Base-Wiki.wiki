@@ -32,7 +32,7 @@ Figure 2. An example of a man-in-the-middle attack.[5]
 ### SQL injections
 A SQL injection is an attack where malicious SQL statements are inserted to a database and then executed. This type of attack can be used to dump the database contents, tamper with or destroy data, or take administrative control of the server.[6]
 ### Weak authentication
-Another common security risk is not prompting users to use strong authentication measures such as strong passwords and 2-factor authentication (2FA).
+Another common security risk is not prompting users to use strong authentication measures such as strong passwords and 2-factor authentication (2FA). This applies more to IoT "smart home" devices, which are intended for the average consumer rather than a cybersecurity expert.
 ### Fault injection attacks
 Fault injection attacks refer to physical attacks on devices to purposefully introduce a glitch and change the behavior of the device. It can be accomplished through voltage glitching, clock glitching, electromagnetic injection, or other physical methods of affecting the system.[7]
 ### Remote control of devices
