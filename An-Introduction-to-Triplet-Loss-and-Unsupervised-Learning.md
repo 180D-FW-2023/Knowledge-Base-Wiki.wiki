@@ -1,6 +1,6 @@
 # An Introduction to Triplet Loss and Unsupervised Learning
 
-## Introduction
+## Overview
 Unsupervised learning is a type of machine learning where the system tries to learn patterns and structure from data without being explicitly told what to look for. This is different from supervised learning where the system is given a lot of examples with correct answers (like a teacher providing the solutions to math problems in class) and the goal is to learn to produce the correct answer when given new problems.
 
 Imagine you have a large pile of different colored and shaped blocks and you're asked to organize them. No one tells you how to do it; there are no rules laid out for sorting by color, shape, or size. You look at the blocks, start to notice patterns, and decide to group them in a way that makes sense to you, Maybe all the red blocks together, the square blocks in another group, and so on. You're learning to categorize the blocks based on the features you observe.
