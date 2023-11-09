@@ -33,7 +33,7 @@ Next, the symbols should be represented as a combination of basis functions. For
 Visually, the basis function and symbols can be represented in a constellation graph. For ASK, since there is a single basis function, it lies on a single line on the psi axis.  
 
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/76273302/3c5f257b-4527-418f-aa34-02a5fc8f4093)
-* 4-ASK *
+*4-ASK*
 
 There are multiple other possible selections of basis functions. 
 
@@ -70,7 +70,7 @@ import matplotlib.pyplot as plt
 # Basic Tutorial: Modulation with Binary ASK
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/76273302/78250063-b04d-48aa-a489-142909c88450)
 
-For the first tutorial, Binary Amplitude Shift Keying (BASK) will be used to demonstrate the basics of simulation. As a binary modulation, BASK uses two symbols, with each symbol representing one bit (“0” or “1”). The constellation is shown above. A red decision boundary is drawn leaving equal area on either side between each symbol. 
+For the first tutorial, Binary Amplitude Shift Keying (B-ASK) will be used to demonstrate the basics of simulation. As a binary modulation, B-ASK uses two symbols, with each symbol representing one bit (“0” or “1”). The constellation is shown above. A red decision boundary is drawn leaving equal area on either side between each symbol. 
 
 ## Specifying Parameters
 ```
