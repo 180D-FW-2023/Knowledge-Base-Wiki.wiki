@@ -18,6 +18,7 @@ Following is an example of breaking up a string of 8 bits into 4 different symbo
 `00110001`
 
 `00 11 00 01`
+`0 3 0 1`
 
 |Symbol|Bit Representation|
 |------|------------------|
