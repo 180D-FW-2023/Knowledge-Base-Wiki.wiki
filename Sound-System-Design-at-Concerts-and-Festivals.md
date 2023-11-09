@@ -1,11 +1,11 @@
-**Introduction
+**Introduction**
 
 Sound system design is a critical aspect of any live concert or festival, determining how well the audience hears and experiences the performance. This technical yet creative field involves a careful blend of equipment choice, acoustic considerations, and system configuration to deliver clear and impactful sound. In this article, I will go into the essential elements of sound system design, including the components used, the software that aids in system optimization, and the process of designing a system tailored to specific event needs.
 
 <img width="380" alt="Screenshot 2023-11-08 at 11 30 13 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/74342955/b2d2e845-a2b3-4e5e-bb01-2d46bb5b49e2">
 
 
-**Fundamentals of Sound System Design
+**Fundamentals of Sound System Design**
 
 Sound System design has a couple major components:
 
@@ -39,7 +39,7 @@ Phase Alignment: Phase alignment ensures that the sound waves from different spe
 
 Feedback Management: Feedback occurs in a sound system when a microphone picks up sound from the speaker it is feeding into and re-amplifies it, creating a loop. The result is often a loud, screeching noise that can be disturbing to the audience and damaging to the sound system. Managing feedback is a critical aspect of sound system design and operation.
 
-Hardware in Sound System Design
+**Hardware in Sound System Design**
 The hardware in sound systems is a multifaceted field that plays a large role in ensuring sound is efficiently and properly delivered to large crowds. Each piece of hardware has a lot of research and thought put into it.
 
 Microphones come in various forms, each tailored to specific tasks within a sound environment. Dynamic microphones stand robust in high-SPL (Sound Pressure Level) situations typical of live concerts. Condenser microphones, known for their sensitivity and broader frequency response, require an additional power source, commonly phantom power, to operate. For a touch of warmth in the audio, ribbon microphones are occasionally employed, especially in environments where the intricacies of sound are celebrated, like studio recordings.
@@ -54,7 +54,7 @@ Cables and connectors are the veins and arteries of sound system design, carryin
 
 Monitoring systems like in-ear monitors and stage monitors are essential for performers. In-ear monitors provide a clear mix of the sound directly to the artists' ears, reducing stage volume and the risk of feedback. Stage monitors, although more traditional, serve a similar purpose but are placed strategically on stage to direct sound toward the performers.
 
-Software
+**Software**
 
 The software complements the hardware in a sound system by offering tools for configuration, control, and optimization. Digital Audio Workstations (DAWs) such as Pro Tools, Logic Pro, and Ableton Live, are crucial in music production for recording, mixing, and mastering. Live performance software like MainStage can manipulate sounds in real-time during concerts.
 
