@@ -64,10 +64,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 ```
 
-# Basic Tutorial: Modulation with Binary PSK
+# Basic Tutorial: Modulation with Binary ASK
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/76273302/78250063-b04d-48aa-a489-142909c88450)
 
-For the first tutorial, Binary Amplitude Shift Keying (BPSK) will be used to demonstrate the basics of simulation. As a binary modulation, BPSK uses two symbols, with each symbol representing one bit (“0” or “1”). The constellation is shown above. A red decision boundary is drawn leaving equal area on either side between each symbol. 
+For the first tutorial, Binary Amplitude Shift Keying (BASK) will be used to demonstrate the basics of simulation. As a binary modulation, BASK uses two symbols, with each symbol representing one bit (“0” or “1”). The constellation is shown above. A red decision boundary is drawn leaving equal area on either side between each symbol. 
 
 ## Specifying Parameters
 ```
