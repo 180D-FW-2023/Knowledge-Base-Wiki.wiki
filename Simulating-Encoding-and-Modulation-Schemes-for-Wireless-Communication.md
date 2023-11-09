@@ -33,6 +33,7 @@ Next, the symbols should be represented as a combination of basis functions. For
 Visually, the basis function and symbols can be represented in a constellation graph. For ASK, since there is a single basis function, it lies on a single line on the psi axis.  
 
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/76273302/3c5f257b-4527-418f-aa34-02a5fc8f4093)
+
 *4-ASK*
 
 There are multiple other possible selections of basis functions. 
