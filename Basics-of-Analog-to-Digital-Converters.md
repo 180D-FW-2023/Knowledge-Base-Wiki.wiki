@@ -12,6 +12,8 @@ One of the main reasons ADCs are used is to achieve precision and accuracy in si
 
 **Signal Processing** 
 
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/46458244/78ac920e-bed1-4ac7-98de-497f9e1289e2)
+
 As stated earlier, digital signals are easier to process, manipulate, and transmit. An expansive library of digital signal processing techniques become available to us after converting analog signals to digital, such as filtering, modulation, and encryption, which are valuable in communication systems and Audio/Image processing. Many sensors produce analog signals. ADCs role in converting these signals into digital formats for further analysis and processing is crucial. In fields like healthcare, environmental monitoring, and automation, sensors provide crucial data that must be digitized to be interpreted.
 
 **Storage and Retrieval**
@@ -20,13 +22,17 @@ Digital Data can easily be stored, retrieved, and archived without a significant
 
 **Communication Systems**
 
-In the telecommunication field, data is predominantly transmitted in digital form because of its resistance to noise and ease in signal processing. ADCs are used ina wide range of communication systems, including cellular networks, Wi-Fi, and wired telecommunications, to convert voice, video, and data into digital signals for transmission.
+In the telecommunication field, data is predominantly transmitted in digital form because of its resistance to noise and ease in signal processing. ADCs are used in a wide range of communication systems, including cellular networks, Wi-Fi, and wired telecommunications, to convert voice, video, and data into digital signals for transmission.
 
 **Audio Recording**
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/46458244/a16f393f-b2d1-4e2c-93fe-73866fbc6bcf)
 
 In the music and entertainment industry, ADCs are used to capture analog audio signals from microphones and musical instruments, converting them to digital audio files. This audio data can be manipulated, mixed, and stored for playback and/or distribution.
 
 **Medical Imaging**
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/46458244/4c5db159-f80b-4f8a-b1d7-01afb9babe9f)
 
 In medical diagnostics, devices like MRI machines and X-ray detectors use ADCs to convert the analog signals from patients' bodies into digital images that can be analyzed by medical professionals. The precision and flexibility of digital data are vital for accurate diagnoses.
 
@@ -42,6 +48,8 @@ AD570 8-bit successive-approximation analog-to-digital converter
 
 **Sampling** 
 
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/46458244/2bf4e7e0-7d06-4106-a913-2b76b189b8f1)
+
 Sampling is the foremost step in ADC operation. Continuous analog signals like audio, visual, and sensory inputs are sampled at a chosen frequency (sampling frequency) in order to capture discrete data points. Sampling frequency is critical in determining the conversion's quality and accuracy. According to the Nyquist-Shannon theorem, sampling frequency should be at least twice the highest frequency component of the analog signal to avoid aliasing. Aliasing, in the context of signal processing, occurs when a continuous signal is sampled at too low a rate, leading to inaccuracies in the representation of the original signal. This phenomenon results in the creation of false or "alias" frequencies in the digitized signal. Aliasing can cause distortion and misinterpretation of signals. 
 
 **Quantization**
@@ -49,6 +57,8 @@ Sampling is the foremost step in ADC operation. Continuous analog signals like a
 After sampling, the continuous analog signal values are converted into discrete digital values, usually in binary values. This is the process of mapping sample values into a finite set of discrete levels or quantization steps. The number of quantization levels (bits) determines the resolution of the ADC. For example, an 8-bit ADC can be represent the analog signal using 2^8 = 256 discrete levels.
 
 **Encoding** 
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/46458244/9f5c3793-f1a7-452d-955b-457a4192c840)
 
 The final step of conversion is encoding, where the quantized values are represented in binary format (0s and 1s). Each quantization level corresponds to a unique binary code. For example, in an 8-bit ADC, each of the 256 quantization levels is associated with a unique 8-bit binary code. 
 
@@ -74,6 +84,7 @@ Resolution of an ADC is determined by the number of bits used in quantization. H
 
 ## **Jitter**
 
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/46458244/63a5b992-73eb-4047-aca2-a3a71922aa80)
 Jitter is a temporal variation in the time at which a signal transitions occur. It can occur in the clock signal used by an ADC, affecting the timing of the sampling process. Jitter can be introduced by various factors, such as signal interference, clock signal instability, and imperfections in the electronic components. Jitter has a significant impact on ADC performance, especially in high-frequency applications, and can lead to inaccurate data conversion and distortion of the digital output. The impact of jitter on ADC performance can manifest in several ways
 
 **Reduced Effective Resolution**
