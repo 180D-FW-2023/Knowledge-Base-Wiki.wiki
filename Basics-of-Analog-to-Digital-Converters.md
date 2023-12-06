@@ -42,7 +42,7 @@ AD570 8-bit successive-approximation analog-to-digital converter
 
 **Sampling** 
 
-Sampling is the foremost step in ADC operation. Continuous analog signals like audio, visual, and sensory inputs are sampled at a chosen frequency (sampling frequency) in order to capture discrete data points. Sampling frequency is critical in determining the conversion's quality and accuracy. According to the Nyquist-Shannon theorem, sampling frequency should be at least twice the highest frequency component of the analog signal to avoid aliasing **[More on Aliasing]**. 
+Sampling is the foremost step in ADC operation. Continuous analog signals like audio, visual, and sensory inputs are sampled at a chosen frequency (sampling frequency) in order to capture discrete data points. Sampling frequency is critical in determining the conversion's quality and accuracy. According to the Nyquist-Shannon theorem, sampling frequency should be at least twice the highest frequency component of the analog signal to avoid aliasing. Aliasing, in the context of signal processing, occurs when a continuous signal is sampled at too low a rate, leading to inaccuracies in the representation of the original signal. This phenomenon results in the creation of false or "alias" frequencies in the digitized signal. Aliasing can cause distortion and misinterpretation of signals. 
 
 **Quantization**
 
@@ -52,7 +52,7 @@ After sampling, the continuous analog signal values are converted into discrete 
 
 The final step of conversion is encoding, where the quantized values are represented in binary format (0s and 1s). Each quantization level corresponds to a unique binary code. For example, in an 8-bit ADC, each of the 256 quantization levels is associated with a unique 8-bit binary code. 
 
-Different ADC architectures use various techniques to perform these stages. [Brief explanation of a few for now]
+Different ADC architectures use various techniques to perform these stages. 
 
 **Successive Approximation ADC**: This is one of the most widely used ADC architectures. It approximates the input signal through a series of binary-weighted comparisons. It starts with the most significant bit and works its way down, comparing the input signal to a midpoint value and determining whether each bit should be set to 1 or 0. The process repeats until all bits are determined.
 
