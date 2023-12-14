@@ -14,17 +14,17 @@ For color images, recall that they are typically split into RGB format, that is,
 
 # Feature Detection
 
-When you or I see an object, for example a cat, how do we determine it is a cat? Is it the pointy ears? The shape of its nose and whiskers? One can say that the pointy ears and whiskers are defining _features_ of a cat. Thus, if we see an object with pointy ears, a triangular shaped nose and whiskers, we classify that object as a cat (or some cat-like object). Similarly, this is how computers classify images. 
+When you or I see an object, for example a cat, how do we determine it is a cat? Is it the pointy ears? The shape of its nose and whiskers? One can say that the pointy ears and whiskers are defining _features_ of a cat. Thus, if we see an object with pointy ears, a triangular shaped nose and whiskers, we classify that object as a cat (or some cat-like object). CNNs use a similar approach to classify images.
 
 ![Feature Detection](https://i.stack.imgur.com/T3a83.png)
 
-CNNs can be set up to extract lower level features, mid-level features, and high-level features just like a human processes objects. Lower level features would include smaller details like a mole, mid-level features like ear shape, and high level features like the whole face. How exactly does it work, though?  We see that we can extract different features through the use of _kernels_. By doing so, we can overcome many of the challenges associated with object detection outlined below.
+CNNs can be set up to extract lower level features, mid-level features, and high-level features just like a human processes objects. Examples of lower level features include smaller details like a mole, while mid-level features would entail larger details such as ear shape, and high level features can encompass the whole face. How exactly does it work, though?  We can extract different features through the use of _kernels_. By doing so, we can overcome many of the challenges associated with object detection outlined below.
 
 ![Challenges](https://cs231n.github.io/assets/challenges.jpeg)
 
 # Learning Features with Convolutional Layers
 
-If you are familiar with Fully Connected Neural Networks, you may know that between different layers of such a network, the matrix that multiplies from one layer to the next is equal to the dimensions of the sizes of the two layers (e.g. if each data point in layer 1 had 10 variables and each data point in layer 2 had 15 variables, then the matrix connecting them is of size 10x15, which is equivalent to 150 trainable parameters). This does not scale well with larger images; furthermore, the fact that all parts of an image are used as input to the next layer means that there is no spatial information processed.
+If you are familiar with Fully Connected Neural Networks, you may know that between different layers of such a network, the matrix that multiplies from one layer to the next is equal to the dimensions of the sizes of the two layers (e.g. if each data point in layer 1 had 10 variables and each data point in layer 2 had 15 variables, then the matrix connecting them is of size 10x15, which is equivalent to 150 trainable parameters). This does not scale well with larger images. For example, a flattened 28x28 image (that is, converted into a vector of size 1x28<sup>2</sup>, or 1x784) feeding into a hidden layer of size 10 means that there are 7840 trainable parameters just for this one layer alone. Furthermore, the fact that all parts of an image are used as input to the next layer means that there is no spatial information processed.
 
 In contrast, in a CNN the matrix used is a small kernel matrix typically of size 3x3 or 5x5. This kernel matrix is then "dragged" across an image to produce a convolved result that is passed on to further layers. If you have learned about the "flip and drag" technique when learning about convolutions in your systems and signals class, this is where the "Convolutional" in Convolutional Neural Networks comes from (minus the flip part)! As each pixel at the output of the convolutional layer is based on a portion of the input, we are able to encode information spatially, which we could not do with Fully Connected Neural Networks.
 
@@ -49,14 +49,14 @@ The Max-pool layer takes a certain area - typically 2x2, and pools it together, 
 
 Typically, the areas that are pooled together do not overlap. Rather, when the max-pool algorithm moves from one area to the next, it shifts over by 2 pixels instead of 1. Thus, we can say that it has a _stride_ of 2. In contrast, with the Convolutional layer a stride of 1 is common.
 
-Why exactly do we use max-pooling? The intuitive understanding is that it reduces the training parameters and thus the training cost, and the reduction in parameters also controls overfitting. In general, overfitting is when a model is trained too closely to its training set, generalizing poorly to test data. Ultimately, by overfitting, the model is able to tolerate distortions in the image. 
+Why exactly do we use max-pooling? The intuitive understanding is that it reduces the training parameters and thus the training cost, and the reduction in parameters also mitigates overfitting. For those unaware of what this means, overfitting describes the undesired outcome when a model matches its training data too closely and generalizes poorly to test data. 
 
 ![Overfitting](https://www.mathworks.com/discovery/overfitting/_jcr_content/mainParsys/image.adapt.full.medium.svg/1686825007300.svg)
 
 Furthermore, by max-pooling, we are able to take out less important information, leaving the larger, more important values. This is an example of _downsampling_. By reducing computational intensity, reducing overfitting, and stripping out unnecessary detail, we are killing 3 birds with one stone through the use of the max-pool layer.
 
 ## Fully Connected Layers
-Typically, after multiple pairs of convolutional and max-pool layers, we have a small fully-connected neural network. Why do we still include it if we talked about how it can't process information spatially and scales poorly with images?
+Typically, after multiple pairs of convolutional and max-pool layers, we have a small fully-connected neural network. Why do we still include it if it can't process information spatially and scales poorly with images?
 
 The fact that CNN layers process parts of an image at a time means that it is able to extract information in specific portions of the image, but we do not currently have a means of processing all that information together. We don't want to be classifying an image on its parts, but rather its whole. Thus, we add some fully connected layers to mix all the information of that image together.
 
@@ -70,7 +70,7 @@ As you can see, a typical model consists of pairs of convolutional and max-pool 
 # Applications
 CNNs have found varied applications within the world of technology. Here are some example of usage of CNNs, but this is by no means an exhaustive list.
 ## Autonomous Vehicles
-As an autonomous vehicle is driving on the road, it needs to be able to detect outside objects such as pedestrians, pets, other vehicles, buses, etc. By training a CNN on common features of those objects, such as headlights for cars and buses, bipedal motion for human pedestrians, colored for and four-legged motion for dogs, and more, a CNN is able to detect objects on the road and signal the autonomous vehicle to react accordingly.
+As an autonomous vehicle is driving on the road, it needs to be able to detect outside objects such as pedestrians, pets, other vehicles, buses, etc. By training a CNN on common features of those objects, such as headlights for cars and buses, bipedal motion for human pedestrians, and more, a CNN is able to detect objects on the road and signal the autonomous vehicle to react accordingly.
 
 ![Autonomous Vehicle Object Detection](https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/blogs/22606/images/2eb44de-bc20-bead-638a-bbb7353d5_CNN_3.png)
 
