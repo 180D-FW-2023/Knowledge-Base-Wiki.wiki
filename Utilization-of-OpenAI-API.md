@@ -49,7 +49,17 @@ messages=[{
 
 This could help expand the context in the cases of long examples and modify the responses so that they're closer to what the user needs at a higher cost. 
 
-One of the parameters in chat-completions endpoint is the temperature. The temperature value should be adjusted based on which outputs should be varied and which ones should remain the same no matter what. For reference, a temperature value of 0 means the most determinant outputs, meaning that the outputs do not change when the same text is input. A value of 1 means the most non-determinant outputs, which means the same input produces very different outputs.
+One of the parameters in chat-completions endpoint is the temperature. The temperature value should be adjusted based on which outputs should be varied and which ones should remain the same no matter what. For reference, a temperature value of 0 means the most determinant outputs, meaning that the outputs do not change when the same text is input. A value of 1 means the most non-determinant outputs, which means the same input produces very different outputs. In this case, one would want a higher value for the temperature, because a different output is desired when the question is asked every time. Having a temperature of 1 would be too high since it may be over-creative and stop following the format given. For having a varying response that still follows the format, a temperature of 0.6-0.8 is a good balance. The resulting request would look something like this:
+
+```python
+result = openai.ChatCompletion.create(
+        model=model_name,
+        messages=[{...},{...}],
+        temperature=0.6,
+        max_tokens=512
+        )
+```
+
 
 ## Applying to an Exercise Trainer 
 
