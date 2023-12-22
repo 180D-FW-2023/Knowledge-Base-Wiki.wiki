@@ -31,6 +31,22 @@ messages=[{
 ```
 There are different roles within a single model: "system", "user", and "assistant." If ground truths, which are prompts and responses that are known, are available and short, then shot-prompting to help with formatting is optimal. However, the most important role for indicating formatting is the system, where one can determine the many conditions for inputting the specified response without the back and forth prompting. In this case, shot-prompting is used, and upon receiving this message, the assistant will respond with the format of a lowercase, single word (or phrase) animal. Examples have been given before the final prompt is given in the form of the user. 
 
-One thing to remember with shot-prompting is that not only does it require already known examples, it also sometimes lead to a skewed/over-fitting response, where the model only uses the example outputs as its own response. This is especially the case for examples that are long and extremely specific, because the model does not have enough computational power to determine the pattern of the response with limited context. 
+One thing to remember with shot-prompting is that not only does it require already known examples, it also sometimes lead to a skewed/over-fitting response, where the model only uses the example outputs as its own response. This is especially the case for examples that are long and extremely specific, because the model does not have enough computational power to determine the pattern of the response with limited context. Additionally, since model input and output length is limited by the amount of tokens each model can take, it is difficult to make multiple examples if they are long.
+
+Having multiple chat completions instead of just one, where the result of one is used in the next one is a great way to further modify the output to what the user may want. For instance, if an adjective needs to be added to the animal's name, the next prompt could directly ask for it:
+
+```python
+text = "Add an adjective to " + previous_answer
+messages=[{
+            "role": "system",
+            "content": "You are a kindergarten teacher taking care of kids."
+
+        },{
+            "role": "user",
+            "content": text
+        }]
+```
+
+This could help expand the context in the cases of long examples and modify the responses so that it's closer to what the user needs. 
 
 The process will now go through an expansive example of a GPT-3.5 turbo fitness trainer that suggests exercises based on a person's needs, statistics, and the length of time requested. The the generative AI is adjusted with specific prompts and responses to accommodate to the user's needs.
