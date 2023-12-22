@@ -47,6 +47,10 @@ messages=[{
         }]
 ```
 
-This could help expand the context in the cases of long examples and modify the responses so that it's closer to what the user needs. 
+This could help expand the context in the cases of long examples and modify the responses so that they're closer to what the user needs at a higher cost. 
+
+One of the parameters in chat-completions endpoint is the temperature. The temperature value should be adjusted based on which outputs should be varied and which ones should remain the same no matter what. For reference, a temperature value of 0 means the most determinant outputs, meaning that the outputs do not change when the same text is input. A value of 1 means the most non-determinant outputs, which means the same input produces very different outputs.
+
+## Applying to an Exercise Trainer 
 
 The process will now go through an expansive example of a GPT-3.5 turbo fitness trainer that suggests exercises based on a person's needs, statistics, and the length of time requested. The the generative AI is adjusted with specific prompts and responses to accommodate to the user's needs.
