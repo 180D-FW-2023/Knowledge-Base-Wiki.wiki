@@ -59,8 +59,12 @@ result = openai.ChatCompletion.create(
         max_tokens=512
         )
 ```
+To achieve the correct response, continue to add limitations as part of the system prompt. The models will often try to add extra text or answer a question differently.
+
+To make sure that the responses are reliable and consistent, run at least 50 cases testing the same prompts with the same system to analyze the accuracy. For complex prompts, chances are that the temperature adjustment is extremely important in making sure there is a creative answer that still fits the format of the desired output.
+
 
 
 ## Applying to an Exercise Trainer 
 
-The process will now go through an expansive example of a GPT-3.5 turbo fitness trainer that suggests exercises based on a person's needs, statistics, and the length of time requested. The the generative AI is adjusted with specific prompts and responses to accommodate to the user's needs.
+Now, an expansive example will be demonstrated in the form of a GPT-3.5 turbo fitness trainer that suggests exercises based on a person's needs, statistics, and the length of time requested. The the generative AI is adjusted with specific prompts and responses to accommodate to the user's needs.
