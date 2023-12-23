@@ -1,4 +1,5 @@
 # Introduction
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/85961054/9cae7386-f16b-4f3d-b987-a5e4f2999b8d)
 Most people know that the OpenAI ChatGPT is one of the most innovative, helpful assistant that has been released in the recent year of 2022, being popularized as an intelligent tool and an AI companion. However, there is much more that could be done by using the API, which can not only generate text, but also convert speech to text, generate images, process image inputs, and more. The basis of ChatGPT is built up from the models that can be accessed through the API, where a variety of them offer different services and at various price points. Some models are built to communicate like humans, and others to use embeddings, meaning that it helps to search, classify, and compare text. Since some models are developed before and after ChatGPT, they can be both less and more advanced in capabilities.
 
 # The OpenAI API
