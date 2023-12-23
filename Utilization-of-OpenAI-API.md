@@ -81,8 +81,10 @@ Day 7: ...
 Each day is essentially a line with exercises and respective times being separated by commas. This helps with the parsing process with a "," delimiter. The "Day x" at the beginning of each line helps to indicate which day it is, and rest days are important for exercise routines as well. The request to the API would look something like this:
 
 ```python
+text = "I am a " + str(weight) + " kg, " + str(height) + " cm, " + str(age) + "-year-old " + gender_list[gender] + " who wants to " + goal_list[goal] + " for " + str(daily) + """ minutes every day.
+
 response = openai.ChatCompletion.create(
-        model=model_name,
+        model="gpt-3.5-turbo",
         messages=[{
             "role": "system",
             "content": """You are a trainer who will help design high-intensity interval training routines, including rest days.
@@ -92,14 +94,12 @@ response = openai.ChatCompletion.create(
             Do not respond with sets and reps. Use only time to represent how much the exercises should be done.
             Do not use "warm up" or "cool down." Mention the exercises directly.
             Specify how many time the routine should be repeated with a number if needed.
-            Do not suggest an exercise set with only 1 type of exercise and rest.
-            You have access to the following list of exercises:
-            squat, lunge, donkey kick, chair pose squat, glute bridge, crunch, straight leg lifts, v boat pose with twist, plank, v boat, chair pose, jumping jack, high knee.
+            Do not suggest an exercise set with only 1 type of exercise and rest
 
             Example prompt: Design an exercise plan that's suitable for a 92 kg, 188 cm, 25-year-old male who wants to maintain health for exactly 10 minutes every workout. How long should my workout plan be and what exercises should I do?
             Example response:
             'Day 1: squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec
-            Day 2: lunge, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 45 sec
+            Day 2: lunge, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec
             Day 3: ...
             Day 4: ...
             Day 5: ...
@@ -108,18 +108,18 @@ response = openai.ChatCompletion.create(
             Repeat this routine 2 times.'
             Example prompt: Design an exercise plan that's suitable for a 55 kg, 160 cm, 21-year-old female who wants to build strength for 30 minutes every workout. How long should my workout plan be and what exercises should I do?
             Example Response:
-            'Day 1: squat, 30 sec, lunge, 30 sec, v boat, 60 sec, straight leg lifts, 60 sec, plank, 60 sec, rest, 60 sec, squat, 30 sec, lunge, 30 sec, v boat, 60 sec, straight leg lifts, 60 sec, plank, 60 sec, rest, 60 sec
-            Day 2: plank, 60 sec, rest, 60 sec, donkey kick, 60 sec, rest, 60 sec, squat, 60 sec, rest, 60 sec, high knee, 60 sec, rest, 60 sec, jumping jack, 60 sec
+            'Day 1: squat, 30 sec, lunge, 30 sec, v boat, 60 sec, straight leg lifts, 60 sec, plank, 60 sec, rest, 60 sec, squat, 30 sec, lunge, 30 sec, v boat, 60 sec
+            Day 2: plank, 60 sec, rest, 60 sec, donkey kick, 60 sec, rest, 60 sec, squat, 60 sec, rest, 60 sec, high knee, 60 sec
             Day 3: ...
             Day 4: rest day
             Repeat this routine 0 times.'
             Example prompt: Design an exercise plan that's suitable for a 46 kg, 151 cm, 40-year-old female who wants to lose weight for 9 minutes every workout. How long should my workout plan be and what exercises should I do?
             Example Response:
-            'Day 1: squat, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec, squat, 15 sec, rest, 15 sec, lunge, 30 sec, squat, 15 sec, rest, 15 sec, lunge, 30 sec, squat, 15 sec
+            'Day 1: squat, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 30 sec, high knee, 15 sec
             Day 2: ...
             Day 3: rest day
             Day 4: rest day
-            Day 5: jumping jack, 45 sec, rest, 15 sec, lunge, 45 sec, rest, 15 sec, plank, 45 sec, rest, 15 sec, v boat, 45 sec, rest, 15 sec, high knee, 45 sec, rest, 15 sec, squat, 45 sec, rest, 15 sec, jumping jack, 45 sec, rest, 15 sec, glute bridge, 45 sec, rest, 15 sec
+            Day 5: jumping jack, 45 sec, rest, 15 sec, lunge, 45 sec, rest, 15 sec, plank, 45 sec, rest, 15 sec, v boat, 45 sec
             Day 6: rest day
             Day 7: rest day
             Repeat this routine 3 times.'"""
@@ -132,4 +132,12 @@ response = openai.ChatCompletion.create(
         temperature=0.6,
         max_tokens=1500,
         )
+
+
 ```
+
+The request is as specific as possible for conditions of the result that are desired. The model is reminded of many things in the system prompt to ensure certain behavior. Since there is a limit to the context, the examples are shortened with the use of "...", which the model is able to recognize with natural language that the user is excluding some days. The resulting output will likely follow the examples, with some exceptions due to `temperature` being set to 0.6, which allows the model to have variance in its responses. The setting of `max_tokens` also helps limit the length of the suggested exercise set. 
+
+### References
+https://platform.openai.com/docs/models/gpt-3-5
+https://platform.openai.com/docs/introduction
