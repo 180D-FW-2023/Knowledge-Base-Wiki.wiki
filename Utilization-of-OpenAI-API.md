@@ -81,7 +81,7 @@ Day 7: ...
 Each day is essentially a line with exercises and respective times being separated by commas. This helps with the parsing process with a "," delimiter. The "Day x" at the beginning of each line helps to indicate which day it is, and rest days are important for exercise routines as well. The request to the API would look something like this:
 
 ```python
-text = "I am a " + str(weight) + " kg, " + str(height) + " cm, " + str(age) + "-year-old " + gender_list[gender] + " who wants to " + goal_list[goal] + " for " + str(daily) + """ minutes every day.
+text = "I am a " + str(weight) + " kg, " + str(height) + " cm, " + str(age) + "-year-old " + gender_list[gender] + " who wants to " + goal_list[goal] + " for " + str(daily) + " minutes every day."
 
 response = openai.ChatCompletion.create(
         model="gpt-3.5-turbo",
