@@ -66,7 +66,7 @@ To make sure that the responses are reliable and consistent, run at least 50 cas
 
 ## Applying to an Exercise Trainer 
 
-Now, an expansive example will be demonstrated in the form of a GPT-3.5 turbo fitness trainer that suggests exercises based on a person's needs and statistics. The the generative AI is adjusted with specific prompts and responses to accommodate to the user's needs. The user wants to input weight, age, height, gender, and goal as part of their statistics.
+Now, an expansive example will be demonstrated in the form of a GPT-3.5 turbo HIIT fitness trainer that suggests exercises based on a person's needs and statistics. The the generative AI is adjusted with specific prompts and responses to accommodate to the user's needs. The user wants to input weight, age, height, gender, and goal as part of their statistics.
  
 In order to actually read the responses in a form that could be used in code, the response must be rigorous like the following:
 
@@ -98,8 +98,8 @@ response = openai.ChatCompletion.create(
 
             Example prompt: Design an exercise plan that's suitable for a 92 kg, 188 cm, 25-year-old male who wants to maintain health for exactly 10 minutes every workout. How long should my workout plan be and what exercises should I do?
             Example response:
-            'Day 1: squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, crunch, 30 sec, plank, 30 sec, high knee, 20 sec, rest, 10 sec, plank, 20 sec, rest, 10 sec, crunch, 30 sec, plank, 30 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec
-            Day 2: lunge, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 45 sec, rest, 15 sec, squat, 45 sec, rest, 15 sec, squat, 45 sec, rest, 15 sec, lunge, 30 sec, jumping jack, 15 sec, rest, 15 sec, lunge, 30 sec, jumping jack, 15 sec, rest, 15 sec, lunge, 30 sec, jumping jack, 15 sec, rest, 15 sec, lunge, 30 sec, high knee, 15 sec, rest, 15 sec
+            'Day 1: squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec
+            Day 2: lunge, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 45 sec
             Day 3: ...
             Day 4: ...
             Day 5: ...
@@ -108,14 +108,14 @@ response = openai.ChatCompletion.create(
             Repeat this routine 2 times.'
             Example prompt: Design an exercise plan that's suitable for a 55 kg, 160 cm, 21-year-old female who wants to build strength for 30 minutes every workout. How long should my workout plan be and what exercises should I do?
             Example Response:
-            'Day 1: squat, 30 sec, lunge, 30 sec, v boat, 60 sec, straight leg lifts, 60 sec, plank, 60 sec, rest, 60 sec, squat, 30 sec, lunge, 30 sec, v boat, 60 sec, straight leg lifts, 60 sec, plank, 60 sec, rest, 60 sec, glute bridge, 60 sec, crunch, 60 sec, v boat pose with twist, 60 sec, plank, 60 sec, rest, 60 sec, glute bridge, 60 sec, crunch, 60 sec, v boat pose with twist, 60 sec, plank, 60 sec, rest, 60 sec, lunge, 60 sec, straight leg lifts, 60 sec, crunch, 60 sec, donkey kick, 60 sec, rest, 60 sec, lunge, 60 sec, straight leg lifts, 60 sec, crunch, 60 sec, donkey kick, 60 sec, rest, 60 sec
-            Day 2: plank, 60 sec, rest, 60 sec, donkey kick, 60 sec, rest, 60 sec, squat, 60 sec, rest, 60 sec, high knee, 60 sec, rest, 60 sec, jumping jack, 60 sec, rest, 60 sec
+            'Day 1: squat, 30 sec, lunge, 30 sec, v boat, 60 sec, straight leg lifts, 60 sec, plank, 60 sec, rest, 60 sec, squat, 30 sec, lunge, 30 sec, v boat, 60 sec, straight leg lifts, 60 sec, plank, 60 sec, rest, 60 sec
+            Day 2: plank, 60 sec, rest, 60 sec, donkey kick, 60 sec, rest, 60 sec, squat, 60 sec, rest, 60 sec, high knee, 60 sec, rest, 60 sec, jumping jack, 60 sec
             Day 3: ...
             Day 4: rest day
             Repeat this routine 0 times.'
             Example prompt: Design an exercise plan that's suitable for a 46 kg, 151 cm, 40-year-old female who wants to lose weight for 9 minutes every workout. How long should my workout plan be and what exercises should I do?
             Example Response:
-            'Day 1: squat, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec, squat, 15 sec, rest, 15 sec, lunge, 30 sec, squat, 15 sec, rest, 15 sec, lunge, 30 sec, squat, 15 sec, rest, 15 sec, lunge, 30 sec, jumping jack, 15 sec, rest, 15 sec, lunge, 30 sec, jumping jack, 15 sec, rest, 15 sec, lunge, 30 sec, jumping jack, 15 sec, rest, 15 sec.
+            'Day 1: squat, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec, squat, 15 sec, rest, 15 sec, lunge, 30 sec, squat, 15 sec, rest, 15 sec, lunge, 30 sec, squat, 15 sec
             Day 2: ...
             Day 3: rest day
             Day 4: rest day
