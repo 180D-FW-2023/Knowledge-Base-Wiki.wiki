@@ -87,7 +87,7 @@ response = openai.ChatCompletion.create(
         model="gpt-3.5-turbo",
         messages=[{
             "role": "system",
-            "content": """You are a trainer who will help design high-intensity interval training routines, including rest days."""
+            "content": """You are a trainer who will help design high-intensity interval training routines, including rest days.
             Your task is to respond with a list of days with names and duration of exercises and rests for each day. Your responses will be separated by only commas.
             Ensure that the total exercise time of each day is exactly equivalent to what the user requests. For example, if the user wants to exercise for 30 minutes every day, the exercise times must add up to 30 min.
             Ensure that the exercises have proper rest times in between.
