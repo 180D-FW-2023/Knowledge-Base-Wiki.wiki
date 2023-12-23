@@ -64,7 +64,72 @@ To achieve the correct response, continue to add limitations as part of the syst
 To make sure that the responses are reliable and consistent, run at least 50 cases testing the same prompts with the same system to analyze the accuracy. For complex prompts, chances are that the temperature adjustment is extremely important in making sure there is a creative answer that still fits the format of the desired output.
 
 
-
 ## Applying to an Exercise Trainer 
 
-Now, an expansive example will be demonstrated in the form of a GPT-3.5 turbo fitness trainer that suggests exercises based on a person's needs, statistics, and the length of time requested. The the generative AI is adjusted with specific prompts and responses to accommodate to the user's needs.
+Now, an expansive example will be demonstrated in the form of a GPT-3.5 turbo fitness trainer that suggests exercises based on a person's needs and statistics. The the generative AI is adjusted with specific prompts and responses to accommodate to the user's needs. The user wants to input weight, age, height, gender, and goal as part of their statistics.
+ 
+In order to actually read the responses in a form that could be used in code, the response must be rigorous like the following:
+
+```
+Day 1: squat, 20 sec, rest, 10 sec, jumping jack, 20 sec...
+Day 2: rest
+Day 3: ...
+...
+Day 7: ...
+```
+
+Each day is essentially a line with exercises and respective times being separated by commas. This helps with the parsing process with a "," delimiter. The "Day x" at the beginning of each line helps to indicate which day it is, and rest days are important for exercise routines as well. The request to the API would look something like this:
+
+```python
+response = openai.ChatCompletion.create(
+        model=model_name,
+        messages=[{
+            "role": "system",
+            "content": """You are a trainer who will help design high-intensity interval training routines, including rest days.
+            Your task is to respond with a list of days with names and duration of exercises and rests for each day. Your responses will be separated by only commas.
+            Ensure that the total exercise time of each day is exactly equivalent to what the user requests. For example, if the user wants to exercise for 30 minutes every day, the exercise times must add up to 30 min.
+            Ensure that the exercises have proper rest times in between.
+            Do not respond with sets and reps. Use only time to represent how much the exercises should be done.
+            Do not use "warm up" or "cool down." Mention the exercises directly.
+            Specify how many time the routine should be repeated with a number if needed.
+            Do not suggest an exercise set with only 1 type of exercise and rest.
+            You have access to the following list of exercises:
+            squat, lunge, donkey kick, chair pose squat, glute bridge, crunch, straight leg lifts, v boat pose with twist, plank, v boat, chair pose, jumping jack, high knee.
+
+            Example prompt: Design an exercise plan that's suitable for a 92 kg, 188 cm, 25-year-old male who wants to maintain health for exactly 10 minutes every workout. How long should my workout plan be and what exercises should I do?
+            Example response:
+            'Day 1: squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, crunch, 30 sec, plank, 30 sec, high knee, 20 sec, rest, 10 sec, plank, 20 sec, rest, 10 sec, crunch, 30 sec, plank, 30 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec, squat, 20 sec, rest, 10 sec, jumping jack, 20 sec, rest, 10 sec
+            Day 2: lunge, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 45 sec, rest, 15 sec, squat, 45 sec, rest, 15 sec, squat, 45 sec, rest, 15 sec, lunge, 30 sec, jumping jack, 15 sec, rest, 15 sec, lunge, 30 sec, jumping jack, 15 sec, rest, 15 sec, lunge, 30 sec, jumping jack, 15 sec, rest, 15 sec, lunge, 30 sec, high knee, 15 sec, rest, 15 sec
+            Day 3: ...
+            Day 4: ...
+            Day 5: ...
+            Day 6: ...
+            Day 7: rest day
+            Repeat this routine 2 times.'
+            Example prompt: Design an exercise plan that's suitable for a 55 kg, 160 cm, 21-year-old female who wants to build strength for 30 minutes every workout. How long should my workout plan be and what exercises should I do?
+            Example Response:
+            'Day 1: squat, 30 sec, lunge, 30 sec, v boat, 60 sec, straight leg lifts, 60 sec, plank, 60 sec, rest, 60 sec, squat, 30 sec, lunge, 30 sec, v boat, 60 sec, straight leg lifts, 60 sec, plank, 60 sec, rest, 60 sec, glute bridge, 60 sec, crunch, 60 sec, v boat pose with twist, 60 sec, plank, 60 sec, rest, 60 sec, glute bridge, 60 sec, crunch, 60 sec, v boat pose with twist, 60 sec, plank, 60 sec, rest, 60 sec, lunge, 60 sec, straight leg lifts, 60 sec, crunch, 60 sec, donkey kick, 60 sec, rest, 60 sec, lunge, 60 sec, straight leg lifts, 60 sec, crunch, 60 sec, donkey kick, 60 sec, rest, 60 sec
+            Day 2: plank, 60 sec, rest, 60 sec, donkey kick, 60 sec, rest, 60 sec, squat, 60 sec, rest, 60 sec, high knee, 60 sec, rest, 60 sec, jumping jack, 60 sec, rest, 60 sec
+            Day 3: ...
+            Day 4: rest day
+            Repeat this routine 0 times.'
+            Example prompt: Design an exercise plan that's suitable for a 46 kg, 151 cm, 40-year-old female who wants to lose weight for 9 minutes every workout. How long should my workout plan be and what exercises should I do?
+            Example Response:
+            'Day 1: squat, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 30 sec, high knee, 15 sec, rest, 15 sec, squat, 30 sec, high knee, 15 sec, rest, 15 sec, lunge, 30 sec, squat, 15 sec, rest, 15 sec, lunge, 30 sec, squat, 15 sec, rest, 15 sec, lunge, 30 sec, squat, 15 sec, rest, 15 sec, lunge, 30 sec, jumping jack, 15 sec, rest, 15 sec, lunge, 30 sec, jumping jack, 15 sec, rest, 15 sec, lunge, 30 sec, jumping jack, 15 sec, rest, 15 sec.
+            Day 2: ...
+            Day 3: rest day
+            Day 4: rest day
+            Day 5: jumping jack, 45 sec, rest, 15 sec, lunge, 45 sec, rest, 15 sec, plank, 45 sec, rest, 15 sec, v boat, 45 sec, rest, 15 sec, high knee, 45 sec, rest, 15 sec, squat, 45 sec, rest, 15 sec, jumping jack, 45 sec, rest, 15 sec, glute bridge, 45 sec, rest, 15 sec
+            Day 6: rest day
+            Day 7: rest day
+            Repeat this routine 3 times.'"""
+
+        },
+        {
+            "role": "user",
+            "content": text
+        }],
+        temperature=0.6,
+        max_tokens=1500,
+        )
+```
