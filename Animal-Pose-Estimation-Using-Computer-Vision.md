@@ -19,12 +19,12 @@ The deep learning architect transformer was originally developed for Natural Lan
 
 
 Now it is also widely used for computer vision. Specifically ViT, a vision transformer, is used for most pose estimation techniques. For image processing, instead of splitting strings in language models, ViT splits an image into fixed-size patches and feeds the resulting sequence of vectors to a standard transformer encoder. It also adds a “classification token” to complete any classification process. The specific architecture of ViT includes:
-Split the image into patches
-Flatten the patches
-Create lower dimensional embedding from the patches
-Feed the embeddings to a encoder 
-Pretrain models with image labels, then supervised on a large dataset
-Finetune result dataset for classification
+1. Split the image into patches
+2. Flatten the patches
+3. Create lower dimensional embedding from the patches
+4. Feed the embeddings to a encoder 
+5. Pre-train models with image labels, then supervised on a large dataset
+6. Finetune result dataset for classification
 
 
 <img width="426" alt="Screen Shot 2023-11-06 at 11 07 28 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/b40b7f1e-9eab-4968-b1b7-bb310a313c4e">
