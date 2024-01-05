@@ -1,4 +1,4 @@
-This Wiki page aims to provide an overview of animal pose estimation technology, including its fundamental principles, existing tools and resources, and sample code on how to develop fine tune estimation for animals.
+This Wiki page aims to provide an overview of using a vision transformer for animal pose estimation technology, including its fundamental principles, existing tools and resources, discussion of advantages and challenges and sample code on how to develop fine tune estimation for animals.
 
 # Overview of Animal Pose Estimation 
 Pose estimation is one of the computer vision techniques that aims for detection and identification of spatial position and pose of objects. It is achieved by identifying body joints or body parts in a captured image frame. Unlike object recognition, it produces a skeleton animation and provides precise coordinates of the object rather than the bounding box. Some of the main types of pose estimation such as human pose estimation and object pose estimation. Human pose estimation is used in many virtual reality and human-computer interaction technologies. 
@@ -10,12 +10,22 @@ Animal pose estimation is an emerging area derived from human pose estimation. I
 <img width="631" alt="Screen Shot 2023-11-06 at 11 06 49 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/f26c863b-cc62-425c-9990-dfd9d292cabc">
 
 # Fundamental Technology Behind Pose Recognition: Transformer and Vision Transformer(Vit)
-The deep learning architect transformer was developed for Natural Language Processing(NLP). It is a semi-supervised learning technique, and it works by transforming one sequence into another. It takes input as sequences of tokens and uses an encoder to predict the next sequence. Through iterating in encoder layers, it passes down the predicted sequence to the next layers. and a decoder will generate an output. Noticeably, since it uses an attention mechanism that draws global dependencies between input and output rather than sequential, it can run multiple sequences in parallel, which also improves scalability.
+One of the main technologies behind Pose Recognition is built on top of the idea of a transformer. 
+
+The deep learning architect transformer was originally developed for Natural Language Processing (NLP). Some of its widely known applications include the language models ChatGPT and BERT. It is a semi-supervised learning technique, and it works by transforming one sequence into another. It takes input as sequences of tokens and uses an encoder to predict the next sequence. Through iterating in encoder layers, it passes down the predicted sequence to the next layers. and a decoder will generate an output. Noticeably, since it uses an attention mechanism that draws global dependencies between input and output rather than sequential, so it can run multiple sequences in parallel, which also improves scalability.
+
 
 <img width="340" alt="Screen Shot 2023-11-06 at 11 07 20 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/08c87008-2f80-4e60-8164-9c0f0f96bbe5">
 
 
-Now it is also widely used for computer vision.  Specifically ViT, a vision transformer, is used for most pose estimation techniques. For image processing, it splits an image into fixed-size patches and feeds the resulting sequence of vectors to a standard transformer encoder. It also adds a “classification token” to complete any classification process. 
+Now it is also widely used for computer vision. Specifically ViT, a vision transformer, is used for most pose estimation techniques. For image processing, instead of splitting strings in language models, ViT splits an image into fixed-size patches and feeds the resulting sequence of vectors to a standard transformer encoder. It also adds a “classification token” to complete any classification process. The specific architecture of ViT includes:
+Split the image into patches
+Flatten the patches
+Create lower dimensional embedding from the patches
+Feed the embeddings to a encoder 
+Pretrain models with image labels, then supervised on a large dataset
+Finetune result dataset for classification
+
 
 <img width="426" alt="Screen Shot 2023-11-06 at 11 07 28 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/b40b7f1e-9eab-4968-b1b7-bb310a313c4e">
 
