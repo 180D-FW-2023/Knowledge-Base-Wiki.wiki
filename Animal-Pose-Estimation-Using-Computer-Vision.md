@@ -29,31 +29,47 @@ Now it is also widely used for computer vision. Specifically ViT, a vision trans
 
 <img width="426" alt="Screen Shot 2023-11-06 at 11 07 28 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/b40b7f1e-9eab-4968-b1b7-bb310a313c4e">
 
-# Utilize Existing Tools for Animal Pose Estimation
-## Dataset
-It is possible to use the Common Object in Context(COCO) dataset as a benchmark for development of human pose estimation models. It includes a substantial amount of human posture data.
+The self attention mechanism of the transformer allows ViT to focus on certain regions of the image depending on the tasks. Due to this unique mechanism, ViT outperforms CNN, which is a traditional method of image processing, by four times in its efficiency and accuracy when trained on a large dataset. However, something to be cautious about ViT is that it might have more dependence on model regularization than CNN. Luckily, pose estimation has readily available datasets that aids the use of ViT with its robustness.
 
-For animal pose recognition, AP-10K is typically used. It consists of 10,015 images of 23 animal families and 60 species. It was originally dedicated for animal identification tasks, now can also be used for animal pose estimation. 
+# Utilization of Technology in Pose Estimation
+
+
+With a better understanding of the fundamental technologies, now it is easier to connect the dots and look at the applications of those technologies in animal pose estimation.
+
 
 ## Human Pose Recognition
-For human pose recognition, some of the common models and tools used include Alpha Pose, OpenPose, Deep Pose. This wiki looks at some of the more advanced models: YOLOv7 Pose and Mediapipe Pose, which both are trained on the COCO dataset.
+For human pose recognition, some of the common models and tools used include YOLOv7 Pose and Mediapipe Pose, which also are trained on the COCO dataset. YOLOv7 Pose is developed based off of the seventh version of the You Only Look Once model, and it is a single-stage, multi-person person recognition model. Mediapipe Pose is a single-person recognition framework. Compared to YOLOv7 Pose, it is better at detecting pose for far away objects. Some sample code is attached at the end of this page.
 
-YOLOv7 Pose is developed based off of the seventh version of the You Only Look Once model, and it is a single-stage, multi-person person recognition model. Mediapipe Pose is a single-person recognition framework. Compared to YOLOv7 Pose, it is better at detecting pose for far away objects.
+What is noticeable is one of the newest models: ViTPose. ViTPose is developed aiming to maximize the benefits of the transformer model: the attention mechanism. It allows the model to scale up to 1 billion parameters with parallelism that comes with the attention mechanism. It also uses a plain vision transformer, which differs from its predecessor that still depends on CNN for feature extraction. VitPose extends the capacity of plain vision transformers. It incorporates a streamlined decoder, which balances inference speed and performance. As shown in the image below, VitPose adds layers of decoder after the transformer backbone to output the estimated heatmap relative to the keypoints.
+
+<img width="615" alt="Screen Shot 2023-11-06 at 11 07 43 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/1f765ce4-1f4a-4d5b-882d-2e7bdebda543">
 
 ## Animal Pose Recognition
 Most animal pose estimations are developed based on human pose estimation. Some of the possible techniques include: VitPose with YOLOv8 and Animal Body Pose API by Apple Vision. 
 
-VitPose extends the capacity of plain vision transformers. It incorporates a streamlined decoder, which balances inference speed and performance. YOLOv8 is an updated version of YOLO, and it can take the result of VitPose and fine tune it with animal-specific dataset such as the Stanford Dogs Dataset.
-
-<img width="615" alt="Screen Shot 2023-11-06 at 11 07 43 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/1f765ce4-1f4a-4d5b-882d-2e7bdebda543">
+YOLOv8 is an updated version of YOLO, and it can take the result of VitPose and fine tune it with animal-specific dataset such as the Stanford Dogs Dataset so that it enables animal pose estimation. The Animal Body Pose API by Apple Vision supported in iOS17 and macOS Sonoma. Apple Vision identifies 19 body joints for humans and 25 for animals. It is a complete API that is able to identify animal types and animal pose. It also identifies groups of body parts.
 
 
 
-The Animal Body Pose API by Apple Vision supported in iOS17 and macOS Sonoma. Apple Vision identifies 19 body joints for humans and 25 for animals. It is a complete API that is able to identify animal types and animal pose. It also identifies groups of body parts.
+# Application of Animal Pose Estimation
+* Agriculture: Observation on livestock behavior and monitor health
+* Engineering and Technology: Capturing animal movement for inspiration in biomimetic development
+* Pet Mental Health: Pet owners would gain better understanding of behavior of pet and their mental states and/or gain better relationship with their pets
 
 <img width="355" alt="Screen Shot 2023-11-06 at 11 07 54 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/72956522/74286f3e-869a-4caf-be7e-dcae73ad68a5">
+Figure: Application using the Apple Vision Animal Pose API
+
+# Future Directions and Challenges
+
+As we can see, the use of computer vision in animal pose estimation, specifically vision transformer, provides scalability, flexibility, and transferability. If we would like to further maximize the benefits of estimation technology, we can combine the results of pose estimation and the use of object recognition to achieve pose recognition. However, the current research on animal pose estimation is still limited and in the development stage, and with the fast development of deep learning technology, it poses potential challenges to this field as it requires a similar rate of development to keep up with the upgrades.
+
+# Conclusion
+This Wiki page explains the fundamentals of animal pose estimation and its use and application. With these developing technologies, it will be easier for us to understand the movement of animals for agricultural or healthcare purposes. 
 
 # Sample Code
+
+VitPose with PyTorch: https://github.com/ViTAE-Transformer/ViTPose 
+
 ## YOLOv7
 `git clone https://github.com/RizwanMunawar/yolov7-pose-estimation.git
 `
@@ -130,10 +146,11 @@ cv2_imshow(rgb_annotated_image)
 # Reference
 1. "Attention Is All You Need" by Vaswani et al. in 2017.
 2. AP-10K: A Benchmark for Animal Pose Estimation in the Wild by Yu et al. in 2021
-3. https://machinelearningmastery.com/the-transformer-model/ 
-4. https://supervisely.com/blog/animal-pose-estimation/ 
-5. https://supervisely.com/blog/vitpose-state-of-the-art-pose-estimation-model-in-supervisely/ 
-6. https://supervisely.com/blog/train-yolov8-on-custom-data-no-code/ 
-7. https://learnopencv.com/yolov7-pose-vs-mediapipe-in-human-pose-estimation/ 
-8. https://www.youtube.com/watch?v=kb03ufEkOdA 
-9. https://developers.google.com/mediapipe/solutions/vision/pose_landmarker/python
+3. ViTPose: Simple Vision Transformer Baselines for Human Pose Estimation
+4. https://machinelearningmastery.com/the-transformer-model/ 
+5. https://supervisely.com/blog/animal-pose-estimation/ 
+6. https://supervisely.com/blog/vitpose-state-of-the-art-pose-estimation-model-in-supervisely/ 
+7. https://supervisely.com/blog/train-yolov8-on-custom-data-no-code/ 
+8. https://learnopencv.com/yolov7-pose-vs-mediapipe-in-human-pose-estimation/ 
+9. https://www.youtube.com/watch?v=kb03ufEkOdA 
+10. https://developers.google.com/mediapipe/solutions/vision/pose_landmarker/python
