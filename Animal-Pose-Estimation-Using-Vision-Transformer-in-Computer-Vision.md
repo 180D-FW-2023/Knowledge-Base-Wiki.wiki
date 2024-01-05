@@ -64,7 +64,7 @@ Figure: Application using the Apple Vision Animal Pose API
 As we can see, the use of computer vision in animal pose estimation, specifically vision transformer, provides scalability, flexibility, and transferability. If we would like to further maximize the benefits of estimation technology, we can combine the results of pose estimation and the use of object recognition to achieve pose recognition. However, the current research on animal pose estimation is still limited and in the development stage, and with the fast development of deep learning technology, it poses potential challenges to this field as it requires a similar rate of development to keep up with the upgrades.
 
 # Conclusion
-This Wiki page explains the fundamentals of animal pose estimation and its use and application. With these developing technologies, it will be easier for us to understand the movement of animals for agricultural or healthcare purposes. 
+This Wiki page explains the fundamentals of animal pose estimation with its use and application.The technology allows us to understand the movement of animals for agricultural or healthcare purposes. Thus is it crucial to put more research and resources in this field.
 
 # Sample Code
 
