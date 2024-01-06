@@ -2,7 +2,7 @@
 
 # 1. Introduction
 
-Simultaneous Localization and Mapping (SLAM) is a critical technique that allows a robot or an autonomous vehicle to build a map of an unknown environment (a.k.a. _mapping_) while simultaneously keeping track of its own location within the environment (a.k.a. _localization_). Although SLAM was conceptualized as early as 1986 when probabilistic methods were being introduced into AI and Robotics<sup>[1]</sup>, the huge improvements in computer processing speed and sensors in recent decades have made SLAM essential in a growing number of fields.
+Simultaneous Localization and Mapping (SLAM) is a computational technique that allows a robot or an autonomous vehicle to construct a map of an unknown environment (a.k.a. _mapping_) while simultaneously keeping track of its own location within the environment (a.k.a. _localization_). Although SLAM was conceptualized as early as 1986 when probabilistic methods were being introduced into AI and Robotics<sup>[1]</sup>, the huge improvements in computer processing speed and sensors in recent decades have made SLAM essential in a growing number of fields.
 
 This wiki aims to provide a better understanding of this technology by discussing the mathematical problems that SLAM solves and the intuition behind the solutions. In addition, this wiki will also explore the applications of this technology to help readers gain a deeper appreciation for the autonomous navigation capabilities that SLAM provides.
 
@@ -33,9 +33,9 @@ Example: One of the most common uses of SLAM is pathfinding — the task of plot
 
 # 2. The Problem
 
-The system diagram below provides a succinct depiction of the different stages of computation in a SLAM system:
+The system diagram<sup>[2]</sup> below provides a succinct depiction of the different stages of computation in a SLAM system:
 ![System Design](https://www.mathworks.com/discovery/slam/_jcr_content/mainParsys3/discoverysubsection_158176500/mainParsys3/image.adapt.full.medium.png/1661234198941.png)
-1. Sensor data: Collection of the **Odometry** and **Point Cloud** data (more details in the following subsections) from the various sensors on the platform. Some filtering might take place here to reduce noisy data from sensors.
+1. Sensor data: Collection of the **Odometry** and **Point Cloud** data (more details in the following subsections) from the various sensors on the platform.
 2. Front end: At this stage, the algorithm has to interpret sensor data to estimate motion and identify obstacles. This process will inherently have many potential discrepancies due to sensor noise and the dynamic nature of the environment. 
 3. Back end: Estimates made during the front end stage are reconciled at this stage of computation to produce a consistent pose graph, which represents the robot's trajectory. 
 
@@ -53,11 +53,25 @@ Odometry involves the use of data from motion sensors to estimate changes in an 
 
 Point clouds are sets of data points in space or 3D coordinates, usually produced by ranging sensors such as 3D LiDAR scanners or stereo cameras. Typically, these sensors emit various forms of electromagnetic radiation and measure the reflected signals to calculate the distance of objects from the scanner, thus generating a "point cloud" that represents the environment. Point clouds are essential in SLAM as they provide the raw data for the map of the environment that the SLAM system is trying to create.
 
+There are typically 2 ways to obtain point cloud data<sup>[3]</sup>:
+
+#### 1. Visual SLAM (vSLAM)
+
+As its name suggests, this method involves using image-based sensors (e.g. RGB cameras, stereo cameras, or compound eye cameras) and computer vision techniques (e.g. stereo photography or photogrammetry) to extract 3D information from the 2D images obtained by the sensors. While there may be higher computational costs and more dependence on good lighting conditions for reliability, the sensors themselves are typically much cheaper than LiDAR sensors. In addition, using cameras would also capture the color and lighting information about the environment, which would otherwise be lost when using LiDAR SLAM.
+
+#### 2. LiDAR SLAM
+LiDAR, which stands for "Light Detection and Ranging" involves shooting out numerous laser rays onto the surrounding surfaces and recording the time taken for each ray to return to the sensor. While LiDARs come at a higher monetary cost, it is usually more precise than camera sensors as they can capture fine details and are less susceptible to visual ambiguities. It is usually more robust as well, working in dark or foggy conditions that challenge vSLAM.
+
+
 <div style="clear: both;"></div>
 
 # 3. Intuition behind SLAM
 
-**Ideal Situation** 
+In this section, we will go through scenarios with increasing complexity and incrementally develop the SLAM algorithm to accommodate the challenges introduced in each scenario. 
+
+Ref: Understanding SLAM Using Pose Graph Optimization | Autonomous Navigation, Part 3<sup>[4]</sup>
+
+### Ideal Situation
 
 <img height="200px" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/12295627/a573e3b8-2979-444b-8375-a0f08b63d809">
 <img height="200px" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/12295627/7ce9b83e-163d-4db9-891d-70a3271bda43">
@@ -68,19 +82,19 @@ We start off by approaching this problem naively by considering the behaviors in
 
 As the robot drives around the environment, it continues picking up more lidar points about its surroundings and also keeps track of its relative position using its odometry data while doing so.
 
-**Less Ideal Situation - Lidar is accurate but large uncertainty in Odometry**
+### Less Ideal Situation - Lidar is accurate but large uncertainty in Odometry
 
 <img height="200px" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/12295627/514c4c79-ba2e-4c96-a815-d343ceb7d4a2">
 
 Now consider our less ideal situation where the lidar is accurate but the odometry sensor isn't as accurate (e.g. wheel slippage is a common source of error for wheel encoders). When the robot moves around in the real world, the computer estimates the point cloud points relative to the odometry, causing mismatch between the ground truth point cloud and the recorded point cloud.
 
-**Using Pose Graph Optimization**
+### Using Pose Graph Optimization
 
 <img height="200px" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/12295627/5e2bf290-386e-4734-bd98-07ca566d0a97">
 
 The crux of SLAM algorithms lies in the pose graph optimization solution. In pose graph nomenclature, a "pose" refers to the positional data from the lidar and the odometry at a point in time, and an "edge" refers to the constraints between poses. By optimizing the constraints, we can align the point cloud data between poses to obtain the best approximation possible of the entire environment.
 
-**Loop Closure**
+### Loop Closure
 
 <img height="200px" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/12295627/bfffc29d-35b9-4edd-a9d0-c71c41423e99">
 
@@ -110,6 +124,7 @@ In conclusion, SLAM empowers machines to understand and move through the world, 
 
 # 4. References
 
-[1] H. Durrant-Whyte and T. Bailey, "Simultaneous localization and mapping: part I," in IEEE Robotics & Automation Magazine, vol. 13, no. 2, pp. 99-110, June 2006, doi: 10.1109/MRA.2006.1638022.
-[2] https://www.mathworks.com/discovery/slam.html
-[3] https://www.baeldung.com/cs/slam
+[1] H. Durrant-Whyte and T. Bailey, "Simultaneous localization and mapping: part I," in IEEE Robotics & Automation Magazine, vol. 13, no. 2, pp. 99-110, June 2006, doi: 10.1109/MRA.2006.1638022. <br>
+[2] https://www.mathworks.com/discovery/slam.html <br>
+[3] https://www.baeldung.com/cs/slam <br>
+[4] https://www.youtube.com/watch?v=saVZtgPyyJQ
