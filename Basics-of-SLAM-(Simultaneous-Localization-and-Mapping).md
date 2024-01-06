@@ -8,46 +8,50 @@ This wiki aims to provide a better understanding of this technology by discussin
 
 ## 1.1 What is SLAM?
 
-In a nutshell, SLAM is a computational problem that involves 2 main components: 
-1. the generation of a map of an unknown environment 
-2. simultaneously keeping track of the agent's location within this environment
+Before going any further, it is important to highlight what SLAM really is:
+| What SLAM does | What SLAM doesn't |
+| -------------- | -------------------- |
+| 1. generation of a map of an unknown environment <br> 2. keeping track of the agent's location within the environment | 1. pathfinding <br> 2. obstacle avoidance <br> 3. object tracking <br> ... or any form of decision-making! |
 
-Both of these components sound like a very difficult problem on their own... and it is! In fact, in the early days of SLAM research, researchers thought that this was a "chicken-egg" problem and that SLAM was impossible.  
+Both of the objectives of SLAM sound like very difficult problems on their own... and they are! In fact, in the early days of SLAM research, researchers thought that this was a "chicken-egg" problem and that SLAM was impossible.  
 > If it isn't obvious that this is a "chicken-egg" problem, consider this: _How can a robot be able to localize itself if it doesn't know anything about the world it is in? But, how can a robot learn about the world it is in if it doesn't know where it is located?_
 
 What made SLAM solvable is the discovery of approximation methods to combine odometry data (from the robot or the vehicle) with depth perception data (from the ranging sensors onboard the robot platform) of an environment.
 
+**In summary, SLAM provides spatial information to the machine but how this spatial information is used is not the responsibility of SLAM algorithms.**
+
 ## 1.2 Why do we need SLAM?
 
-For an autonomous platform to maneuver through and interact with its environment, it needs to be able to obtain the spatial information of its surroundings. In essence, SLAM facilitates the creation of a spatial framework within which a robot can localize itself while continuously updating the map of its environment. This spatial awareness would then allow for tasks such as obstacle avoidance, path planning, and object tracking. This is particularly useful in dynamic environments where obstacles can appear or move without warning.
+For an autonomous platform to maneuver through and interact with its environment, it needs to be able to obtain the spatial information of its surroundings. **In essence, SLAM facilitates the creation of a spatial framework within which a robot can localize itself while continuously updating the map of its environment.** This spatial awareness would then allow for tasks such as obstacle avoidance, path planning, and object tracking. This is particularly useful in dynamic environments where obstacles can appear or move without warning.
 
 <img align="left" width="40%" src="https://www.mathworks.com/discovery/slam/_jcr_content/mainParsys3/discoverysubsection/mainParsys3/image.adapt.full.medium.png/1661234198573.png"> 
 
-One of the most common uses of SLAM is pathfinding — the task of plotting a course from point A to B through an unknown environment. With SLAM algorithms, autonomous systems can not only create a map in real-time, but also find the most efficient route within that map and adjust to new data as the environment evolves. This capability plays a role across a spectrum of applications, such as a Tesla driving autonomously on the road, a delivery drone navigating the skyline of a city, or a search-and-rescue robot maneuvering through a collapsed building. 
+Example: One of the most common uses of SLAM is pathfinding — the task of plotting a course from point A to B through an unknown environment. With SLAM algorithms, autonomous systems can not only create a map in real-time but also find the most efficient route within that map and adjust to new data as the environment evolves. This capability plays a role across a spectrum of applications, such as a Tesla driving autonomously on the road, a delivery drone navigating the skyline of a city, or a search-and-rescue robot maneuvering through a collapsed building. 
 
 <br>
 <br>
-
 
 # 2. The Problem
 
+The system diagram below provides a succinct depiction of the different stages of computation in a SLAM system:
 ![System Design](https://www.mathworks.com/discovery/slam/_jcr_content/mainParsys3/discoverysubsection_158176500/mainParsys3/image.adapt.full.medium.png/1661234198941.png)
+1. Sensor data: Collection of the **Odometry** and **Point Cloud** data (more details in the following subsections) from the various sensors on the platform. Some filtering might take place here to reduce noisy data from sensors.
+2. Front end: At this stage, the algorithm has to interpret sensor data to estimate motion and identify obstacles. This process will inherently have many potential discrepancies due to sensor noise and the dynamic nature of the environment. 
+3. Back end: Estimates made during the front end stage are reconciled at this stage of computation to produce a consistent pose graph, which represents the robot's trajectory. 
 
-The SLAM system depicted hinges on a complex interplay between front-end sensor processing and back-end optimization to build a coherent map while accurately tracking the robot's location within it. The front end has the immediate challenge of interpreting sensor data to estimate motion and identify obstacles. This process will inherently have many potential discrepancies due to sensor noise and the dynamic nature of the environment. The back end then takes on the intricate task of reconciling these estimates into a consistent pose graph, which represents the robot's trajectory. 
+In SLAM, the primary challenge lies in _graph optimization—correcting for the odometry drift_ and _integrating different point cloud snapshots into a unified model_. The algorithm must iteratively refine this graph to correct any deviations and ensure that the robot's understanding of its environment remains accurate - a task that is even more complicated when we balance computational efficiency with precision.
 
-In SLAM, the primary challenge lies in graph optimization—correcting for the drift and integrating disparate data snapshots into a unified model. The system must iteratively refine this graph to correct any deviations and ensure the robot's understanding of its environment remains accurate, a task complicated by the need to balance computational efficiency with precision.
-
-## 2.1 What is Odometry
+### 2.1 What is Odometry
 
 <img align="right" src="http://www.fsd.mw.tum.de/wp-content/uploads/NAV_Odometry.png">
 
-Odometry involves the use of data from motion sensors to estimate changes in an agent's position over time. It's akin to counting steps to guess how far you've walked, but for robots, these "steps" can come from wheel rotations, inertial sensors, or visual cues. Although odometry provides continuous updates, it is prone to accumulation of errors, also known as "drift."
+Odometry involves the use of data from motion sensors to estimate changes in an agent's position over time. A human analogy is the counting of steps to guess how far you've walked. For robots or machines, these "steps" can come from sensors such as wheel rotations or inertial sensors. Although odometry provides continuous updates, it is prone to accumulation of errors, also known as "drift."
 
 <div style="clear: both;"></div>
 
-## 2.2 What are PointClouds
+### 2.2 What are Point Clouds
 
-Point clouds are sets of data points in space, usually produced by 3D scanners or stereo cameras. These scanners emit various forms of radiation (like laser light) and measure the reflected signals to calculate the distance of objects from the scanner, thus generating a "point cloud" that represents the environment. Point clouds are essential in SLAM as they provide the raw data for the map of the environment that the SLAM system is trying to create.
+Point clouds are sets of data points in space or 3D coordinates, usually produced by ranging sensors such as 3D LiDAR scanners or stereo cameras. Typically, these sensors emit various forms of electromagnetic radiation and measure the reflected signals to calculate the distance of objects from the scanner, thus generating a "point cloud" that represents the environment. Point clouds are essential in SLAM as they provide the raw data for the map of the environment that the SLAM system is trying to create.
 
 <div style="clear: both;"></div>
 
