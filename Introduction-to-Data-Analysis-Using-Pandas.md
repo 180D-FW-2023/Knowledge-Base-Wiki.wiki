@@ -71,5 +71,9 @@ pip install “modin[all]”
 Now instead of using `import pandas as pd`, we can just use `import modin.pandas as pd`. This functionality has now made it so much easier to make full use of our computation power in a user-friendly way. You can see the difference made even with a simple read_csv() in this chart: <br>
 <img width="316" alt="Screenshot 2024-01-08 at 1 41 41 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/29986734/b3e45156-e91f-41f8-b84d-cea0fe5bceab">
 
-# Conclusion
-This article outlines the basic functions of Pandas and should give readers an insight into how it may be applied to their data analysis needs. It shows how to manipulate data using pivot tables, how to isolate specific data types (such as date and time), and it specifies how to visualize the data using plots. 
+## Conclusion
+This article outlines the basic functions of Pandas and should give readers an insight into how it may be applied to their data analysis needs. It shows how to manipulate data using pivot tables, how to isolate specific data types (such as date and time), and it specifies how to visualize the data using plots. We also discuss the different applications of pandas based on an analyst’s needs. While the basic functionality is enough for most students, for those in industry looking for efficiency, the ability to isolate specific columns and make use of multiprocessing is enormous. Also, since Pandas is relatively young, more libraries and functionality is being added as need arises. When I was working with Pandas two years ago and used multiprocessing, I did everything manually. Now, there is an entire library that was created to simplify this task. Overall, Pandas is a great tool for data analysts of any skill level and one that is constantly evolving. 
+
+## References
+Pandas: https://pandas.pydata.org
+Modin: https://modin.readthedocs.io/en/stable/
