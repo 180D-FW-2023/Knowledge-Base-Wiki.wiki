@@ -1,13 +1,15 @@
 ## Nick Brandis
 # Blockchain, Bitcoin, and Ethereum
 
-In this article, we will begin with an overview of the blockchain data structure, introduce Bitcoin and Ethereum and highlight the key differences, and delve deeper into the types of applications that could be built on the Ethereum network.
+In this article, we will begin by developing an understanding of the blockchain data structure, then introduce two blockchain-based applications, Bitcoin and Ethereum.
 
 ## Blockchain Overview
 
-Put simply, a blockchain is a list of blocks, with each block containing the hash of the block before it. It is like a linked list except the nodes are immutable, as changing the data in some node n would change its hash. This new hash would require recalculating the hashes of all nodes after, and including, node n, which would create a whole new blockchain. 
+Put simply, a blockchain is a data structure that consists of a list of blocks. It is like a linked list except the nodes are immutable, meaning you can't change the contents of a node without creating an entirely new blockchain.
 
-Each block contains data that represents a ledger, or a list of transactions, and the entire blockchain is decentralized, i.e. distributed across a network of computers. 
+How does it ensure the nodes are immutable? It does this by having each block contain the hash of the block before it. We will talk about hashes later, but for now just know that in this context, it is a value that depends on the contents of the block. So if the data is changed in some node n, the hash of node n would change. Since node n+1 contains the hash of node n, and node n+2 contains the hash of node n+1 (and so on), this new hash would require recalculating the hashes of all nodes after, and including, node n, which would create a whole new blockchain. 
+
+Each block contains data that represents a ledger, or a list of transactions, and the entire blockchain is decentralized, i.e. distributed across a network of computers. We will get into why this is necessary later.
 
 ![alt1](https://vitalflux.com/wp-content/uploads/2018/06/Blockchain-represented-as-Linked-List-Data-Structure.png)
 
@@ -33,14 +35,14 @@ Actually, there is another issue. As an example, say Alice tries to send the sam
 
 To address this, nodes must do additional verification before including them in blocks on the blockchain. Nodes must then verify that the sender meant to create the transaction, has sufficient funds, and that the funds haven’t just been spent. Therefore, if Alice double spends, only one transaction will be deemed valid. 
 
-There is one flaw with this reasoning, and that is that some nodes may deem the Alice-Bob transaction as valid, while others may deem the Alice-Charlie transaction as valid. This is resolved with something called the Proof of Work mechanism.
+There is one flaw with this reasoning, and that is that some nodes may deem the Alice-Bob transaction as valid, while others may deem the Alice-Charlie transaction as valid, when only one is truly valid. This is resolved with something called the Proof of Work mechanism.
 
 
 ## Proof of Work and Bitcoin
 
 The Proof of Work consensus mechanism determines when blocks are added to the blockchain. The thinking is that the majority of work that is being done to validate transactions is honest (i.e. not approving fake transactions), and so whoever controls the majority of computational resources shall control the blockchain.
 
-Accordingly, Proof of Work ensures that it is computationally expensive to validate transactions. We create a subset of nodes called miners that are responsible for attempting to add blocks to the blockchain. Any node can become a miner, but in general not all nodes are miners. Additionally, a reward is created for successfully adding a block so that miners are encouraged to help validate transactions despite it being computationally expensive.
+Accordingly, Proof of Work ensures that it is computationally expensive to add blocks to the blockchain. (If it were computationally cheap to validate transactions, it would be easier for a hacker to gain a majority of computational resources in the network.) We create a subset of nodes called miners that are responsible for attempting to add blocks to the blockchain. Any node can become a miner, but in general not all nodes are miners. Additionally, a reward is created for successfully adding a block so that miners are encouraged to help validate transactions despite it being computationally expensive.
 
 This is where the nonce, hash, and Merkle root come into play. A nonce is some random number that in Bitcoin is a 32-bit integer. A hash is the output of a hash function like SHA-256, with the property that it is computationally infeasible to find an input to the hash function that outputs some specific hash value. A Merkle root is the root of a tree-like structure designed to make it more efficient to verify each transaction in block. Each transaction gets hashed and paired with a hash of another transaction, and the resulting pair gets hashed with another hashed pair, all the way up to the root hash. See [3] below for an example.
 
@@ -58,9 +60,9 @@ The “right hash” is determined by the blockchain rules, but one simple rule 
 
 In Bitcoin, the Proof of Work requirement is similar, but miners must instead find a hash value that is less than or equal to a number with some amount of leading zeros (called the difficulty target).
 
-It may not seem very computationally expensive to add a block if there are only 232 possible values for the nonce. However, the contents of the block include a timestamp, which will constantly change the input to the hash function. So there is some luck involved in finding a nonce value that results in a hash that meets the difficulty target requirement.
+It may not seem very computationally expensive to add a block if there are only 2^32 possible values for the nonce. However, the contents of the block include a timestamp, which will constantly change the input to the hash function. So there is some luck involved in finding a nonce value that results in a hash that meets the difficulty target requirement.
 
-How do miners decide which transactions to include in blocks, though? Users involved in a transaction pay a small transaction fee that is rewarded to the miner who is able to solve the Proof of Work puzzle and add the block to the blockchain (this is slightly different from the reward miners get for mining a block, which in Bitcoin is some amount of Bitcoins). Miners thus have an incentive to pick transactions with higher fees, which makes it more costly for attackers to try to get their fake transactions approved.
+How do miners decide which transactions to include in blocks, though? Users involved in a transaction pay a small transaction fee that is rewarded to the miner who is able to solve the Proof of Work puzzle and add the block to the blockchain. Miners thus have an incentive to pick transactions with higher fees, which makes it more costly for attackers to try to get their fake transactions approved.
 
 Revisiting the double spending problem, if miners are broadcasted the Alice-Bob and Alice-Charlie transactions at roughly the same time, which one will miners include in their blocks? There is no guarantee that all miners will include the same transaction; some may choose Alice-Bob and some Alice-Charlie, depending on the miners’ acceptance strategies (first come first served, randomness, etc).
 
@@ -94,19 +96,24 @@ A smart contract is essentially a piece of code that runs on a blockchain. It is
 
 In this example, Bob and John agree to a smart contract that John will pay Bob for his house. The smart contract replaces a trusted third party to verify that John sends a sufficient payment and Bob transfers ownership of his house before either side gets their end of the deal. The smart contract handles receiving and distributing the assets according to the logic of the code.
 
-The running state of a smart contract is stored in a contract account (a code-based account, in contrast to an ordinary user account called an external account) on the blockchain. A smart contract can be invoked by any external account, and is only executed when it is called by a transaction.
+All nodes in the Ethereum network keep a local copy of the full blockchain, which includes all transactions as well as the code behind smart contracts. 
+This means that smart contract code is immutable, and that each node can execute smart contracts independently and verify the results with the network.
 
-But how do smart contracts run? Well, to allow them to run consistently on any system, there is an Ethereum Virtual Machine (EVM) on which smart contracts can execute. Additionally, smart contracts are written in an object-oriented programming language called Solidity, which gets compiled into Bytecode that can run on the EVM.
+But how does the smart contract code actually run? Well, to allow them to run consistently on any system, there is an Ethereum Virtual Machine (EVM) on which smart contracts can execute. Additionally, smart contracts are written in an object-oriented programming language called Solidity, which gets compiled into Bytecode that can run on the EVM.
 
 ![alt7](https://drive.google.com/uc?id=1ChSQlrpf-Ky6J5587CqyNCE_H69GD-cL)
 
 [7]
 
-To prevent abuse of the Ethereum network, every transaction has some amount of “gas” added to it, which gets consumed as smart contracts execute operations. If the gas runs out before the smart contract finishes execution, it triggers an error and any changes that were made are reversed. Users are required to pay for this gas to keep the allocation of computational resources efficient (more computationally expensive tasks will cost more). This is similar to the concept of transaction fees in Bitcoin, and discourages inefficient or malicious code from clogging the network since it costs the user.
+One problem you might be thinking of is if a smart contract with a bug is stored on the blockchain. This is entirely possible, and is a major issue that Ethereum faces. Since smart contract code is immutable once on the blockchain, it can be difficult to prevent all execution of this code. There are some mechanisms like emergency stop functions and hard forks that address this problem, but I won't get into the details in this article.
 
-Other than smart contracts, there are a couple other differences between Bitcoin and Ethereum. For one, Ethereum is more than just a digital currency; it is a programmable financial system, and the currency in the Ethereum system is known as Ether (ETH). Second, the block generation time is much faster on Ethereum. Mining Bitcoin is computationally expensive and the difficulty target is adjusted so the block generation time averages around 10 minutes. In contrast, Ethereum’s use of smaller blocks and gas limits on computational work allow block generation to occur about every 15 seconds. The downside to this is that forking and the double spending problem are more prevalent, but there is research going into methods to combat this.
+That being said, some bugs like infinite loops and inefficient code can be resolved, using something called "gas". To prevent abuse of the Ethereum network, every transaction has some amount of gas added to it, which gets consumed as smart contracts execute operations. If the gas runs out before the smart contract finishes execution, it triggers an error and any changes that were made are reversed. Users are required to pay for this gas to keep the allocation of computational resources efficient (more computationally expensive tasks will cost more). This is similar to the concept of transaction fees in Bitcoin, and discourages inefficient or malicious code from clogging the network since it costs the user.
 
-Lastly, Ethereum is transitioning from the PoW consensus mechanism to Proof of Stake (PoS). One downside of PoW is scalability, since it has a slow block generation time and requires significant computational power. PoS aims to address this while maintaining the security and decentralization of PoW. 
+Other than smart contracts, there are a couple other differences between Bitcoin and Ethereum. For one, Ethereum is more than just a digital currency; it is a programmable financial system, and the currency in the Ethereum system is known as Ether (ETH). The currency in Ethereum is created as a store of value (like Bitcoin), but also for gas fees, rewards for validators, and Proof of Stake (see below). 
+
+Second, the block generation time is much faster on Ethereum. Mining Bitcoin is computationally expensive and the difficulty target is adjusted so the block generation time averages around 10 minutes. In contrast, Ethereum’s PoW puzzle is adjusted so block generation occurs about every 15 seconds. The downside to this is that forking and the double spending problem are more prevalent, but there is research going into methods to combat this.
+
+Lastly, Ethereum is transitioning from the PoW consensus mechanism to Proof of Stake (PoS). One downside of PoW is scalability, since it has a slow block generation time and requires significant computational power (the latter of which is having a non-negligible effect on greenhouse gas emissions). PoS aims to address this while maintaining the security and decentralization of PoW. 
 
 The core idea of PoS is that the majority of ownership of the network’s token is trustworthy. Thus block validators are chosen according to how much stake they have in the network’s token, which is Ether in Ethereum’s case. 
 
