@@ -68,7 +68,7 @@ To me, one of the best features of Pandas is its compatibility with multiprocess
 pip install modin
 pip install “modin[all]”
 ```
-Now instead of using `import pandas as pd`, we can just use `import modin.pandas as pd`. This functionality has now made it so much easier to make full use of our computation power in a user-friendly way. You can see the difference made even with a simple read_csv() in this chart:
+Now instead of using `import pandas as pd`, we can just use `import modin.pandas as pd`. This functionality has now made it so much easier to make full use of our computation power in a user-friendly way. You can see the difference made even with a simple read_csv() in this chart: <br>
 <img width="316" alt="Screenshot 2024-01-08 at 1 41 41 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/29986734/b3e45156-e91f-41f8-b84d-cea0fe5bceab">
 
 # Conclusion
