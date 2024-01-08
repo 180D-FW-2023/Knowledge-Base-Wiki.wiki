@@ -62,6 +62,12 @@ df = pd.read_csv('data.csv')
 Pv = pd.pivot_table(df, index = [‘class]’, columns = [‘grade’], aggfunc = “mean”)
 ```
 This would create a pivot table outlining the average grade for each class, without having to iterate through the table and manually calculate that. It is important to note that we could change the aggfunc to find the mode or max of each class as well. As you can see, the pivot table in particular makes data analysis dramatically simpler, as before we would have had to write many more lines of code to achieve the same result. 
-
+### Multiprocessing with Pandas
+To me, one of the best features of Pandas is its compatibility with multiprocessing in Python. By design, when Pandas functionality is run, its done with a single core. This works for more basic data analysis, but when you have larger datasets, it can become very inefficient. That is where multiprocessing can help. In the past, I have used multiprocessing with Pandas, but it was a very manual process. I had to pass different sections of the dataset to different cores and have them compute in parallel. Obviously, this helped make the process far more efficient, but it required much more time and effort on my part. Now, a new python library has been released called Modin. Modin.pandas has all the same functionality as the original pandas, but makes use of all the cores on your device, instead of just one. To install modin, we can do:
+ ```
+pip install modin
+pip install “modin[all]”
+```
+Now instead of using `import pandas as pd`, we can just use `import modin.pandas as pd`.
 # Conclusion
 This article outlines the basic functions of Pandas and should give readers an insight into how it may be applied to their data analysis needs. It shows how to manipulate data using pivot tables, how to isolate specific data types (such as date and time), and it specifies how to visualize the data using plots. 
