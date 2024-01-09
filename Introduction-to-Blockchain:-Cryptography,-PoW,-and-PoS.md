@@ -8,15 +8,9 @@
 [1], [2]
 </p>
 
-Bitcoin, Ethereum, NFTs, Cryptocurrency, FTX. You've almost certainly heard of at least one of these before.
+Bitcoin, Ethereum, NFTs, Cryptocurrency, FTX. You've almost certainly heard of at least one of these before. From get rich quick schemes to funny looking art to billion dollar companies going bankrupt, these buzzwords rocketed into the limelight only to earn a reputation of scamming and fraud. What's really behind all of this? Should you turn away from anything even remotely related to these based on its reputation or is it worth a second look?
 
-From get rich quick schemes to funny looking art to billion dollar companies going bankrupt, these buzzwords rocketed into the limelight only to earn a reputation of scamming and fraud.
-
-What's really behind all of this? Should you turn away from anything even remotely related to these based on its reputation or is it worth a second look?
-
-This article aims to explain the single technology underlying all of these: blockchain. It will cover why it was invented, how it works, variations of it you should be aware of, and thoughts on its future.
-
-Ultimately, we are seeking the truth about blockchain and we will use the Bitcoin protocol as a starting point in doing so.
+This article aims to explain the single technology underlying all of these: blockchain. It will cover why it was invented, how it works, variations of it you should be aware of, and thoughts on its future. Ultimately, we are seeking the truth about blockchain and we will use the Bitcoin protocol as a starting point in doing so.
 
 <p align="center">
 <img src="https://cdn-icons-png.flaticon.com/512/2091/2091665.png" alt="drawing" width="200"/>
@@ -44,17 +38,15 @@ In summary, the problem is that _**trusting a single entity to serve as the midd
 
 ## A Solution
 
-So, can we do better?
+So, can we do better? In short, the answer is yes, but we'll need to break the problem down into simpler pieces in order to arrive at a solution.
 
-Maybe, but we'll need to break the problem down to see how.
+First, we must answer the following fundamental question: what did the bank accomplish for us during the transaction? In other words, we need to analyze the actions the bank took and the results in order to determine if there may be another way to achieve the same results without relying on any centralized institutions.
 
-What did the bank do? When we completed our transaction, what actions did the bank take?
+Simply put, the bank recorded our transaction in its ledger. We informed the bank that we would like to make a transaction, and its software system, potentially aided by employees, created a new entree in its database to reflect our request. As discussed earlier, there are many important problems associated with this method of tracking transactions over time. Additionally, at this basic level, it seems like a fairly straightforward task to accomplish: just record new transactions somewhere as they occur.
 
-It recorded our transaction in its ledger. That's it.
+So, what if instead of relying on the bank to provide us with this service, the users collectively decided to terminate their ties with the bank and maintain their own shared ledger of transactions within the group? This doesn't seem like rocket science and it seems to solve the problem of a single point of failure associated with transaction logging.
 
-So, what if everyone agreed not to use the bank and maintain a ledger collectively? This may help solve the problem of a single point of failure, but does it come with its own challenges?
-
-As you may have guessed, it does come with its own challenges, a proposed solution to which is _**the blockchain**_.
+However, as H.L. Mencken put it, "for every complex problem, there's a solution that is simple, neat, and wrong". While this method seems easy, taking this arguably naive approach brings many potentially unexpected challenges with it, some of which are addressed using a piece of technology known as _**the blockchain**_.
 
 # How it Works
 
@@ -93,11 +85,7 @@ Now, we return to our original question: what to do with the completed ledger pa
 
 ## Proof of Work
 
-Recall that completing our goal of finding a number for our hash function takes time and electricity.
-
-In other words, it requires _**work**_.
-
-Now, consider the idea of using the number found via this work as the "stamp" on our ledger page. Now, it is effectively impossible for someone to change a transaction on the ledger and and seal it with the "stamp", as the stamp would have changed since the contents of the page changed.
+Recall that completing our goal of finding a number for our hash function takes time and electricity. In other words, it requires _**work**_. Now, consider the idea of using the number found via this work as the "stamp" on our ledger page. Now, it is effectively impossible for someone to change a transaction on the ledger and and seal it with the "stamp", as the stamp would have changed since the contents of the page changed.
 
 This is great! It appears to solve the problem of fraudulent transactions via the following protocol:
 
@@ -154,15 +142,11 @@ In the context of Bitcoin, putting in _**work**_ to find stamps is known as _**B
 
 # Alternatives: Proof of Stake
 
-Thus far, we have covered the blockchain model in the context of Bitcoin, which operates with a Proof of Work (PoW) mechanism.
-
-Now we will briefly cover an alternative to this mechanism: Proof of Stake (PoS).
+Thus far, we have covered the blockchain model in the context of Bitcoin, which operates with a Proof of Work (PoW) mechanism. Now we will briefly cover an alternative to this mechanism: Proof of Stake (PoS).
 
 ## A Problem: Energy
 
-Recall that mining Bitcoin requires putting in _**work**_ via computer hardware and electricity.
-
-A question: in total, how much electricity does this entire process require?
+Recall that mining Bitcoin requires putting in _**work**_ via computer hardware and electricity. In total, how much electricity does this entire process require?
 
 In short, a tremendous amount.
 
@@ -175,9 +159,7 @@ So, in conclusion, we may have solved the single point of failure problem, but i
 
 ## A Solution: A Brief Intro to Stakes
 
-We want to drastically reduce the total energy consumed in this process while maintaining the integrity of the ordering.
-
-An idea:
+We want to drastically reduce the total energy consumed in this process while maintaining the integrity of the ordering. An idea:
 
 Don't have everyone compete to find the next stamp because it causes a massive amount of energy consumption. Rather, require everyone that wishes to profit from the system to put forward a deposit of currency, called a "stake". Now, an algorithm that considers the stakes of the members and randomness will select a block proposer and a group of validators. Next, the block proposer will manually review all the current transactions and determine if it believes they are all valid. If so, it will compute the hash of the page and broadcast the page and the hash to the rest of the network, at which point the validators will confirm or deny the validity of the page and hash themselves.
 
