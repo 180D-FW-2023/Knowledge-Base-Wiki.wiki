@@ -33,6 +33,8 @@ The generator component of a GAN continuously refines its ability to produce syn
 
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/dfba0962-074b-46ba-9bb5-9489eae33e3b)
 
+*Figure 3: GAN: Backpropagation in Generator Training.*
+
 Generator is trained using following procedures:
 
 * Using sample random noise.
@@ -50,6 +52,8 @@ The discriminator's training data comes from two sources:
 * **Fake data** instances created by the generator. The discriminator uses these instances as negative examples during training.
 
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/a1346b73-2c11-4e3f-ba78-4609336d8da1)
+
+*Figure 4: GAN: Backpropagation in Discriminator Training.*
 
 During discriminator training:
 
@@ -78,6 +82,8 @@ GANs have become really popular these days due to its ability to generate a vari
   <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/79373f1d-0bb8-4d56-913c-46014941cf75)" alt="drawing" width="600"/>
 </p>
 
+<p align="center"><em>Figure 5: Realistic images generated using GANs.</em></p>
+
 * Realistic videos: GANs can also be used to generate realistic videos.
 * New music: GANs can even be used to generate new music.
 
@@ -90,6 +96,8 @@ In addition to these creative applications, GANs are also being used in a variet
 <p align="center">
   <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/c21b54ae-7923-465f-81bf-f46a0aac14b7)" alt="drawing" width="400"/>
 </p>
+
+<p align="center"><em>Figure 6: Using GANs to discover novel and diverse compounds.</em></p>
 
 * Medical imaging: GANs can be used to improve the quality of medical images.
 
