@@ -5,8 +5,11 @@
 **Word count: 2296 (including Latex formula and HTML code)**
 
 ## Introduction
-In recent decades, as technology advancing and social ethics system maturing, a
-heated debate has been triggered over the usage of Brain Machine Interface (BMI).
+Have you imagined a world that we could control things without moving our fingers?
+Will you fancy playing video games or driving your cars just with your barin? 
+I have to tell you that this fantasy is no longer impossile with the help of 
+Brain Machine Interface (BMI). In recent decades, as technology advancing and 
+social ethics system maturing, a heated debate has been triggered over the usage of BMI.
 Some argues that current innovations are still not applicable for widely marketing
 products. However, most engineers and neuroscientists are excited by technological
 progress that facilitates brain mapping, the most sanguine of them comparing their
@@ -15,10 +18,14 @@ the BMI projects. Companies like NeuralLink and Paradromics, as well as governme
 agency have invested on the projects to test the possibilities and work on the
 real world applications [1]. This articles briefly introduces one of the prevailing 
 technology in BMI: the application of Kalman filter in neural signal decoding, 
-discussing its advantages and potential improvements.
+discussing its advantages and potential improvements, and what makes it robust and 
+powerful that could possibly allows BMI to enhance our daily life. 
 
 
 ## Backgrounds in Neuroscience
+Before we get to the real technique, a simple background in neuroscience is neccessary to 
+unravel you from the potential confusion in the world of jargons, 
+since the mind, with our brain in general, is our main subject of research.
 The main study theme of neuroscience is to link molecules to mind. Human brain is 
 a highly integrated network of approximately 100 billion individual nerve cells. 
 Therefore, to fully understand the mechanism behind the BMI devices, a brief 
@@ -28,15 +35,18 @@ levels: brain, neuron, and neural signal (action potential). Further readings in
 related areas are also encouraged. 
 
 ### The Brain and Behavior
+What does our brain look like? Surprisingly, it is complex and ordered at the same time.
 The central nervous system (CNS) is bilateral and symmetrical. Studies on brain
 with modern imaging techniques discovers that different regions on brain are
-specialized for different functions. For BMI, the most important part that we would 
+specialized for different functions. As you may have gussed, for BMI to decode human 
+cognitive information, the most important part that we would 
 like to focus on is the cerebral cortex, where brain operations that are responsible 
 for human cognitive abilities occur. As shown in the graph, It consists of four 
 anatomically distinct lobes with different functionalities, including planning 
-future actions, hearing, learning, vision, etc. As the concept of functional 
-engineering prevails in neuroengineering, it is natural to focus on a specific 
-area on cerebral cortex to gather information of neuron activity. In our case, 
+future actions, hearing, learning, vision, etc. With the concept of functional 
+engineering prevailing in neuroengineering, it is natural to focus on a specific 
+area on cerebral cortex to gather information of neuron activity. Therefore, to 
+achieve fancy operations like controlling the cursor with our mind, for example, 
 we will mainly focus on motor cortex in frontal lobe, which is responsible for 
 planning future actions and the control of movement.
 
@@ -50,16 +60,18 @@ Thomas M. Jessell [2]
 </p>
 
 ### Neurons
-Nerve cells (neurons) are the basic units of the brain. Just like VLSI transistors,
-Even though they have relatively basic morphology and architecture, approximately
-10^11 neurons in the brain can support complex anatomical circuits, where the
+What is the basic unit of our brain and what makes it complex? We have to give credit 
+to these simple but powerful biological creatures: nerve cells (neurons). Just like VLSI transistors,
+even though they have relatively basic morphology and architecture, approximately
+10^11 neurons in the brain can support long-ranged and intricate anatomical circuits, where the
 "complexity" arises from. Neuron have four regions: cell body (soma), dendrites, 
-axon, and presynaptic terminals. Axon is what we should pay special attention to:
+axon, and presynaptic terminals. The main component axon is what we should pay special attention to:
 it conveys signals (action potential) to other neurons in long distance (0.1mm - 
 3m), while ensure the signals propagate without distortion or failure and preserving 
-its shape at very high speed (1 - 100m/s). Two neurons can also communicate at the
-synapse chemically using neurotransmitters. A brief structure diagram of neuron looks 
-like the following: 
+its shape at very high speed (1 - 100m/s). Compared to transmission line in our real life, 
+the efficiency and accuracy of neural signal transmission are mind-blowing. Two neurons can 
+also communicate at the synapse chemically using neurotransmitters. Neurons, whose structure diagram 
+is attached below, are the most powerful building blocks of the most complicared circuits in the world. 
 
 <p align="middle">
   <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79689927/f4ef53e5-fe10-4657-8c36-5f3423c1bc4f" alt="drawing" width="400"/>
@@ -71,17 +83,19 @@ Thomas M. Jessell [2]
 </p>
 
 ### Neural Signal (Action Potential)
-Action potentials are the signals by which brain receives, analyzes and conveys
-information. Even though they are highly stereotyped just like digital signal (0 
+Is the neural signal similar to the digital signal used for communication in the real life?
+Actually, they are nearly identical. Action potentials are the signals by which brain receives, 
+analyzes and conveys information. Even though they are highly stereotyped just like digital signal (0 
 and 1), they are able to convey all the information that the brain may need, 
-including vision, audition, emotion, etc. However, since they do not have
-distinguishable shapes, all the information is preserved in the path that the 
-signal travels and pattern of action potentials. On the other hand, it is also 
-their highly stereotyped shape makes decoding them feasible. The maximum magnitude 
-of action potential can be up to 40 mV, and their frequency is about 500 Hz. Just 
+including vision, audition, emotion, etc. However, unlike the 0s and 1s in digital signals,
+since they do not have distinguishable shapes, all the information is preserved in the path that the 
+signal travels and pattern of action potentials. The maximum magnitude 
+of action potential can be up to 40 mV, and their frequency is about 500 Hz. 
+On the other hand, it is also their highly stereotyped shape makes decoding them feasible. Just 
 like displacement and velocity, in neural signal decoding, we are more interested 
 in the "velocity" of action potential: firing rate, which is the number of spikes 
-of action potentials per unit time.
+of action potentials per unit time. With this concept, we are able to have a criterion of how 
+active a neuron is.
 
 <p align="middle">
   <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79689927/23585cee-b861-4200-aacd-3e107b2b18af" alt="drawing" width="400"/>
@@ -94,7 +108,12 @@ Thomas M. Jessell [2]
 
 ## Methods
 
+With all the knowledge of neuroscience infused in your barin, I think your neurons 
+should be ready for the real methods of decoding the neural data. Sit back, and I will 
+walk you through this wonderful and inspiring process. 
+
 ### Motor Prothesis Concept
+This architecture of our decoder is simple but elegant. 
 As shown in the graph, the whole BMI system consists of multiple components, 
 including signal detection, decode algorithm, and feedback. In this section, we will
 focus on continuous decoding of neural signal in hand movement (motor prosthesis). 
@@ -117,7 +136,8 @@ Source: Slides from EC ENGR C143A "Neural Signal Processing" Lecture 14 by profe
 
 
 ### Decoding Data and Notation
-We first set up the following experimental context: a monkey is asked to perform a 
+We need to know what are we going to decode at first and what the experiment looks like. 
+Let us set up the following experimental context: a monkey is asked to perform a 
 task. It needs to move its hand to the cursor on the screen. When the cursor appears,
 it cannot move. As soon as it disappear, the monkey should move its hand to the
 destination. We call this whole process a **reach**.
@@ -172,9 +192,9 @@ K\Delta t$.
 The general idea of the decoding operation is straightforward: decode th kinetics 
 information from neural activities, which means to infer $X$ from $Y$.
 
-One simple method is that, if we could assume that their relation is linear, we can 
-simply fit a line to them using **least square** since we have both observed data 
-for $X$ and $Y$:
+You might think this sounds easy. One simple method is that, if we could assume that 
+their relation is linear, we can simply fit a line to them using **least square** 
+since we have both observed data for $X$ and $Y$:
 
 $$ X = LY $$
 
@@ -191,13 +211,14 @@ $\widetilde{y}_k$, then we can decode the kinetics $\hat{x}_k$ using:
 
 $$ \hat{x}_k = L\widetilde{y}_k $$
 
-This is what we called **Optimal Linear Estimator** (OLE). Unfortunately, as you may
+Problem solved! This is what we called **Optimal Linear Estimator** (OLE). Is this 
+the final method that we should concern? Of course not! Unfortunately, as you may
 guess, its accuracy and robustness are not very ideal. Obviously, we have ignore 
 something in this case. First, for the adjacent positions, say $x_n$ and $x_{n+1}$,
 there must be some relation between them; second, even though we introduce the 
 concept of velocity, we did not apply any physics law to exploit them.
 
-The first problem seems easy to solve, we can simply take history into account
+Well, the first problem seems easy to solve: we can simply take history into account
 by doing something like:
 
 $$ x_k =  \sum_{p=0}^{P} L_py_{k-p} $$
@@ -210,15 +231,15 @@ We can find $L_w$ using least square as well:
 
 $$ L_w = X_wY_w^T(Y_wY_w^T)^{-1} $$
 
-This technique is called **Wiener Filter**. We enhance the OPE by considering data 
-from the history. If we would like to solve the second problem at the same time, 
-it's finally time to welcome **Kalman Filter** to the stage.
+Seems more advanced, doesn't it? This technique is called **Wiener Filter**. 
+We enhance the OPE by considering data from the history. But what about the 
+second problem? it's finally time to welcome **Kalman Filter** to the stage.
 
 ### Decoding with Kalman Filter
-The main concern is, we have additional information we have not used in our
-decoding process: the law of physics, since we understand the the position of the 
-arm is the integration of its velocity. The natural way to incorporate this is 
-Kalman Filter.
+The main concern for now is, we have additional information we have not used in our
+decoding process: the law of physics, since we understand the the positions of the 
+arm are the integration of its velocity (we will be in real trouble if they are not). 
+The natural way to incorporate this is to use Kalman Filter.
 
 If we add one more equation to the original OLE, we can get:
 
@@ -230,8 +251,8 @@ The first equation is called **state update process** or **dynamic process**, wh
 $x_k$, the kinematics of the hand, is the state. $A$ is the **dynamic matrix** 
 where we can encode the law of physics. The second equation is **observation 
 process**. $y_k$ is just the observation of neural signal. This inverse OLE equation
-helps us link the neural signal $y_k$ and kinematics $x_k$. These two equations 
-together is called **Linear Dynamical System**.
+helps us link the neural signal $y_k$ and kinematics $x_k$. If you recall your 
+signals and systems class, these two equations together is called **Linear Dynamical System**.
 
 In real life, we have to add some random noise to them:
 
@@ -239,8 +260,8 @@ $$ x_{k+1} = Ax_k + w_k $$
 
 $$ y_k = Cx_k + q_k $$
 
-We can simply assume that they are gaussian noise, with zero mean and covariance 
-matrix $W$ and $Q$:
+We can simply assume that they are gaussian noise. Zero mean and covariance matrix $W$ and $Q$
+will be good in our case:
 
 $$ w_k \sim \mathcal{N}(0, W) $$
 
@@ -272,7 +293,7 @@ $$ \sigma^2_{k|1,\ldots,k} = \text{Var}(x_k|y_1,\ldots,y_k) $$
 
 In general, we would write the distribution of $x_k|y_1,\ldots,y_k$ and then just 
 take its expected value. This seems to be difficult, but we have a recursive
-solution provided by Kalman Filter. We will ignore the derivation of it here. The 
+solution provided by Kalman Filter. We will ignore the tedious derivation of it here. The 
 process will be:
 
 1. Initialize: $\Sigma_{0|0} = 0$
@@ -300,6 +321,9 @@ the following likelihood with parameters set $\theta$:
 
 $$ L = P((x_k, y_k)^K_{k=1} | \theta = \{A, W, C, Q\}) $$
 
+This means that, with the parameters set $\theta$, we need those obaservations data to 
+appear at the highest possibility.
+
 We can do this by taking the derivative of logarithm of $L$ with respective to $A$, 
 $C$, $W$, $Q$. Then simply set it to zero. What we will finally get is:
 
@@ -316,7 +340,9 @@ We also need to make sure that $A$ obeys law of physics. With all these paramete
 we should be able to decode $\hat{x}_k$ using the formula we first propose. The final 
 results of the decoding is shown in the graph on the left. On its right is the actually 
 movement of all the reach in the experiment marked by different colors, where x and 
-y axis represent the coordinates of hand positions.
+y axis represent the coordinates of hand positions. Although they don't seem to be 
+close, the analysis on squared error proved the results to be reliable and in real life 
+they will work with high accuracy if we are not very serious about fidelity. 
 
 <p align="middle">
     <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/79689927/a4d402ea-665b-4489-9fa6-18a3a63b7dac" alt="Decoded Image" width=400>
