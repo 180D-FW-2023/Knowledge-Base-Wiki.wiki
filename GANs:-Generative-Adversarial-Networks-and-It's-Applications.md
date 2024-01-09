@@ -6,7 +6,11 @@ Generative Adversarial Networks or GANs is a deep learning method that allows ge
 * The **discriminator** learns to distinguish the generator's fake data from real data. The discriminator penalizes the generator for producing implausible results.
 
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/c020f3db-1e88-40c6-baf0-d4bfbb609c3d)
+
+*Figure 1.1: Initial generated images are easily distinguishable by the discriminator.*
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/cd93ee35-c651-485f-b666-78965aaa499a)
+
+*Figure 1.2: After many iterations generator will be able to fool the discriminator.*
 
 Since the generator and discriminator are trained in an adversarial manner, these models becomes as good as possible at their respective tasks. The adversarial training process forces the generator to create increasingly realistic data. This is because the discriminator is constantly getting better at distinguishing between real and fake data, so the generator has to work harder to fool it.
 
@@ -15,6 +19,8 @@ Since the generator and discriminator are trained in an adversarial manner, thes
 The generator output is connected directly to the discriminator input. Through backpropagation, a backward pass to adjust a neural network model's parameters, the discriminator's classification provides a signal that the generator uses to update its weights.
 
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/f8f551ba-24d5-49b1-96c1-5a8c7f9ac86a)
+
+*Figure 2: Whole architecture of the GAN.*
 
 ## The Generator
 
