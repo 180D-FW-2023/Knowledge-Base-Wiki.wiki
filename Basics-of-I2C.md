@@ -2,7 +2,7 @@
 
 I2C is a synchronous serial bus communication protocol which means it defines a specific way in which devices are allowed to communicate with each other. In I2C there are two types of devices: controller (previously referred to as master) and target (previously referred to as slave). The controller is the device that initiates communication and the target is a device that responds to the instruction from the controller. I2C is a protocol that can have multiple controllers and/or multiple targets. Typical usage of this protocol is for the controller to be a microcontroller and for the target to be a sensor, display, or memory chip. In this case, for instance, the microcontroller may want to get sensor data such as accelerometer readings, and the way it obtains these is by communicating using I2C. 
 
-<img width="350" alt="isabellajordan_i2c" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/103907560/80d279f2-4ef1-40e1-9ba8-9b708600da34">
+<img width="388" alt="Screenshot 2024-01-10 at 1 41 26 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/103907560/eac346a6-3e05-443a-bc62-e22760635908">
 
 *Reference: https://learn.sparkfun.com/tutorials/i2c/all*
 
