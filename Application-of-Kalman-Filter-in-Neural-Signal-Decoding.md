@@ -2,11 +2,11 @@
 
 **Hongchang Kuang**
 
-**Word count: 2296 (including Latex formula and HTML code)**
+**Word count: 2610 (including Latex formula and HTML code)**
 
 ## Introduction
 Have you imagined a world that we could control things without moving our fingers?
-Will you fancy playing video games or driving your cars just with your barin? 
+Will you fancy playing video games or driving your cars just with your brain? 
 I have to tell you that this fantasy is no longer impossile with the help of 
 Brain Machine Interface (BMI). In recent decades, as technology advancing and 
 social ethics system maturing, a heated debate has been triggered over the usage of BMI.
@@ -341,7 +341,7 @@ we should be able to decode $\hat{x}_k$ using the formula we first propose. The 
 results of the decoding is shown in the graph on the left. On its right is the actually 
 movement of all the reach in the experiment marked by different colors, where x and 
 y axis represent the coordinates of hand positions. Although they don't seem to be 
-close, the analysis on squared error proved the results to be reliable and in real life 
+close, the analysis on loss function of squared error proved the results to be reliable, and in real life 
 they will work with high accuracy if we are not very serious about fidelity. 
 
 <p align="middle">
@@ -354,19 +354,21 @@ Source: EC ENGR C143A Spring 2023 HW6Q4 by Hongchang Kuang [4]
 </p>
 
 ## Conclusion
+I hope this method in neural signal processing is inspiring and fantastic.
 This article introduces the motivation of choosing Kalman Filter in decoding 
 neural signal, and the basic mathematical recursion in arriving at the final answer.
 In general, when it comes to decode continous data, Kalman Filter is a powerful 
 technique which incorporates factors like history, law of physics, and the characteristics of decoded data
 into the decoding process. It presents ideal accuracy and robustness. In our project, 
 for example, we can choose to use Kalman Filter in smoothing the data collected from 
-the IMU. Nevertheless, it also has some drawbacks. Kalman Filter can easily experience 
+the IMU. Nevertheless, I cannot guarantee that Kalman Filter will be a panacea to all 
+your problems: it also has some drawbacks. Kalman Filter can easily experience 
 overshoot since it may weight too heavily on the history [3]. Some potential improvements 
 in neural signal processing include rotating the velocity toward the destination 
 (take angles into consideration) or use **Closed Loop Decoder Adaptation** (CLDA). 
 In modern decoder with more advanced features, **Deep Neural Network** is also 
 widely used. In the near future, we can expect that neural signal decoder would provide 
-more advanced functionality like speech decoding [5].
+more advanced functionality like speech decoding, wating for you to explore further [5].
 
 ## References
 [1] AI's Next Frontier: Are Brain-Computer Interfaces The Future Of Communication? Bernard Marr, Forbes. https://www.forbes.com/sites/bernardmarr/2023/08/11/ais-next-frontier-are-brain-computer-interfaces-the-future-of-communication/?sh=61d3d2b851d9
