@@ -1,4 +1,4 @@
-Word count: 1060
+Word count: 1061
 
 # Trade-offs of RTOS in Embedded Systems
 ## I. What is an OS?
