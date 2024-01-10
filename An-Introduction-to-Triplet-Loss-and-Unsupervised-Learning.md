@@ -13,7 +13,7 @@ The triplet loss function takes three input examples; an anchor, a positive exam
 - **Positive**: An example that is similar to the anchor.
 - **Negative**: An example that is different from the anchor.
   
-#### Visual Representation of Triplet Loss (FaceNet Figure 3.)
+#### Visual Representation of Triplet Loss (https://arxiv.org/abs/1503.03832)
 ![triplet_loss_diagram](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/ead665bb-d0da-48b9-91ae-4c782bb35a23)
 
 The goal of the loss function is to ensure the distance between the anchor and the positive example is smaller than the distance between the anchor and the negative example by at least a margin α. The triplet loss equation for a triplet (anchor a, positive p, and negative n) is:
@@ -27,7 +27,7 @@ where `d(x, y)` is the distance between the embeddings of `x` and `y`, and `α` 
 ## Data Augmentation
 If there are no labels in the dataset, then how does the model know which images should be considered similar and which should be different? The trick is to feed in the same example as the anchor and the positive. However, by performing data augmentation on the anchor and the positive we can create a positive and anchor that are similar, but visually distinct from each other and the original example. The negative is chosen as a random image in the dataset.
 
-#### Example data augmentations (SimCLR Figure 4.)
+#### Example data augmentations (https://arxiv.org/pdf/2002.05709)
 <img width="618" alt="Screenshot 2024-01-09 at 10 45 25 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/00fb61ab-cbfe-473a-9990-da3d249e496e">
 
 The figure shows different types of data augmentations that can be applied to an original image. These augmentations train the model to learn the defining features of the dog, regardless of color, orientation, and more. For example, if we take examples (a) and (b), we can see that the model is taught that both the rear and the frontal view of the dog are the same. This teaches the model to learn the underlying features that make a dog a dog, the leg shape, head shape, and more. 
@@ -132,6 +132,7 @@ Triplet loss is a versatile loss function in machine learning, pivotal for appli
 
 References:
 - https://arxiv.org/abs/1503.03832
+- https://arxiv.org/abs/2002.05709
 - https://medium.com/@mehranziadloo/training-a-siamese-model-with-a-triplet-loss-function-on-mnist-dataset-using-pytorch-225908e59bda
 - https://www.tensorflow.org/addons/tutorials/losses_triplet
 - https://www.v7labs.com/blog/triplet-loss
