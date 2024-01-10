@@ -163,6 +163,52 @@ Now that average error can be calculated, it would be interesting to see how err
 
 As expected, high SNR greatly reduces the error rate. 
 
+# Tutorial: Modulation with M-ASK
+
+M-ASK is the generalized scheme to BASK (2-ASK) in that its M symbols lie on a one dimensional axis. While each symbol in BASK only represents one bit, M-ASK’s symbols are log2(M) bits each. We will see that the extra information comes at the cost of error rate. Most code from the previous section can be reused aside from some modifications we will make.
+
+First, change the signal array to include M samples. We will use 4 to start. 
+```
+M = 4
+signal = np.random.randint(0, M, sample_size)
+```
+
+Next, we will need to edit our modulated signals. We need a baseline to compare different order modulations, and a simple way to do this is to standardize the energy between them. In the code, add M as an argument and create an array to represent the M possible symbol choices. Next, normalize the array to the average of its magnitudes squared. This average represents the average energy per symbol, which we are setting to one for every order modulation. To create our modulated signals, index from this array with our signal array.
+
+```
+def modulate(signal, signal_energy, M):
+ symbols = np.linspace(-1,1,M)
+ symbols = symbols/np.sqrt(np.mean(symbols**2))
+ modulated_signal = symbols[signal]
+ return modulated_signal
+```
+
+We also need to update the demodulation function. Add M as an argument and use it to find all M possible symbols. Iterate through the signal+noise array and find the index of the closest symbol using np.argmin() on the difference between the signal+noise and symbol. This index is then assigned to the demodulated signal so that it can be compared to the original signal array.  
+
+```
+def demodulate(signal_plus_noise, M):
+ symbols = np.linspace(-1,1,M)
+ symbols = symbols/np.sqrt(np.mean(symbols**2))
+ demodulated_signal = signal_plus_noise.copy()
+ for i, sig in np.ndenumerate(signal_plus_noise):
+   demodulated_signal[i] = np.abs(symbols - sig).argmin()
+ return demodulated_signal
+```
+Edit the error comparison function to count the number of ones in an error array. The error array equals zero when there is a match and one when there is a mismatch.
+
+```
+def calculate_error(signal, demodulated_signal):
+ errors = demodulated_signal != signal
+ average_error = np.mean(errors)
+ return average_error
+```
+
+You can run this to compare the different symbol error for different modulation orders. It is important to remember that this is the symbol error rate and not bit error rate. 
+
+<img width="500" alt="image" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/76273302/900790ea-279d-4186-ac98-9504851789e7">
+
+Intuitively, with equal average symbol energy, higher modulation orders are “squeezing” more symbols into the same space. This leads to more errors as the order increases. 
+
 # Conclusion
 While this tutorial provides fundamentals for wireless simulations, there are many more layers of complexity that can be added. Higher order modulations, channel division, and encoding schemes are a few examples of further topics to explore. 
 
