@@ -6,19 +6,17 @@ A traditional computer vision classifier learns by training upon a dataset with 
 On the other hand, unsupervised learning is a type of machine learning where the model tries to learn the underlying patterns and structure from data without being explicitly told what to look for. Imagine you have a large pile of different colored and shaped blocks and you're asked to organize them. No one tells you how to do it. There are no rules laid out for sorting by color, shape, or size. You look at the blocks, start to notice patterns, and decide to group them in a way that makes sense to you—Maybe all the red blocks together, the square blocks in another group, and so on. You're learning to categorize the blocks based on the features you observe. Most importantly, unsupervised training requires no labels, the most time-intensive step of creating large datasets. 
 
 
-## Triplet Loss Definition
-The triplet loss function is designed to take three input examples; an anchor, a positive example (same class as the anchor), and a negative example (different class from the anchor). 
-- **Anchor**: A reference data point.
-- **Positive**: A data point that has the same identity as the anchor.
-- **Negative**: A data point with a different identity from the anchor.
+## Triplet Loss
+
+The triplet loss function takes three input examples; an anchor, a positive example, and a negative example. 
+- **Anchor**: A reference example.
+- **Positive**: An example that is similar to the anchor.
+- **Negative**: An example that is different from the anchor.
   
-### Visual Representation of Triplet Loss
+#### Visual Representation of Triplet Loss
 ![triplet_loss_diagram](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/ead665bb-d0da-48b9-91ae-4c782bb35a23)
 
-
-The aim is to make the distance between the anchor and the positive example smaller than the distance between the anchor and the negative example by at least a margin
-α. Mathematically, the triplet loss for a single triplet (anchor a, positive p, and negative n) is given by:
-
+The loss function's goal is to make the distance between the anchor and the positive example smaller than the distance between the anchor and the negative example by at least a margin α. Mathematically, the triplet loss for a single triplet (anchor a, positive p, and negative n) is given by:
 
 ```
 L(a, p, n) = max(d(a, p) − d(a, n) + α, 0)
@@ -26,17 +24,8 @@ L(a, p, n) = max(d(a, p) − d(a, n) + α, 0)
 where `d(x, y)` denotes the distance between the embeddings of `x` and `y`, and `α` is the margin that is enforced between positive and negative pairs.
 
 
-## Training With Triplet Loss
-
-1. **Selecting Triplets:** Careful selection of images is vital to ensure effective learning, much like a teacher curates lesson materials.
-2. **Feature Extraction:** The machine examines the images and learns to identify nuanced differences and similarities. This involves algorithms that convert images into a set of numerical features that represent crucial aspects of the visual content.
-3. **Learning Assessment:** The Triplet Loss function evaluates the machine's ability to discern between images accurately.
-4. **Skill Improvement:** The machine's performance is iteratively improved by adjusting its parameters to reduce the Triplet Loss score.
-
-Addressing Common Challenges
-- **Effective Triplet Mining:** Implementing techniques for hard positive and negative mining to ensure robust learning.
-- **Scalability:** Employing strategies to manage computational complexity as data grows.
-- **Choosing the Right Metrics:** Selecting appropriate distance metrics to measure similarities accurately.
+## Data Augmentation
+If there are no labels in the dataset, then how does the model know which images should be considered similar and which should be different? 
 
 
 
