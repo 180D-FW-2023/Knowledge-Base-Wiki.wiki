@@ -16,21 +16,26 @@ The triplet loss function takes three input examples; an anchor, a positive exam
 #### Visual Representation of Triplet Loss
 ![triplet_loss_diagram](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/ead665bb-d0da-48b9-91ae-4c782bb35a23)
 
-The loss function's goal is to make the distance between the anchor and the positive example smaller than the distance between the anchor and the negative example by at least a margin α. Mathematically, the triplet loss for a single triplet (anchor a, positive p, and negative n) is given by:
+The goal of the loss function is to ensure the distance between the anchor and the positive example is smaller than the distance between the anchor and the negative example by at least a margin α. The triplet loss equation for a triplet (anchor a, positive p, and negative n) is:
 
 ```
 L(a, p, n) = max(d(a, p) − d(a, n) + α, 0)
 ```
-where `d(x, y)` denotes the distance between the embeddings of `x` and `y`, and `α` is the margin that is enforced between positive and negative pairs.
+where `d(x, y)` is the distance between the embeddings of `x` and `y`, and `α` is the margin that is enforced between positive and negative pairs.
 
 
 ## Data Augmentation
-If there are no labels in the dataset, then how does the model know which images should be considered similar and which should be different? 
+If there are no labels in the dataset, then how does the model know which images should be considered similar and which should be different? The trick is to feed in the same image as the anchor and the positive. However, by performing data augmentation on the anchor so that it looks visually different from the original image we can create a positive that is similar, but visually different from the anchor. 
+
+#### Example data augmentations
+<img width="618" alt="Screenshot 2024-01-09 at 10 45 25 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/00fb61ab-cbfe-473a-9990-da3d249e496e">
 
 
 
 ## TensorFlow Code Example
-Below is a simple TensorFlow code snippet that illustrates how to use the tensorflow_addons triplet loss function. We create a simple neural network with a single dense layer for embedding the MNIST handwritten digit dataset. The dataset contains a large collection of handwritten digits commonly used for training various image processing systems.
+Below is a simple TensorFlow code snippet that illustrates how to use the tensorflow_addons triplet loss function. We create a simple neural network with a single dense layer for embedding the MNIST handwritten dig
+![Uploading Screenshot 2024-01-09 at 10.45.25 PM.png…]()
+it dataset. The dataset contains a large collection of handwritten digits commonly used for training various image processing systems.
 
 <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/350d71d6-9899-41ef-b00b-81eed003bd3d" alt="mnist" width="500"/>
 
