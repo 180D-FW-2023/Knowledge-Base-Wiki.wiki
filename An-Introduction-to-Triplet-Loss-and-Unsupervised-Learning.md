@@ -33,9 +33,7 @@ If there are no labels in the dataset, then how does the model know which images
 The figure shows different types of data augmentations that can be applied to an original image. These augmentations train the model to learn the defining features of the dog, regardless of color, orientation, and more. For example, if we take examples (a) and (b), we can see that the model is taught that both the rear and the frontal view of the dog are the same. This teaches the model to learn the underlying features that make a dog a dog, the leg shape, head shape, and more. 
 
 ## TensorFlow Code Example
-Below is a simple TensorFlow code snippet that illustrates how to use the tensorflow_addons triplet loss function. We create a simple neural network with a single dense layer for embedding the MNIST handwritten dig
-![Uploading Screenshot 2024-01-09 at 10.45.25 PM.png…]()
-it dataset. The dataset contains a large collection of handwritten digits commonly used for training various image processing systems.
+Below is a simple TensorFlow code snippet that illustrates how to use the tensorflow_addons triplet loss function. We create a simple neural network with a single dense layer for embedding the MNIST handwritten digit dataset. The dataset contains a large collection of handwritten digits commonly used for training various image processing systems.
 
 <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/350d71d6-9899-41ef-b00b-81eed003bd3d" alt="mnist" width="500"/>
 
