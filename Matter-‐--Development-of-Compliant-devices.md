@@ -53,7 +53,8 @@ The three major phases of certification are:
 * Following certification manufactures are granted use of the Matter logo which allows for consumers to easily identify products that are held to a standard and that are guaranteed to function with other Matter compliant devices.
 
 
-Broken down into more detail, the certification steps are as follows:
+
+## Broken down into more detail, the certification steps are as follows:
 
 ### 1. Become a member
 There are currently four classes of membership in the CSA alliance: 
