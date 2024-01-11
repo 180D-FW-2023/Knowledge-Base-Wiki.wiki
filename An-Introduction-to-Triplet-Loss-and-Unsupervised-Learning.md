@@ -257,7 +257,7 @@ plt.show()
 ```
 <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/03bfec0b-d23e-49d0-8d28-a5c36622fb0d" alt="Test Embeddings" width="500"/>
 
-Even on the testing set which consists of images the model has never seen, the model is still able to embed the same digits near each other.
+Even on the testing set which consists of images the model has never seen, the model is still able to embed the same digits near each other. Thus we know that the model is learning the underlying features that distinguish each digit instead of just memorizing the training examples.
 
 
 ## Practical Applications
