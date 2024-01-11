@@ -12,7 +12,7 @@ Most of our analysis operation will be performed on a Pandas dataframe. We can c
 For dictionary:
 ```python
 import pandas as pd
-dict = {'name': ['Krisha', 'Isabella', 'Jolin', Maya'], 'favorite food':['Brownies', 'Cookies', 'Pie', 'Muffins']}
+dict = {'name': ['Krisha', 'Isabella', 'Jolin', 'Maya'], 'favorite food':['Brownies', 'Cookies', 'Pie', 'Muffins']}
 df = pd.dataframe(dict)
 ```
 For spreadsheet (data.csv): 
