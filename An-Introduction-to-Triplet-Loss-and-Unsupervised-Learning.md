@@ -169,6 +169,7 @@ plt.show()
 ```
 <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/a7ec8615-ffe5-4dd9-bbbe-fc79a6fd631c" alt="Sample Triplet" width="500"/>
 
+The anchor and positive are both generated from the same image but rotated, shifted, and flipped differently. This augmentation ensures the model can learn the features of a digit regardless of orientation. 
 
 #### Triplet loss function
 ```
@@ -181,7 +182,7 @@ def triplet_loss(alpha=0.2):
     return loss
 ```
 
-This function implements the equation for triplet loss mentioned earlier with alpha being the margin. 
+This function implements the equation for triplet loss defined earlier with alpha being the margin. 
 
 #### Combine models for training
 ```
