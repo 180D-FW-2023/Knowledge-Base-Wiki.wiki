@@ -29,8 +29,11 @@ The diagram above shows us the basis of the architecture model, and we can see h
 
 Our daily life is integrated with many common examples of client-server architecture. One of the key examples of practical applications is that web servers facilitate our interaction with websites and email servers that manage electronic communications. When a browser accesses a web page, the browser initiates an IP address request to DNS, and the server quickly responds with the required information, forming a repetitive and efficient process.
 
-# Security
-There is also ample security in a client-server architecture such as a secure interaction between the two requires authentication to ensure the identity of clients. The data that is transmitted between clients and servers is often encrypted to protect it from unauthorized access or hacking. The two security protocols that are used for encryption of the data that is being transferred are SSL and TLS.
+## Security
+Client-server architecture provides a relatively high level of security because user data is stored on the server rather than on the local computer. Client-server architecture appearance, requiring a strong authentication method to verify the client's identity. This ensures that entities seeking resources from the server are legitimate and authorized and enhances the security of the entire system.
+
+Data transmitted between the client and server is protected by encryption protocols to prevent unauthorized access or hacker attacks. There are some common security protocols such as SSL (Secure Socket Layer) and TLS (Transport Layer Security) to ensure our sensitive and private information remains secure during data transmission.
+
 
 # Understanding Tiers
 There are tiers in a client-server architecture, whereas in a two-tier architecture, there is a client that interacts only and directly with a server where the client looks at the user interface and the server handles the data storage and processing. Similarly, in a three-tier client-server architecture, the software application is divided into three logical and physical computing tiers. It is also shown in the figure below. 
