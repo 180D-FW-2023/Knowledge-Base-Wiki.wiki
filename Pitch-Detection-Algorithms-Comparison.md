@@ -3,6 +3,7 @@
 Pitch, as an essence characteristic of speech, is tied to the concept of fundamental frequency (F0). It represents the rate at which chords in the vocal tract vibrate and exist in both dialogues and music. The emotions that pitch can deliver make it an important attribute for researchers to analyze human perception and communication. 
 
 <img width="341" alt="image" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98242870/145a9338-4745-4518-a570-c097e6b8c54b">
+
 [1]Human vocal tract and vocal folds
 
 A speech typically contains both voiced and unvoiced segments, where voiced sections carry periodic vibrations and unvoiced sections are aperiodic. Pitch only exists in the periodic signals. Pitch detection algorithms (PDAs) are able to learn the voiced and unvoiced portions within a speech and then determine the pitch of voiced parts. PDAs are implemented in speech applications to identify speakers, determine intonation, and distinguish tones. The applications extend to auditory aids for the deaf, automatic score transcription in music processing, language translation, and vocoder systems.
@@ -18,6 +19,7 @@ The Probabilistic YIN algorithm is based on the time domain and formulated from 
 The procedures performed in YIN include auto-correlation, difference function, cumulative mean normalized difference function (CMND), pitch period estimation, and fundamental frequency estimation. During auto-correlation, a signal and its time-shifted version are compared. If there are any variations, they are fed into the difference function, which subtracts the autocorrelation values from their lagged counterpart. The CMND function helps identify peaks by normalizing the difference function and taking the cumulative mean. Then in the following step, the algorithm estimates the period of the pitch by locating the first minimum in the CMND function. From the period, the fundamental frequency can be calculated. 
 
 <img width="536" alt="image" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98242870/f01a0962-f604-40b3-be36-85d2a9cc60e4">
+
 [2]Comparison of the first steps of the original YIN algorithm and the proposed pYIN algorithm
 
 YIN only outputs one pitch value per frame, which limits the options for smoothing the output pitch contour. Instead of relying on a single absolute threshold, pYIN implements threshold distribution, as shown in the figure above, where it outputs multiple pitch candidate values with their corresponding probabilities. This probabilistic thresholding allows for a more optimal path because now the output contour is determined by the combined probabilities. The threshold distribution within pYIN is built upon a model known as the Hidden Markov Model (HMM). Alongside with some modifications to the difference function, proper normalization, and thresholding that minimize the effect of a low sampling rate, pYIN performs better than YIN and avoids pitch doubling, making it more robust and effective. pYIN is noted for finding higher pitch values, thus useful for high-pitched voices or music.
@@ -29,6 +31,7 @@ CCF(m)=∑n x(n)⋅y(n+m),
 where x and y are two individual signals, m represents the differences between them, which could be the shifted value. NCCF is then normalized to ensure the value would range from -1 to 1 and is independent of the amplitude of the signals. The pitch can be calculated once the peaks are identified because those are where the two signals are most similar. However, despite its effectiveness, there exists a large amount of gross pitch errors due to frequent pitch doubling. To counter this, YAAPT combines frequency domain analysis with the existing time domain, and the result turns out to be more accurate.
 
 <img width="622" alt="image" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98242870/4a9dc2e5-8223-484e-8e19-86e38d647175">
+
 [3]YAAPT algorithm
 
 As the diagram above shows, YAAPT consists of four stages: preprocessing, fundamental frequency track calculation, fundamental frequency candidate estimation, and final pitch determination. First, the original signal is being processed twice into filtered speech and filtered squared speech. Filtered speech is the bandpass filtered version of the original signal including frequencies between 50-1500 Hz (absolute value). Whereas filtered squared speech is the nonlinear version of the original signal (square of the original signal). The spectrograms of these two preprocessed signals are analyzed to identify pitch using spectral harmonics correlation and the normalized low frequency energy ratio. These processed signals are later fed into the NCCF algorithm again for estimating pitch, then the results are compared with the outcomes from the second stage. Lastly, with these references, YAAPT can accurately determine the pitch using dynamic programming. 
@@ -38,6 +41,7 @@ As the diagram above shows, YAAPT consists of four stages: preprocessing, fundam
 In contrast to pYIN and YAAPT, CREPE, which stands for convolutional representation for pitch estimation, involves a neural network approach. The PDAs that are based on machine learning have emerged more recently.
 
 <img width="1084" alt="image" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98242870/5282cdde-60b7-4ab1-a874-997ae38549ab">
+
 [4]The architecture of the CREPE pitch tracker. The six convolutional layers operate directly on the time-domain audio signal, producing an output vector that approximates a Gaussian curve as in Equation 3, which is then used to derive the exact pitch estimate as in Equation 2
 
 CREPE algorithm is processed in the time domain while employing a deep convolutional neural network. The network contains 6 densely connected convolutional layers, with the outer layer incorporating a probabilities function for determining the pitch. The diagram above illustrates the overall architecture for CREPE.
