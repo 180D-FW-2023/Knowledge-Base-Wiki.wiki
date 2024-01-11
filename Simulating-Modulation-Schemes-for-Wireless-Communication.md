@@ -183,7 +183,7 @@ As expected, high SNR greatly reduces the error rate.
 
 # Tutorial: Modulation with M-ASK
 
-M-ASK is the generalized scheme to BASK (2-ASK) in that its M symbols lie on a one dimensional axis. While each symbol in BASK only represents one bit, M-ASK’s symbols are log2(M) bits each. We will see that the extra information comes at the cost of error rate. Most code from the previous section can be reused aside from some modifications we will make.
+M-ASK is the generalized scheme to B-ASK (2-ASK) in that its M symbols lie on a one dimensional axis. While each symbol in BASK only represents one bit, M-ASK’s symbols are log2(M) bits each. We will see that the extra information comes at the cost of error rate. Most code from the previous section can be reused aside from some modifications we will make.
 
 First, change the signal array to include M samples. We will use 4 to start. 
 ```
@@ -228,7 +228,7 @@ You can run this to compare the different symbol error for different modulation 
 Intuitively, with equal average symbol energy, higher modulation orders are “squeezing” more symbols into the same space. This leads to more errors as the order increases. 
 
 # Conclusion
-While this tutorial provides fundamentals for wireless simulations, there are many more layers of complexity that can be added. Higher order modulations, channel division, and encoding schemes are a few examples of further topics to explore. 
+While this tutorial provides fundamentals for wireless simulations, there are many more layers of complexity that can be added. Modulation type comparison, channel division, and encoding schemes are a few examples of further topics to explore. 
 
 # References
 * *Fundamentals of Wireless Communication* by David Tse and Pramod Viswanath
