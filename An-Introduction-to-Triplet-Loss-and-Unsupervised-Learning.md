@@ -269,13 +269,13 @@ One extremely popular example is FaceNet, a system designed for face verificatio
 #### FaceNet Diagram (https://sh-tsang.medium.com/review-facenet-a-unified-embedding-for-face-recognition-and-clustering-7b360d2a85e4)
 <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/0d9727d6-857a-4d27-a28d-f4d49b4dcf61" alt="FaceNet" width="500"/>
 
-The FaceNet model relies on the same triplet loss described before. There is, however, a slight change as the anchor and positive are now different images but of the same person. This allows the model to learn an individual's specific features regardless of lighting, expression, and most importantly angle. 
-
+The FaceNet model relies on the same triplet loss described before. There is, however, a slight change as the anchor and positive are now different images but of the same person. This allows the model to learn an individual's specific features regardless of lighting, expression, and most importantly angle. The power of the model comes when a new face is introduced to the model. Without even having to retrain on the new person's face, it can cluster images of the new person together as the model recognizes the underlying features that make each face unique. 
 
 
 ## Conclusion
-Triplet loss is a versatile loss function in machine learning, pivotal for applications that demand the ability to discern subtle differences between data points. It is extensively used in face recognition, person re-identification, signature verification, recommendation systems, image retrieval, and speaker verification. This technique enables models to learn a space where similar items are closer together, facilitating tasks like identifying individuals in varied scenarios or tailoring product suggestions in e-commerce. With TensorFlow, we can implement triplet loss effectively, creating models that are robust to new classes and capable of handling real-world variability without the need for retraining.
+In conclusion, triplet loss offers a unique approach of using anchor, positive, and negative examples to train a neural network to understand the underlying features in the data. It is especially useful when datasets are too large to be manually labeled. The use cases of triplet loss range from face recognition to recommendation systems which allow new users to be added without any model retraining. The code tutorial demonstrates how triplet loss can be implemented in TensorFlow and the power of unsupervised learning. As large datasets become more prevalent, unsupervised learning will continue to grow due to its ability to handle large amounts of data without the need for human labels. 
 
 References:
 - https://arxiv.org/abs/1503.03832
 - https://arxiv.org/abs/2002.05709
+- https://sh-tsang.medium.com/review-facenet-a-unified-embedding-for-face-recognition-and-clustering-7b360d2a85e4
