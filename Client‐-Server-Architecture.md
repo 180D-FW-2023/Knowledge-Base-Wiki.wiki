@@ -12,7 +12,7 @@ As technology advances, the application of client-server architecture is increas
 
 ## Optimizing Performance Through Load Balancing and Scalability
 
-The quest for the most effective performance leads us to the deployment of load balancers, crucial additives that correctly distribute incoming consumer requests across more than one server instance. Load balancing is a method used to distribute client requests across more than one server to balance the burden on the servers and improve performance. By using a load balancer, patron requests may be dispensed over a couple of servers so that each server is kept fairly lightly loaded. This allows for the enhancement of the responsiveness and throughput of the software.
+The most effective way to boost performance is through implementing load balancers which can distribute incoming consumer requests across more than one server instance. This will allow load balancing to effectively balance the burden on the servers and ultimately, improve performance. Through this method, each server will not be overloaded with incoming requests. Thus, increasing the responsiveness and throughput of the software. 
 
 ![330px-Elasticsearch_Cluster_August_2014](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/b2fe4e30-2244-4094-9ddb-6aa150f50228)
 
