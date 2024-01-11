@@ -83,22 +83,25 @@ import matplotlib.pyplot as plt
 For the first tutorial, Binary Amplitude Shift Keying (B-ASK) will be used to demonstrate the basics of simulation. As a binary modulation, B-ASK uses two symbols, with each symbol representing one bit (“0” or “1”). The constellation is shown above. A red decision boundary is drawn leaving equal area on either side between each symbol. 
 
 ## Creating the Input Signal
+
+To begin, create a variable to store signal energy and set it to 1. Next, create a variable for the signal-to-noise ratio. Initially, set this to 1. A SNR of 1 means there is equal noise energy to signal energy, and is thus expected to result in a large error rate. SNR will be varied later in the tutorial. Noise energy is then calculated from these values.
+
 ```
 signal_energy = 1
 SNR = 1
 noise_energy = signal_energy/SNR
 ```
 
-To begin, create a variable to store signal energy and set it to 1. Next, create a variable for the signal-to-noise ratio. Initially, set this to 1. A SNR of 1 means there is equal noise energy to signal energy, and is thus expected to result in a large error rate. SNR will be varied later in the tutorial. Noise energy is then calculated from these values.
+Next, create a test signal using numpy’s random.randint method. This will create an array of zeros and ones of a given sample size. A higher sample size may be used to obtain more accurate results, but will take more time to simulate. 
 
 ```
 sample_size = 10**5
 signal = np.random.randint(0, 2, sample_size)
 ```
 
-Next, create a test signal using numpy’s random.randint method. This will create an array of zeros and ones of a given sample size. A higher sample size may be used to obtain more accurate results, but will take more time to simulate. 
-
 ## Modulation
+
+The signal we created will be directly modulated (encoding will be skipped for this tutorial). Create a function that can take the signal array and signal energy as input. We must now map the signal bits (0 or 1) to two symbol amplitudes of equal magnitude and opposite sign (-sqrt(Es) or sqrt(Es)). This simulates the constellation of the B-ASK modulation scheme. For this tutorial, 0 is represented by the negative coefficient, and 1 by the positive. The function should return the modulated signal.
 
 ```
 def modulate(signal, signal_energy):
@@ -106,24 +109,25 @@ def modulate(signal, signal_energy):
  return modulated_signal
 ```
 
-This signal will be directly modulated. Encoding will be skipped for this tutorial. Create a function that can take the signal array and signal energy as input. This function should return a modulated signal that maps the input to a value of -sqrt(Es) or sqrt(Es). This simulates the constellation of the B-ASK modulation scheme. For this tutorial, 0 is represented by the negative coefficient, and 1 by the positive. 
-
 ## Channel
+
+Our next function will simulate the channel. This function should take the modulated signal and noise energy as input. For this tutorial, an Additive White Noise Gaussian (AWGN) channel will be assumed. This means that noise is a Gaussian random variable that adds to the signal in all of its dimensions. Since B-ASK is one-dimensional, a random value can simply be added to the input signal using Numpy random.normal. The variance of this variable is related to the noise energy by VAR = ½*N0. The result is that our signal will be shifted off from its intended value by a random amount, which is the source of error. 
+
 ```
-def channel(signal, noise_energy):
+def channel(modulated_signal, noise_energy):
  mean = 0
  variance = noise_energy/2
  std = np.sqrt(variance)
  noise = np.random.normal(mean, std, len(signal))
 
- signal_plus_noise = signal + noise
+ signal_plus_noise = modulated_signal + noise
 
  return signal_plus_noise
 ```
 
-The next function will simulate the channel. For this tutorial, an Additive White Noise Gaussian (AWGN) channel will be assumed. This means that noise is a Guassian random variable that adds to the signal in all of its dimensions. Since B-ASK is one-dimensional, a random value can simply be added to the input signal using Numpy random.normal. The variance of this variable is related to the noise energy by VAR = ½*N0. 
-
 ## Demodulation
+
+The demodulator function classifies each signal as 0 or 1 based on the decision boundary. Since there are only two symbols, this is as simple as checking whether the signal is negative or positive. Return an array of bits based on this decision. 
 
 ```
 def demodulate(signal_plus_noise):
@@ -132,9 +136,11 @@ def demodulate(signal_plus_noise):
  demodulated_signal[signal_plus_noise >= 0] = 1
  return demodulated_signal
 ```
-The demodulator function classifies each signal as 0 or 1 based on the decision boundary. Since there are only two symbols, this is as simple as checking whether the signal is negative or positive. Return an array of bits based on this decision. 
 
 ## Error
+
+Finally, to check the error rate, the above function will compare the output and input signals by subtracting them and averaging the number of ones, which represent the number of mismatches. For non-binary modulation methods, any other counting method may be employed. 
+
 ```
 def calculate_error(signal, demodulated_signal):
  errors = np.abs(demodulated_signal - signal)
@@ -142,17 +148,21 @@ def calculate_error(signal, demodulated_signal):
  return average_error
 ```
 
-Finally, to check the error rate, the above function will compare the output and input signals by subtracting them and averaging the number of ones, which represent the number of mismatches. For non-binary modulation methods, any other counting method may be employed. 
-
 ## Running the Simulation
+
+To calculate the error for our simulation, employ the functions we have created according to the wireless system diagram. 
+
+signal -> modulate -> channel -> demodulate -> demodulated_signal -> calculate_error
+
 ```
 demodulated_signal = demodulate(channel(modulate(signal, signal_energy), noise_energy))
 error = calculate_error(signal, demodulated_signal)
 ```
 
-To calculate the error for our simulation, employ the functions we have created according to the wireless system diagram. signal -> modulate -> channel -> demodulate -> demodulated signal -> error
-
 ## Varying SNR
+
+Now that average error can be calculated, it would be interesting to see how error changes with varying SNR. The following script graphs the average error for different SNR levels. 
+
 ```
 signal_energy = 1
 sample_size = 10**7
@@ -175,11 +185,9 @@ plt.ylabel("Symbol Error Rate")
 plt.xlabel("SNR")
 ```
 
-Now that average error can be calculated, it would be interesting to see how error changes with varying SNR. The following script graphs the average error for different SNR levels. 
+As expected, high SNR greatly reduces the error rate. 
 
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/76273302/5391be5b-3870-447e-89c4-ef3e093c3168)
-
-As expected, high SNR greatly reduces the error rate. 
 
 # Tutorial: Modulation with M-ASK
 
