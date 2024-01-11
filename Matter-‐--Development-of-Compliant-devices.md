@@ -7,8 +7,8 @@ Interoperability. If one were to go to the local Best Buy to look for a smart ho
 # Background
 Beginning as Project Connected Home over IP, Matter is a standard started by some of the most influential technology companies – Amazon, Apple, Google, Samsung, and the Zigbee Alliance. The ultimate goal of matter is to enable interoperability between smart devices created by different manufacturers and brands. As the original name suggests the standard utilizes the widely used Internet Protocol (IP) (commonly known as TCP/IP) as a foundation for the protocol. Addressing a common problem of cloud dependency, an intrinsic property of many current smart home devices, Matter allows for products to run over the local network and does not require proprietary hardware. 
 
-# Specification Documents
-These are documents released by the governing body of Matter, Connectivity Standards Alliance (CSA). The information provided in the documents establishes the specifications for supported devices and their implementation. 
+# Matter Specification Documents
+These are documents released by the governing body of Matter -- Connectivity Standards Alliance (CSA) -- establishing the specifications for supported devices and their implementation. These specifications can be thought of as building blocks that everyone agrees to use. Think about the alphabet, these characters are the fundamental building blocks of the english language. When multiple letters are combined, words are created and the group of letters take on meaning. Then when multiple words work together a sentence is formed a message is conveyed. Similarly when specification attributes are combined, they give rise to a device that has function (i.e. batteryLevel + doorStatus can give rise to a door sensor). Then when multiple devices are put together they accomplish the goal of making a home smarter. 
 
 ### Matter Core Specification [[4]](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292383/Matter-1.2-Core-Specification.pdf)
 This document outlines the fundamental requirements of the Matter standard to enable it to function over Internet Protocol or TCP/IP. An example of an important definition in the core specification is the product identifier (Product ID, PID). This is a 16-bit number that identifies the product under a certain vendor. These PIDs must be unique for each product under the vendor’s Vendor ID or VID. For example if Test Vendor #1 with VID `0xFFF1` uses the the PID `0x0001`, Test Vendor #2 with VID `0xFFF2` may also use the PID `0x0001` regardless of the device types. On the other hand if Test Vendor #1 has two products they can not both share PID `0x0001`. 
@@ -48,7 +48,10 @@ This defines the Matter Application Cluster Library (MACL). Clusters combine fun
 [[2]](https://blog.espressif.com/matter-clusters-attributes-commands-82b8ec1640a0)
 
 # Certification Process
-The three major phases of certification are:
+## Why certify?
+Certificates are documents that indicate compliance with sets of standards, take for example a board certified doctor. The certification tells the patients that the doctor has undergone a required amount of training and education, and that the board agrees he or she is fit to practice. Similarly the Matter certification indicates that a product is fit to operate within the Matter ecosystem and is held to the strict specifications outlined in the specification documents. Again similar to a board certification, the Matter certification must be awarded by the governing body -- not the individual or manufacture themselves. Self-certification is not an option for Matter as that degrades the quality of the ecosystem by allowing misconceptions of the standard to enter the market. 
+
+## The three major phases of certification are:
 1. Product development
 * During this phase the manufacturer uses the specification posted by the CSA alliance to produce a product that is within specification. Resources on developing such products are available via the CSA alliance. 
 2. Certification testing at an Authorized Test Provider
