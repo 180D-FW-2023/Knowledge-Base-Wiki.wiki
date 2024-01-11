@@ -39,9 +39,9 @@ A Micromouse robot's true capabilities is often determined by its components. Ev
 
 It’s not only components- material choice matters as well, especially when it comes to higher level competitions, so lightweight materials and compact designs that enhance speed and maneuverability are key. The most successful Micromice tend to cleanly fuse electronic components together with clever mechanical design.
 
-![vaughnmicromouse](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/78997136/903d5682-6dc2-44e9-9adc-758b65807c55)
+<img width="1097" alt="Screen Shot 2024-01-10 at 5 43 17 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/78997136/4afa9336-547b-44cb-bb45-913a505517af">
 
-_Reference: https://www.vaughn.edu/news/vaughn-students-win-first-place-at-micromouse-competition/_
+_Reference: https://globaltronic.pt/en/product/micromouse-kit/_
 
 ***
 
