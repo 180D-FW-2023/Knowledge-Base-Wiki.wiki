@@ -193,13 +193,16 @@ As expected, high SNR greatly reduces the error rate.
 
 M-ASK is the generalized scheme to B-ASK (2-ASK) in that its M symbols lie on a one dimensional axis. While each symbol in BASK only represents one bit, M-ASK’s symbols are log2(M) bits each. We will see that the extra information comes at the cost of error rate. Most code from the previous section can be reused aside from some modifications we will make.
 
-First, change the signal array to include M samples. We will use 4 to start. 
+First, change the signal array to include samples assuming values of 0, 1, 2, ..., M. We will use 4 to start. You can consider each integer in the signal array as a short form of the bit representation (0 represents 00, 1 represents 01, 2 represents 10, etc.).
+
 ```
 M = 4
 signal = np.random.randint(0, M, sample_size)
 ```
 
-Next, we will need to edit our modulated signals. We need a baseline to compare different order modulations, and a simple way to do this is to standardize the energy between them. In the code, add M as an argument and create an array to represent the M possible symbol choices. Next, normalize the array to the average of its magnitudes squared. This average represents the average energy per symbol, which we are setting to one for every order modulation. To create our modulated signals, index from this array with our signal array.
+Next, we will edit our modulate function. We need a baseline to compare different order modulations, and a simple way to do this is to standardize the energy between them. In the function definition, add M as an argument. Then, create an array to represent the M possible symbol choices. You may start with just a linearly spaced array of M values centered at 0. Next, normalize the array to the average of its magnitudes squared. This average represents the average energy per symbol. By normalizing our array to its average symbol energy, we are setting its average symbol energy to 1 regardless of modulation order. 
+
+To create our modulated signals, index from this array with our signal array. Essentially, we are mapping 0 to the most negative symbol, 1 to the next one, 2 to the next one, etc.
 
 ```
 def modulate(signal, signal_energy, M):
@@ -208,8 +211,7 @@ def modulate(signal, signal_energy, M):
  modulated_signal = symbols[signal]
  return modulated_signal
 ```
-
-We also need to update the demodulation function. Add M as an argument and use it to find all M possible symbols. Iterate through the signal+noise array and find the index of the closest symbol using np.argmin() on the difference between the signal+noise and symbol. This index is then assigned to the demodulated signal so that it can be compared to the original signal array.  
+No change is necessary to the channel, but we must update the demodulation function. Add M as an argument and use it to find all M possible symbols. Iterate through the signal+noise array and find the index of the closest symbol using np.argmin() on the difference between the signal+noise and symbol. This index is then assigned to the demodulated signal so that it can be compared to the original signal array.  
 
 ```
 def demodulate(signal_plus_noise, M):
@@ -220,6 +222,7 @@ def demodulate(signal_plus_noise, M):
    demodulated_signal[i] = np.abs(symbols - sig).argmin()
  return demodulated_signal
 ```
+
 Edit the error comparison function to count the number of ones in an error array. The error array equals zero when there is a match and one when there is a mismatch.
 
 ```
@@ -229,14 +232,14 @@ def calculate_error(signal, demodulated_signal):
  return average_error
 ```
 
-You can run this to compare the different symbol error for different modulation orders. It is important to remember that this is the symbol error rate and not bit error rate. 
+You can run this to compare the different symbol error for different modulation orders. It is important to remember that this is the symbol error rate and not bit error rate. Since we are no longer using a binary modulation, these error values are not the same.
 
 <img width="500" alt="image" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/76273302/900790ea-279d-4186-ac98-9504851789e7">
 
-Intuitively, with equal average symbol energy, higher modulation orders are “squeezing” more symbols into the same space. This leads to more errors as the order increases. 
+Intuitively, with equal average symbol energy, higher modulation orders are “squeezing” more symbols into the same space. This leads to more symbol errors as the order increases. 
 
 # Conclusion
-While this tutorial provides fundamentals for wireless simulations, there are many more layers of complexity that can be added. Modulation type comparison, channel division, and encoding schemes are a few examples of further topics to explore. 
+While this tutorial provides fundamentals for wireless simulations, there are many more layers of complexity that can be added. Modulation type comparison, bit error rate, channel division, and encoding schemes are a few examples of further topics to explore. 
 
 # References
 * *Fundamentals of Wireless Communication* by David Tse and Pramod Viswanath
