@@ -39,6 +39,9 @@ Data transmitted between the client and server is protected by encryption protoc
 Tiers play a key role in the organizational structure of client-server architecture. In a two-tier architecture, Simplicity reigns as the client interacts directly with the server. In this situation, the client only handles the user interface and the server takes care of data storage and processing. This simple interaction model is effective where the separation of user interface and data management is sufficient.
 ![Two Tier Client Server](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/1a5e1db1-2ae2-40a4-ae51-c8dffa582126)
 
+The three-tier client-server architecture introduces a more detailed approach. The software application is logically and physically divided into three tiers each of them serving with different purpose. The presentation tier handles user interaction, the application tier handles the business logic, and the data tier oversees data storage and retrieval. The method of layered enhances scalability, maintainability, and overall system flexibility. This can handle more complex applications and services to achieve more functionality and increase usability
+![Three Tier Client Server](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/54cc2a97-d726-4bfd-bf67-20cff076eb39)
+
 <img width="684" alt="Picture3" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/8b0c863c-a31b-463a-bf98-9947967de9a1">
 
 # Drawbacks and Challenges
