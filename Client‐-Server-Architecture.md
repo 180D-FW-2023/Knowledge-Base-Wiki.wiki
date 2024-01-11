@@ -207,8 +207,6 @@ public class Client {
 
 # Running result
 
-<img src=".\running_result.png" style="zoom:75%;" />
 
-By emulating multiple clients making requests to the server, each client gets a response and returns it, in random order because of multithreading.
 
 # Conclusion
