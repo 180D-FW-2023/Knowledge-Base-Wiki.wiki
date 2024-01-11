@@ -105,6 +105,9 @@ After approval by the Alliance, a certification will be issued and use of the Ce
 
 
 # Versions
+
+As the world of IOT devices continues to evolve so does the Matter standard. Together with the participant and promotor members of the alliance, CSA works to integrate new additions to the Matter standard while ensuring backwards compatibility. 
+
 ### Version 1.0 (October 4, 2022)
 The initial release of the Matter provided a framework for power plugs, lights, and light switches, locks, air conditioners, thermostats, motorized window treatments, TVs, motion sensors, and contact sensors (doors and windows). 
 
