@@ -5,12 +5,11 @@ Generative Adversarial Networks or GANs is a deep learning method that allows ge
 * The **generator** learns to generate plausible data. The generated instances become negative training examples for the discriminator.
 * The **discriminator** learns to distinguish the generator's fake data from real data. The discriminator penalizes the generator for producing implausible results.
 
-![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/c020f3db-1e88-40c6-baf0-d4bfbb609c3d)
+<p align="center"><img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/c020f3db-1e88-40c6-baf0-d4bfbb609c3d" alt="drawing" width="600"/></p>
+<p align="center"><em>Figure 1.1: Initial generated images are easily distinguishable by the discriminator.</em></p>
 
-*Figure 1.1: Initial generated images are easily distinguishable by the discriminator.*
-![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/cd93ee35-c651-485f-b666-78965aaa499a)
-
-*Figure 1.2: After many iterations generator will be able to fool the discriminator.*
+<p align="center"><img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/cd93ee35-c651-485f-b666-78965aaa499a" alt="drawing" width="600"/></p>
+<p align="center"><em>Figure 1.2: After many iterations generator will be able to fool the discriminator.</em></p>
 
 Since the generator and discriminator are trained in an adversarial manner, these models becomes as good as possible at their respective tasks. The adversarial training process forces the generator to create increasingly realistic data. This is because the discriminator is constantly getting better at distinguishing between real and fake data, so the generator has to work harder to fool it.
 
@@ -18,9 +17,8 @@ Since the generator and discriminator are trained in an adversarial manner, thes
 
 The generator output is connected directly to the discriminator input. Through backpropagation, a backward pass to adjust a neural network model's parameters, the discriminator's classification provides a signal that the generator uses to update its weights.
 
-![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/f8f551ba-24d5-49b1-96c1-5a8c7f9ac86a)
-
-*Figure 2: Whole architecture of the GAN.*
+<p align="center"><img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/f8f551ba-24d5-49b1-96c1-5a8c7f9ac86a" alt="drawing" width="600"/></p>
+<p align="center"><em>Figure 2: Whole architecture of the GAN.</em></p>
 
 ## The Generator
 
@@ -31,9 +29,8 @@ The generator component of a GAN continuously refines its ability to produce syn
 * Discriminator output
 * Generator loss, which penalizes the generator for failing to fool the discriminator
 
-![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/dfba0962-074b-46ba-9bb5-9489eae33e3b)
-
-*Figure 3: GAN: Backpropagation in Generator Training.*
+<p align="center"><img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/dfba0962-074b-46ba-9bb5-9489eae33e3b" alt="drawing" width="600"/></p>
+<p align="center"><em>Figure 3: GAN: Backpropagation in Generator Training.</em></p>
 
 Generator is trained using following procedures:
 
@@ -51,9 +48,8 @@ The discriminator's training data comes from two sources:
 * **Real data** instances, such as real pictures of people. The discriminator uses these instances as positive examples during training.
 * **Fake data** instances created by the generator. The discriminator uses these instances as negative examples during training.
 
-![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/a1346b73-2c11-4e3f-ba78-4609336d8da1)
-
-*Figure 4: GAN: Backpropagation in Discriminator Training.*
+<p align="center"><img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/a1346b73-2c11-4e3f-ba78-4609336d8da1" alt="drawing" width="600"/></p>
+<p align="center"><em>Figure 4: GAN: Backpropagation in Discriminator Training.</em></p>
 
 During discriminator training:
 
@@ -116,9 +112,9 @@ GANs are a rapidly developing field, and there are a number of exciting research
 * Applications of GANs to new domains: GANs are being applied to a variety of new domains, such as natural language processing and robotics.
 
 # References
-1. [https://developers.google.com/machine-learning/gan/gan_structure](https://developers.google.com/machine-learning/gan/gan_structure)
+1. [https://developers.google.com/machine-learning/gan/gan_structure](https://developers.google.com/machine-learning/gan/gan_structure) (figures 1.1, 1.2, 2, 3, 4)
 2. [https://en.wikipedia.org/wiki/Generative_adversarial_network](https://en.wikipedia.org/wiki/Generative_adversarial_network)
 3. [https://machinelearningmastery.com/what-are-generative-adversarial-networks-gans/](https://machinelearningmastery.com/what-are-generative-adversarial-networks-gans/)
-4. [https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14](https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14)
-5. [https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608](https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608)
+4. [https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14](https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14)(figure 5)
+5. [https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608](https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608)(figure 6)
 
