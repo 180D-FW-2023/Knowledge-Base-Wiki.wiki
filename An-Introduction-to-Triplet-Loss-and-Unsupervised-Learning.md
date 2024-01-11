@@ -261,12 +261,8 @@ Even on the testing set which consists of images the model has never seen, the m
 
 
 ## Practical Applications
-Triplet Loss has proven useful in various real-world scenarios:
+The uses of unsupervised learning and triplet loss can be applied to various real-world scenarios. Some examples include face recognition, image search engines, and satellite surveillance. All of these examples require training across large unlabeled datasets which would be costly and time consuming to manually label. Instead, the models can learn the underlying features for each task and generate clusters of embeddings similar to the MNIST clusters. 
 
-- **Face Recognition:** It helps in identifying specific individuals in large crowds by learning distinct facial features.
-- **Image Search Engines:** Powers the ability to find visually similar images in vast databases.
-- **Surveillance:** Assists in recognizing abnormal behavior by learning what constitutes normal patterns.
-  
 **Example:** Face Recognition
 
 <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/42b21165-2c2c-46e7-89d8-8db3951174d0" alt="Face Recognition" width="500"/>
@@ -281,6 +277,3 @@ Triplet loss is a versatile loss function in machine learning, pivotal for appli
 References:
 - https://arxiv.org/abs/1503.03832
 - https://arxiv.org/abs/2002.05709
-- https://medium.com/@mehranziadloo/training-a-siamese-model-with-a-triplet-loss-function-on-mnist-dataset-using-pytorch-225908e59bda
-- https://www.tensorflow.org/addons/tutorials/losses_triplet
-- https://www.v7labs.com/blog/triplet-loss
