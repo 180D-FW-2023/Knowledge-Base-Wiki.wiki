@@ -115,6 +115,6 @@ GANs are a rapidly developing field, and there are a number of exciting research
 1. [https://developers.google.com/machine-learning/gan/gan_structure](https://developers.google.com/machine-learning/gan/gan_structure) (figures 1.1, 1.2, 2, 3, 4)
 2. [https://en.wikipedia.org/wiki/Generative_adversarial_network](https://en.wikipedia.org/wiki/Generative_adversarial_network)
 3. [https://machinelearningmastery.com/what-are-generative-adversarial-networks-gans/](https://machinelearningmastery.com/what-are-generative-adversarial-networks-gans/)
-4. [https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14](https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14)(figure 5)
-5. [https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608](https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608)(figure 6)
+4. [https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14](https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14) (figure 5)
+5. [https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608](https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608) (figure 6)
 
