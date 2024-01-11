@@ -25,7 +25,7 @@ where `d(x, y)` is the distance between the embeddings of `x` and `y`, and `α` 
 
 
 ## Data Augmentation
-If there are no labels in the dataset, then how does the model know which images should be considered similar and which should be different? The trick is to feed in the same example as the anchor and the positive. However, by performing data augmentation on the anchor and the positive we can create a positive and anchor that are similar, but visually distinct from each other and the original example. The negative is chosen as a random image in the dataset.
+If there are no labels in the dataset, then how does the model know which images should be considered similar and which should be different? The trick is to feed in the same example as the anchor and the positive. However, by performing data augmentation on the example we can create a positive and anchor that are similar, but visually distinct from each other and the original example. The negative is chosen as a random image in the dataset.
 
 #### Example data augmentations (https://arxiv.org/pdf/2002.05709)
 <img width="618" alt="Screenshot 2024-01-09 at 10 45 25 PM" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/00fb61ab-cbfe-473a-9990-da3d249e496e">
@@ -33,7 +33,7 @@ If there are no labels in the dataset, then how does the model know which images
 The figure shows different types of data augmentations that can be applied to an original image. These augmentations train the model to learn the defining features of the dog, regardless of color, orientation, and more. For example, if we take examples (a) and (b), we can see that the model is taught that both the rear and the frontal view of the dog are the same. This teaches the model to learn the underlying features that make a dog a dog, the leg shape, head shape, and more. 
 
 ## TensorFlow Code Example
-Now we'll walk through a TensorFlow tutorial that implements the triplet loss function on the MNIST dataset. 
+Now we'll walk through a TensorFlow tutorial that implements the triplet loss function on the MNIST dataset. You can follow along in a Google Collab environment. 
 
 #### Necessary Imports 
 ```
@@ -253,7 +253,7 @@ plt.show()
 ```
 <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/03bfec0b-d23e-49d0-8d28-a5c36622fb0d" alt="Test Embeddings" width="500"/>
 
-Even on the testing set which consists of images the model has never seen, it is still able to embed the same digits near each other. 
+Even on the testing set which consists of images the model has never seen, the model is still able to embed the same digits near each other. 
 
 
 ## Practical Applications
