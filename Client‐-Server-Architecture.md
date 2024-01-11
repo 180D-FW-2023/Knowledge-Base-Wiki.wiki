@@ -50,7 +50,7 @@ The Dependencies: While the deserves of the client-server structure are big, ack
 Latency and Bandwidth: As the number of servers and clients expand, the latency issue and high bandwidth consumption might also take place. The performance of the structure in managing a large number of requests will become a first consideration. Usually, we need to plan some strategies and useful resources to optimize the system.
 
 Investment of Funds: The complexity of the client-server structure grows proportionally with the variety of tiers. Although a multi-tiered method improved functionality and introduced intricacies in control and resource allocation. However, the costs associated with maintaining and extending such architectures are significant. There needs to be a balance between performance requirements and financial considerations.
-
+## Future Trends and Innovations
 
 # Quick experience in Java
 
@@ -231,4 +231,14 @@ public class Client {
 ![running_result](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/c29b5a22-3e40-4395-8f49-cd985e493e5a)
 
 
-# Conclusion
+## Conclusion
+
+## References
+
+1. https://en.wikipedia.org/wiki/Client%E2%80%93server_model
+2. https://en.wikipedia.org/wiki/Load_balancing_(computing)
+3. https://docs.oracle.com/javase/tutorial/networking/overview/index.html
+4. Ali S, Alauldeen R, Ruaa A. What is Client-Server System: Architecture, Issues and Challenge of Client-Server System[J]. HBRP Publication, 2020: 1-6.
+5. Berson A. Client/server architecture[M]. McGraw-Hill, Inc., 1996.
+6. Kumar S. A review on client-server based applications and research opportunity[J]. International Journal of Recent Scientific Research, 2019, 10(7): 33857-3386.
+7. Oluwatosin H S. Client-server model[J]. IOSR Journal of Computer Engineering, 2014, 16(1): 67-71.
