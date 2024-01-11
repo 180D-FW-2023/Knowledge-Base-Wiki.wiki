@@ -52,14 +52,14 @@ In contrast, BFS explores a graph/tree level by level. The algorithm starts from
 
 We typically use a queue data structure to implement BFS. Since queues are FIFO (First-In-First-Out), they most effectively support the BFS logic of checking all the nodes in the order that they were encountered, or level-by-level exploration.
 
-_Flood Fill_
-We would be remiss if we were to discuss the popular algorithms used in autonomous maze-solvers without mentioning Flood Fill. Flood Fill is an extremely popular algorithm due to its accessibility and ease of implementation- and it is commonly used in collegiate projects, Micromouse included. 
+_Flood Fill:_
+`We would be remiss if we were to discuss the popular algorithms used in autonomous maze-solvers without mentioning Flood Fill. Flood Fill is an extremely popular algorithm due to its accessibility and ease of implementation- and it is commonly used in collegiate projects, Micromouse included. `
 
-Flood Fill works conceptually much like BFS- beginning with a target node, the algorithm expands outward, checking and subsequently filling adjacent nodes should they meet a specific criteria. Generally speaking, it’s a pretty versatile method of determining details about the area connected to a given node, which makes it quite useful for maze discovery. 
+`Flood Fill works conceptually much like BFS- beginning with a target node, the algorithm expands outward, checking and subsequently filling adjacent nodes should they meet a specific criteria. Generally speaking, it’s a pretty versatile method of determining details about the area connected to a given node, which makes it quite useful for maze discovery. `
 
-Using information gathered about the presence of surrounding walls, a Micromouse using Flood Fill can assign values to each cell in the maze, representing their Manhattan distance. (Manhattan distance is, in essence, the grid-based distance between two points, as found when navigating with only straight segments and right angles.)
+`Using information gathered about the presence of surrounding walls, a Micromouse using Flood Fill can assign values to each cell in the maze, representing their Manhattan distance. (Manhattan distance is, in essence, the grid-based distance between two points, as found when navigating with only straight segments and right angles.)`
 
-This value assignment consequently creates a gradient that guides the robot to its destination, as it can simply follow a sequence of increasing/decreasing values.
+`This value assignment consequently creates a gradient that guides the robot to its destination, as it can simply follow a sequence of increasing/decreasing values.`
 
 Although these algorithms tend to reign supreme in terms of popularity, they are not the only options for our autonomous maze-solvers. Algorithms like Djikstra’s and the A* Search Algorithm integrate weighted graphs and heuristic functions, respectively, allowing for even further developments in path selection.
 
