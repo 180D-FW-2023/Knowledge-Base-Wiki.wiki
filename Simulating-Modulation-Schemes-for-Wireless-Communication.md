@@ -95,8 +95,10 @@ To begin, create a variable to store signal energy and set it to 1. Next, create
 sample_size = 10**5
 signal = np.random.randint(0, 2, sample_size)
 ```
-## Modulation
+
 Next, create a test signal using numpy’s random.randint method. This will create an array of zeros and ones of a given sample size. A higher sample size may be used to obtain more accurate results, but will take more time to simulate. 
+
+## Modulation
 
 ```
 def modulate(signal, signal_energy):
