@@ -40,7 +40,7 @@ The purpose of this device library specification is to define “fundamental req
 [[7]](https://developers.home.google.com/matter/primer/device-data-model)
 
 ### Matter Application Cluster Specification [[3]](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292382/Matter-1.2-Application-Cluster-Specification.pdf)
-This defines the Matter Application Cluster Library (MACL). Clusters combine functions that are commonly used together into a building block for larger applications. An example of a cluster would be an On/Off cluster which tells a group of things to turn on and off. If one were to combine the On/Off cluster with a Level control cluster, it would be possible to configure groups of lights to dim to a defined level and to turn on and off in unison. 
+The ability to group lights or motorized window coverings is an essential part of having a smart home. In this specification the Matter Application Cluster Library (MACL) is defined. Clusters combine functions that are commonly used together into a building block for larger applications. An example of a cluster would be an On/Off cluster which tells a group of things to turn on and off. If one were to combine the On/Off cluster with a Level control cluster, it would be possible to configure groups of lights to dim to a defined level and to turn on and off in unison. 
 
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/105705018/d51e6cec-67d1-4ceb-af7c-fa59ea87d3e0)
 
