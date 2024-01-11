@@ -10,8 +10,13 @@ Client-server architectures typically consist of 3 simple additives: purchaser, 
 With the improvement of technology, the application of patron-server architecture is increasing broadly, regarding various fields, including finance, education, scientific remedy, games, and so on. This architecture presents a better user reveal and allows more green records processing and commercial enterprise common sense processing.
 
 
-# Performance Enhancement Through Load Balancing and Scalability
-We look at load balancers that distribute incoming requests from the clients across various multiple server instances that can ensure a balanced utilization of resources which can lead to performance enhancements. Also, the horizontal scalability makes sure to add more server nodes to the system to handle increased load. There is also vertical scalability in a client-server model as it involves enhancing the capacity of existing servers by adding more resources like CPU, memory, or storage.
+## Optimizing Performance Through Load Balancing and Scalability
+
+The quest for the most effective performance leads us to the deployment of load balancers, crucial additives that correctly distribute incoming consumer requests across more than one server instance. Load balancing is a method used to distribute client requests across more than one server to balance the burden on the servers and improve performance. By using a load balancer, patron requests may be dispensed over a couple of servers so that each server is kept fairly lightly loaded. This allows for the enhancement of the responsiveness and throughput of the software.
+
+![330px-Elasticsearch_Cluster_August_2014](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/b2fe4e30-2244-4094-9ddb-6aa150f50228)
+
+Scalability refers to the ability of an application to increase or decrease resources according to demand. The scalability of the client-server architecture can extend the processing power of the application by adding more servers. When the demand increases, more servers can be added to handle more requests and data. When demand decreases, the number of servers can be reduced to save costs.
 
 # Key Characteristics
 There are some key characteristics in a client-server architecture such as the server having centralized control, meaning that one component can handle and is responsible for responding to other clients. Clients are decentralized and can be located anywhere but servers need a fixed space, or they need a database that can store information. Clients send requests to servers and the servers respond accordingly and allow the clients the necessary resources. This request-response model forms based on client-server communication.
