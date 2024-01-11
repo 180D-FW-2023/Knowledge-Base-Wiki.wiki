@@ -31,4 +31,184 @@ There are tiers in a client-server architecture, whereas in a two-tier architect
 # Drawbacks and Challenges
 We can also say that there are lots of drawbacks to a client-server architecture where servers can become a single point of failure, which means that if a server goes down or crashes, it can disrupt services for multiple clients. When the scale of the servers and clients is too big, they can be slow, there can be latency, and it can also consume high bandwidth. The more layers and tiers there are in the architecture, the more complex and challenging it becomes, not to mention the cost, which can also be high. 
 
-# Sample code
+## Quick experience in Java
+
+### Preparation
+
+1. Linux (18.04+)
+2. Java Runtime Environment
+3. Code editor (Visual Studio code, Nodepad++, Sublime, et al.)
+
+### Files
+
+Full code of DateServerMT.java. 
+
+Usage: Running in terminator with **java DateServerMT.java**
+
+```java
+import java.io.*;
+import java.net.*;
+
+public class DateServerMT {
+    public static void main(String[] args) {
+        int portNumber = 12345;           // The port number provided to the client
+
+        try (ServerSocket serverSocket = new ServerSocket(portNumber)) {
+            System.out.println("DateServerMT is running...");
+            while (true) {
+                new DateClientHandler(serverSocket.accept()).start();
+            }
+        } catch (IOException e) {
+            System.err.println("Error occurred while starting the server: " + e.getMessage());
+        }
+    }
+
+    private static class DateClientHandler extends Thread {
+        private Socket clientSocket;
+
+        public DateClientHandler(Socket socket) {
+            this.clientSocket = socket;
+        }
+
+        public void run() {
+
+            try (Socket socket = new Socket("localhost", 12346);
+                 BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
+                
+                // Read messages sent by the server
+                String message = in.readLine();
+                
+                try (PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true)) {
+                    out.println(message);
+                } catch (IOException e) {
+                    System.err.println("Error handling client request: " + e.getMessage());
+                } finally {
+                    try {
+                        clientSocket.close();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                // You can continue processing messages received from the server here
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+```
+
+Full code of DateServerMTP.java.
+
+Usage: Running in terminator with **java DateServerMTP.java**
+
+```java
+import java.io.*;
+import java.net.*;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class DateServerMTP {
+    private static final int THREAD_POOL_SIZE = 10;
+    private static ExecutorService threadPool = Executors.newFixedThreadPool(THREAD_POOL_SIZE);
+
+    public static void main(String[] args) {
+        int portNumber = 12346;               // The port to use for communication with the server's main thread
+        try (ServerSocket serverSocket = new ServerSocket(portNumber)) {
+            System.out.println("DateServerMTP is running...");
+            while (true) {
+                Socket clientSocket = serverSocket.accept();
+                threadPool.execute(new DateClientHandler(clientSocket));
+            }
+        } catch (IOException e) {
+            System.err.println("Error occurred while starting the server: " + e.getMessage());
+        } finally {
+            threadPool.shutdown();
+        }
+    }
+
+    private static class DateClientHandler implements Runnable {
+        private Socket clientSocket;
+
+        public DateClientHandler(Socket socket) {
+            this.clientSocket = socket;
+        }
+
+        public void run() {
+            try (PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true)) {
+                out.println("Current Date: " + new java.util.Date());
+            } catch (IOException e) {
+                System.err.println("Error handling client request: " + e.getMessage());
+            } finally {
+                try {
+                    clientSocket.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+}
+```
+
+Full code of Client.java
+
+Usage: Running in terminator with **java Client.java**
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.Socket;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class Client {
+
+    public static void main(String[] args) {
+        int numRequests = 5; // you can specify the number of requests 
+
+        ExecutorService executor = Executors.newFixedThreadPool(numRequests);
+
+        for (int i = 0; i < numRequests; i++) {
+            executor.execute(new ClientTask(i));
+        }
+
+        executor.shutdown();
+    }
+
+    static class ClientTask implements Runnable {
+        private int taskId;
+
+        public ClientTask(int taskId) {
+            this.taskId = taskId;
+        }
+
+        @Override
+        public void run() {
+            try (Socket socket = new Socket("localhost", 12345);
+                 BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
+
+                // Read messages sent by the server
+                String message = in.readLine();
+                System.out.println("Task " + taskId + " - message : " + message);
+
+                // You can continue processing messages received from the server here
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+```
+
+### Running result
+
+<img src=".\running_result.png" style="zoom:75%;" />
+
+By emulating multiple clients making requests to the server, each client gets a response and returns it, in random order because of multithreading.
+
+## Conclusion
