@@ -46,8 +46,11 @@ This defines the Matter Application Cluster Library (MACL). Clusters combine fun
 # Certification Process
 The three major phases of certification are:
 1. Product development
+* During this phase the manufacturer uses the specification posted by the CSA alliance to produce a product that is within specification. Resources on developing such products are available via the CSA alliance. 
 2. Certification testing at an Authorized Test Provider
+* Certification via an authorized test provider allows the CSA alliance to ensure that there is adequate documentation from an unbiased third party. Furthermore this serves as a double check, ensuring that the manufacturer did not misinterpret any of the standards set forth in the Matter specification.
 3. Application for certification with the Alliance
+* Following certification manufactures are granted use of the Matter logo which allows for consumers to easily identify products that are held to a standard and that are guaranteed to function with other Matter compliant devices.
 
 
 Broken down into more detail, the certification steps are as follows:
