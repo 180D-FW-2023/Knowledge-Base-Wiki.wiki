@@ -66,7 +66,7 @@ Since GAN contains two separately trained neural networks, its training has to b
 
 During discriminator training, the generator remains unchanged. The discriminator must learn to identify the generator's flaws as it attempts to distinguish between genuine and artificial data. This presents a different challenge for a well-trained generator compared to an untrained generator that produces random output. Similarly, the discriminator remains unchanged during generator training. Otherwise, the generator would be pursuing a moving target and might never converge.
 
-As the generator improves with training, the discriminator's performance deteriorates because it becomes more difficult to distinguish between real and fake data. If the generator achieves perfect accuracy, the discriminator's accuracy drops to 50%. This progression presents a convergence issue for the GAN as a whole. The discriminator's feedback loses significance over time. If GAN training continues beyond the point where the discriminator provides entirely random feedback, the generator begins to train on useless feedback, and its own quality may deteriorate.
+As the generator improves with training, the discriminator's performance deteriorates because it becomes more difficult to distinguish between real and fake data. If the generator achieves perfect accuracy, the discriminator's accuracy drops to 50%. This progression presents a convergence issue for the GAN as a whole: The discriminator's feedback loses significance over time. If GAN training continues beyond the point where the discriminator provides entirely random feedback, the generator begins to train on useless feedback, and its own quality may deteriorate.
 
 # Applications of GANs
 
