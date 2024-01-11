@@ -33,83 +33,229 @@ If there are no labels in the dataset, then how does the model know which images
 The figure shows different types of data augmentations that can be applied to an original image. These augmentations train the model to learn the defining features of the dog, regardless of color, orientation, and more. For example, if we take examples (a) and (b), we can see that the model is taught that both the rear and the frontal view of the dog are the same. This teaches the model to learn the underlying features that make a dog a dog, the leg shape, head shape, and more. 
 
 ## TensorFlow Code Example
-Below is a simple TensorFlow code snippet that illustrates how to use the tensorflow_addons triplet loss function. We create a simple neural network with a single dense layer for embedding the MNIST handwritten digit dataset. The dataset contains a large collection of handwritten digits commonly used for training various image processing systems.
+Now we'll walk through a TensorFlow tutorial that implements the triplet loss function on the MNIST dataset. 
 
-<img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/350d71d6-9899-41ef-b00b-81eed003bd3d" alt="mnist" width="500"/>
-
-The TripletSemiHardLoss() function calculates the triplet loss and the model is a Keras model that computes the embeddings for the anchor, positive, and negative input images from the MNIST dataset. Our goal is to be able to have the model learn the distinctions between the various digits.
+#### Necessary Imports 
 ```
-pip install -U tensorflow-addons
-```
-```python
-import io
-import numpy as np
 import tensorflow as tf
-import tensorflow_addons as tfa
-import tensorflow_datasets as tfds
-
-def _normalize_img(img, label):
-    img = tf.cast(img, tf.float32) / 255.
-    return (img, label)
-
-train_dataset, test_dataset = tfds.load(name="mnist", split=['train', 'test'], as_supervised=True)
-
-# Build your input pipelines
-train_dataset = train_dataset.shuffle(1024).batch(32)
-train_dataset = train_dataset.map(_normalize_img)
-
-test_dataset = test_dataset.batch(32)
-test_dataset = test_dataset.map(_normalize_img)
-
-model = tf.keras.Sequential([
-    tf.keras.layers.Conv2D(filters=64, kernel_size=2, padding='same', activation='relu', input_shape=(28,28,1)),
-    tf.keras.layers.MaxPooling2D(pool_size=2),
-    tf.keras.layers.Dropout(0.3),
-    tf.keras.layers.Conv2D(filters=32, kernel_size=2, padding='same', activation='relu'),
-    tf.keras.layers.MaxPooling2D(pool_size=2),
-    tf.keras.layers.Dropout(0.3),
-    tf.keras.layers.Flatten(),
-    tf.keras.layers.Dense(256, activation=None), # No activation on final dense layer
-    tf.keras.layers.Lambda(lambda x: tf.math.l2_normalize(x, axis=1)) # L2 normalize embeddings
-
-])
-
-# Compile the model
-model.compile(
-    optimizer=tf.keras.optimizers.Adam(0.001),
-    loss=tfa.losses.TripletSemiHardLoss())
-
-# Train the network
-history = model.fit(
-    train_dataset,
-    epochs=5)
-
-# Evaluate the network
-results = model.predict(test_dataset)
-
-# Save test embeddings for visualization in projector
-np.savetxt("vecs.tsv", results, delimiter='\t')
-
-out_m = io.open('meta.tsv', 'w', encoding='utf-8')
-for img, labels in tfds.as_numpy(test_dataset):
-    [out_m.write(str(x) + "\n") for x in labels]
-out_m.close()
-
-
-try:
-  from google.colab import files
-  files.download('vecs.tsv')
-  files.download('meta.tsv')
-except:
-  pass
-
+import numpy as np
+from tensorflow.keras.layers import Input, Conv2D, MaxPooling2D, Flatten, Dense, Dropout, Lambda
+from tensorflow.keras.models import Model
+from tensorflow.keras.datasets import mnist, fashion_mnist
+from tensorflow.keras.optimizers import Adam
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
 ```
 
-### Model Embedding Outputs
-<img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/4c358741-cb65-4542-b809-c6581b6b49e2" alt="mnist" width="500"/>
+#### Loading the MNIST dataset
+```
+(X_train, y_train), (X_test, y_test) = mnist.load_data()
+X_train = X_train / 255.0
+X_test = X_test / 255.0
+X_train = np.expand_dims(X_train, axis=-1)  # Add channel dimension
+X_test = np.expand_dims(X_test, axis=-1)  # Add channel dimension
+```
+
+#### Creating the embedding model
+```
+# Simple CNN model
+input_shape = (28, 28, 1)
+input_layer = Input(shape=input_shape)
+
+# Define batch size
+batch_size = 64
+
+# Conv Block 1
+x = Conv2D(64, kernel_size=(3, 3), activation='relu', padding='same')(input_layer)
+x = Conv2D(64, kernel_size=(3, 3), activation='relu', padding='same')(x)
+x = MaxPooling2D(pool_size=(2, 2))(x)
+x = Dropout(0.25)(x)
+
+# Conv Block 2
+x = Conv2D(128, kernel_size=(3, 3), activation='relu', padding='same')(x)
+x = Conv2D(128, kernel_size=(3, 3), activation='relu', padding='same')(x)
+x = MaxPooling2D(pool_size=(2, 2))(x)
+x = Dropout(0.25)(x)
+
+# Conv Block 3
+x = Conv2D(256, kernel_size=(3, 3), activation='relu', padding='same')(x)
+x = Conv2D(256, kernel_size=(3, 3), activation='relu', padding='same')(x)
+x = MaxPooling2D(pool_size=(2, 2))(x)
+x = Dropout(0.25)(x)
+
+# Linear Layers
+x = Flatten()(x)
+x = Dense(256, activation='relu')(x)
+x = Dropout(0.5)(x)
+x = Dense(128, activation='relu')(x)
+
+# Model
+model = Model(inputs=input_layer, outputs=x)
+```
+
+#### Data augmentation function
+```
+def augment(image):
+    datagen = ImageDataGenerator(
+        rotation_range=10,
+        width_shift_range=0.1,
+        height_shift_range=0.1,
+        shear_range=0.1,
+        zoom_range=0.1,
+        horizontal_flip=True,
+        vertical_flip=True,
+        fill_mode='nearest'
+    )
+    # Reshape to 4D for augmentation
+    image = np.expand_dims(image, 0)
+    it = datagen.flow(image, batch_size=1)
+    return it.next().squeeze()
+```
+
+#### Triplet generating function
+
+```
+def create_triplets(batch, model):
+    # Initialize triplets
+    anchors = []
+    positives = []
+    negatives = []
+
+    # Randomly choose negatives
+    negative_indices = np.random.choice(len(batch), size=len(batch))
+    
+    for i in range(len(batch)):
+        # Augment anchor and positive
+        anchor = augment(batch[i])
+        positive = augment(batch[i])
+        negative = batch[negative_indices[i]]
+        
+        anchors.append(anchor)
+        positives.append(positive)
+        negatives.append(negative)
+
+    return np.array(anchors), np.array(positives), np.array(negatives)
+```
+
+#### Displaying a sample triplet
+```
+import matplotlib.pyplot as plt
+
+indices = np.random.randint(0, X_train.shape[0], batch_size)
+batch = X_train[indices]
+# Generate triplets from batch
+a, p, n = create_triplets(batch, model)
+
+# Create a figure and a set of subplots
+fig, axs = plt.subplots(1, 3, figsize=(10, 5)) # 1 row, 3 columns
+
+# Display each image on each subplot
+axs[0].set_title("Anchor")
+axs[0].imshow(a[0])
+axs[0].axis('off')  # Hide axis
+
+axs[1].set_title("Positive")
+axs[1].imshow(p[0])
+axs[1].axis('off')  # Hide axis
+
+axs[2].set_title("Negative")
+axs[2].imshow(n[0])
+axs[2].axis('off')  # Hide axis
+
+# Customize and show plot
+fig.suptitle('Sample Triplet', fontsize=16)
+plt.show()
+```
+<img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/c8ae3b93-7dec-4ceb-b3f6-d3d62979f1c3" alt="Sample Triplet" width="500"/>
+
+#### Triplet loss function
+```
+def triplet_loss(alpha=0.2):
+    def loss(y_true, y_pred):
+        anchor, positive, negative = y_pred[:,0:batch_size], y_pred[:,batch_size:2*batch_size], y_pred[:,2*batch_size:3*batch_size]
+        ap_distance = tf.reduce_sum(tf.square(anchor - positive), axis=-1)
+        an_distance = tf.reduce_sum(tf.square(anchor - negative), axis=-1)
+        return tf.maximum(ap_distance - an_distance + alpha, 0.0)
+    return loss
+```
+
+#### Combine models for training
+```
+input_anchor = Input(shape=input_shape)
+input_positive = Input(shape=input_shape)
+input_negative = Input(shape=input_shape)
+
+anchor_embedding = model(input_anchor)
+positive_embedding = model(input_positive)
+negative_embedding = model(input_negative)
+
+merged_output = Lambda(lambda tensors: tf.concat(tensors, axis=-1))([anchor_embedding, positive_embedding, negative_embedding])
+triplet_model = Model(inputs=[input_anchor, input_positive, input_negative], outputs=merged_output)
+triplet_model.compile(loss=triplet_loss(alpha=0.2), optimizer=Adam(0.0001))
+```
+
+#### Training Loop
+```
+epochs = 20
+for epoch in range(epochs):
+    # Randomly sample a batch of images from the training set
+    indices = np.random.randint(0, X_train.shape[0], batch_size)
+    batch = X_train[indices]
+    # Generate triplets from batch
+    a, p, n = create_triplets(batch, model)
+    # Train on the triplets
+    loss = triplet_model.train_on_batch([a, p, n], np.zeros((len(a), 1)))
+    print(f'Epoch {epoch+1}/{epochs}, Loss: {loss}')
+```
+
+#### Embedding Outputs
+```
+from sklearn.manifold import TSNE
+
+# Embed the first 1000 examples in the training dataset
+embeddings = model.predict(X_train[:1000])
+
+# Use t-SNE to reduce dimensionality for visualization
+tsne = TSNE(n_components=2, verbose=1, perplexity=40, n_iter=300)
+tsne_results = tsne.fit_transform(embeddings)
+
+# Plot the data colored by label
+plt.figure(figsize=(10, 7))
+for i in range(10):
+    indices = np.where(y_train[:1000] == i)[0]
+    plt.scatter(tsne_results[indices, 0], tsne_results[indices, 1], label=str(i))
+
+plt.title('t-SNE visualization of MNIST training data colored by label')
+plt.legend()
+plt.show()
+```
+
+<img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/418f1c2f-2574-4a3b-929d-52fb302b17b8" alt="Train Embeddings" width="500"/>
+
+As shown in the visualized embeddings, the model was able to cluster the various digits in the training set without having to ever see the labels.
+
+#### Test Embedding Outputs
+```
+embeddings = model.predict(X_test[:1000])
+
+# Use t-SNE to reduce dimensionality for visualization
+tsne = TSNE(n_components=2, verbose=1, perplexity=40, n_iter=300)
+tsne_results = tsne.fit_transform(embeddings)  # Using a subset for faster computation
+
+# Plot the data colored by label
+plt.figure(figsize=(10, 7))
+for i in range(10):
+    indices = np.where(y_test[:1000] == i)[0]
+    plt.scatter(tsne_results[indices, 0], tsne_results[indices, 1], label=str(i))
+
+plt.title('t-SNE visualization of MNIST testing data colored by label')
+plt.legend()
+plt.show()
+```
+<img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/03bfec0b-d23e-49d0-8d28-a5c36622fb0d" alt="Test Embeddings" width="500"/>
+
+Even on the testing set which consists of images the model has never seen, it is still able to embed the same digits near each other. 
 
 
-As shown in the visualized embeddings, the model was able to cluster the various digits without having to ever see the labels.
 ## Practical Applications
 Triplet Loss has proven useful in various real-world scenarios:
 
