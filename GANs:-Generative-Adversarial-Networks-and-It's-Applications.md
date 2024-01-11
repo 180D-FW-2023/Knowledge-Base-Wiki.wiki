@@ -66,7 +66,25 @@ Since GAN contains two separately trained neural networks, its training has to b
 
 During discriminator training, the generator remains unchanged. The discriminator must learn to identify the generator's flaws as it attempts to distinguish between genuine and artificial data. This presents a different challenge for a well-trained generator compared to an untrained generator that produces random output. Similarly, the discriminator remains unchanged during generator training. Otherwise, the generator would be pursuing a moving target and might never converge.
 
+## Bottlenecks of GAN
+
 As the generator improves with training, the discriminator's performance deteriorates because it becomes more difficult to distinguish between real and fake data. If the generator achieves perfect accuracy, the discriminator's accuracy drops to 50%. This progression presents a convergence issue for the GAN as a whole: The discriminator's feedback loses significance over time. If GAN training continues beyond the point where the discriminator provides entirely random feedback, the generator begins to train on useless feedback, and its own quality may deteriorate.
+
+<p align="center"><img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/10dbd2f2-709c-4faa-8adb-7610300baf84" alt="drawing" width="600"/></p>
+<p align="center"><em>Figure 5: Train Loss graph for Generator and Discriminator.</em></p>
+
+However, if the discriminator becomes too good, the generator will not improve its gradient which will lead to vanishing gradient. In other words, this will hinder the generator learning and producing high-quality outputs.
+
+## Solution for Bottleneck
+
+Solutions for these bottlenecks
+GAN’s convergence problem can be solved using methods like,
+* Adding noise to discriminator inputs
+* Penalizing discriminator weights
+
+To solve the vanishing gradient in GANs,
+* Use Wasserstein loss: This loss is designed to prevent vanishing gradients even when the rain the discriminator to optimality.
+* Modified minimax loss: Modification to minimax loss will be used to deal with vanishing gradients.
 
 # Applications of GANs
 
@@ -78,7 +96,7 @@ GANs have become really popular these days due to its ability to generate a vari
   <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/79373f1d-0bb8-4d56-913c-46014941cf75)" alt="drawing" width="600"/>
 </p>
 
-<p align="center"><em>Figure 5: Realistic images generated using GANs.</em></p>
+<p align="center"><em>Figure 6: Realistic images generated using GANs.</em></p>
 
 * Realistic videos: GANs can also be used to generate realistic videos.
 * New music: GANs can even be used to generate new music.
@@ -93,7 +111,7 @@ In addition to these creative applications, GANs are also being used in a variet
   <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/98363154/c21b54ae-7923-465f-81bf-f46a0aac14b7)" alt="drawing" width="400"/>
 </p>
 
-<p align="center"><em>Figure 6: Using GANs to discover novel and diverse compounds.</em></p>
+<p align="center"><em>Figure 7: Using GANs to discover novel and diverse compounds.</em></p>
 
 * Medical imaging: GANs can be used to improve the quality of medical images.
 
@@ -115,6 +133,7 @@ GANs are a rapidly developing field, and there are a number of exciting research
 1. [https://developers.google.com/machine-learning/gan/gan_structure](https://developers.google.com/machine-learning/gan/gan_structure) (figures 1.1, 1.2, 2, 3, 4)
 2. [https://en.wikipedia.org/wiki/Generative_adversarial_network](https://en.wikipedia.org/wiki/Generative_adversarial_network)
 3. [https://machinelearningmastery.com/what-are-generative-adversarial-networks-gans/](https://machinelearningmastery.com/what-are-generative-adversarial-networks-gans/)
-4. [https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14](https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14) (figure 5)
-5. [https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608](https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608) (figure 6)
+4. [https://neptune.ai/blog/gan-failure-modes](https://neptune.ai/blog/gan-failure-modes) (figure 5)
+5. [https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14](https://medium.com/dc-gan/how-to-generate-realistic-pictures-with-deep-convolutional-gans-328beb40c14) (figure 6)
+6. [https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608](https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wcms.1608) (figure 7)
 
