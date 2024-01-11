@@ -18,11 +18,11 @@ The quest for the most effective performance leads us to the deployment of load 
 
 Scalability refers to the ability of an application to increase or decrease resources according to demand. The scalability of the client-server architecture can extend the processing power of the application by adding more servers. When the demand increases, more servers can be added to handle more requests and data. When demand decreases, the number of servers can be reduced to save costs.
 
-# Key Characteristics
+## Key Characteristics
 There are some key characteristics in a client-server architecture such as the server having centralized control, meaning that one component can handle and is responsible for responding to other clients. Clients are decentralized and can be located anywhere but servers need a fixed space, or they need a database that can store information. Clients send requests to servers and the servers respond accordingly and allow the clients the necessary resources. This request-response model forms based on client-server communication.
 Servers are also designed to handle multiple client connections simultaneously, which allows multiple requests and multiple interactions with a single server. The client-server model can scale up by adding more clients or servers as much is needed.  It also allows the use of various hardware and software applications as clients such as HTTP, FTP, and more.
 
-# Model
+## Model
 <img width="704" alt="Picture2" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/9eea43a9-6b1f-43db-b6af-cbedca21e8c6">
 
 The diagram above shows us the basis of the architecture model, and we can see how there are general-purpose servers that are connected with database servers where they extract information and data and then send it back to the clients. The client-server model is a disbursed computing model. The client handles the user interface and input, while the server handles data storage, business logic, and communication with multiple clients. This method makes the software easier to maintain and stay updated.
@@ -35,8 +35,9 @@ Client-server architecture provides a relatively high level of security because 
 Data transmitted between the client and server is protected by encryption protocols to prevent unauthorized access or hacker attacks. There are some common security protocols such as SSL (Secure Socket Layer) and TLS (Transport Layer Security) to ensure our sensitive and private information remains secure during data transmission.
 
 
-# Understanding Tiers
-There are tiers in a client-server architecture, whereas in a two-tier architecture, there is a client that interacts only and directly with a server where the client looks at the user interface and the server handles the data storage and processing. Similarly, in a three-tier client-server architecture, the software application is divided into three logical and physical computing tiers. It is also shown in the figure below. 
+## Understanding Tiers
+Tiers play a key role in the organizational structure of client-server architecture. In a two-tier architecture, Simplicity reigns as the client interacts directly with the server. In this situation, the client only handles the user interface and the server takes care of data storage and processing. This simple interaction model is effective where the separation of user interface and data management is sufficient.
+![Two Tier Client Server](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/1a5e1db1-2ae2-40a4-ae51-c8dffa582126)
 
 <img width="684" alt="Picture3" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/8b0c863c-a31b-463a-bf98-9947967de9a1">
 
