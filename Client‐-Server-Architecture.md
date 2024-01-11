@@ -234,7 +234,6 @@ public class Client {
 ## Conclusion
 
 ## References
-
 1. https://en.wikipedia.org/wiki/Client%E2%80%93server_model
 2. https://en.wikipedia.org/wiki/Load_balancing_(computing)
 3. https://docs.oracle.com/javase/tutorial/networking/overview/index.html
