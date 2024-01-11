@@ -3,7 +3,7 @@
 ## Overview
 A traditional computer vision classifier learns by training upon a dataset with different categories, each with a distinct label. With each iteration of the training loop, the model makes predictions which are compared against the labeled ground truth labels. This is considered supervised learning since the training requires the training program to explicitly tell the model whether it was correct in its prediction or not. 
 
-On the other hand, unsupervised learning is when the model tries to learn the underlying patterns and structure from data without being explicitly told what to look for. Imagine you have a large pile of different colored and shaped blocks and you're asked to organize them. No one tells you how to do it. There are no rules laid out for sorting by color, shape, or size. You look at the blocks, start to notice patterns, and decide to group them in a way that makes sense to you—Maybe all the red blocks together, the square blocks in another group, and so on. You're learning to categorize the blocks based on the features you observe. Most importantly, unsupervised training requires no labels, the most time-intensive step of creating large datasets. 
+On the other hand, unsupervised learning is when the model tries to learn the underlying patterns and structure from data without being explicitly told what to look for. Imagine you have a large pile of different colored and shaped blocks and you are asked to organize them. No one tells you how to do it. There are no rules laid out for sorting by color, shape, or size. You look at the blocks, start to notice patterns, and decide to group them in a way that makes sense to you—Maybe all the red blocks together, the square blocks in another group, and so on. You are learning to categorize the blocks based on the features you observe. Most importantly, unsupervised training requires no labels, the most time-intensive step of creating large datasets. 
 
 
 ## Triplet Loss
@@ -33,7 +33,7 @@ If there are no labels in the dataset, then how does the model know which images
 The figure shows different types of data augmentations that can be applied to an original image. These augmentations train the model to learn the defining features of the dog, regardless of color, orientation, and more. For example, if we take examples (a) and (b), we can see that the model is taught that both the rear and the frontal view of the dog are the same. This teaches the model to learn the underlying features that make a dog a dog, the leg shape, head shape, and more. 
 
 ## TensorFlow Code Example
-Now we'll walk through a TensorFlow tutorial that implements the triplet loss function on the MNIST dataset. You can follow along in a Google Collab environment. 
+Now we will walk through a TensorFlow tutorial that implements the triplet loss function on the MNIST dataset. You can follow along in a Google Collab environment. 
 
 #### Necessary Imports 
 ```
@@ -167,7 +167,8 @@ axs[2].axis('off')  # Hide axis
 fig.suptitle('Sample Triplet', fontsize=16)
 plt.show()
 ```
-<img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/c8ae3b93-7dec-4ceb-b3f6-d3d62979f1c3" alt="Sample Triplet" width="500"/>
+<img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/a7ec8615-ffe5-4dd9-bbbe-fc79a6fd631c" alt="Sample Triplet" width="500"/>
+
 
 #### Triplet loss function
 ```
@@ -261,18 +262,19 @@ Even on the testing set which consists of images the model has never seen, the m
 
 
 ## Practical Applications
-The uses of unsupervised learning and triplet loss can be applied to various real-world scenarios. Some examples include face recognition, image search engines, and satellite surveillance. All of these examples require training across large unlabeled datasets which would be costly and time consuming to manually label. Instead, the models can learn the underlying features for each task and generate clusters of embeddings similar to the MNIST clusters. 
+Unsupervised learning and triplet loss can be applied to various real-world use cases. Some examples include face recognition, image search engines, and satellite surveillance. All of these examples require training across large unlabeled datasets which would be costly and time consuming to manually label. Instead, the models can learn the underlying features for each task and generate clusters of embeddings similar to the MNIST clusters. 
 
-**Example:** Face Recognition
+One extremely popular example is FaceNet, a system designed for face verification trained using triplet loss. 
 
-<img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/42b21165-2c2c-46e7-89d8-8db3951174d0" alt="Face Recognition" width="500"/>
+#### FaceNet Diagram (https://sh-tsang.medium.com/review-facenet-a-unified-embedding-for-face-recognition-and-clustering-7b360d2a85e4)
+<img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/0d9727d6-857a-4d27-a28d-f4d49b4dcf61" alt="FaceNet" width="500"/>
 
-In a face recognition system, Triplet Loss enables the model to distinguish between different individuals' facial features, even when those features are subject to changes in lighting, expression, and angle.
+The FaceNet model relies on the same triplet loss described before. There is, however, a slight change as the anchor and positive are now different images but of the same person. This allows the model to learn an individual's specific features regardless of lighting, expression, and most importantly angle. 
 
 
 
 ## Conclusion
-Triplet loss is a versatile loss function in machine learning, pivotal for applications that demand the ability to discern subtle differences between data points. It's extensively used in face recognition, person re-identification, signature verification, recommendation systems, image retrieval, and speaker verification. This technique enables models to learn a space where similar items are closer together, facilitating tasks like identifying individuals in varied scenarios or tailoring product suggestions in e-commerce. With TensorFlow, we can implement triplet loss effectively, creating models that are robust to new classes and capable of handling real-world variability without the need for retraining.
+Triplet loss is a versatile loss function in machine learning, pivotal for applications that demand the ability to discern subtle differences between data points. It is extensively used in face recognition, person re-identification, signature verification, recommendation systems, image retrieval, and speaker verification. This technique enables models to learn a space where similar items are closer together, facilitating tasks like identifying individuals in varied scenarios or tailoring product suggestions in e-commerce. With TensorFlow, we can implement triplet loss effectively, creating models that are robust to new classes and capable of handling real-world variability without the need for retraining.
 
 References:
 - https://arxiv.org/abs/1503.03832
