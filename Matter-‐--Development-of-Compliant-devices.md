@@ -10,7 +10,7 @@ These are documents released by the governing body of Matter, Connectivity Stand
 This document outlines the fundamental requirements of the Matter standard to enable it to function over Internet Protocol or TCP/IP. An example of an important definition in the core specification is the product identifier (Product ID, PID). This is a 16-bit number that identifies the product under a certain vendor. These PIDs must be unique for each product under the vendor’s Vendor ID or VID. For example if Test Vendor #1 with VID `0xFFF1` uses the the PID `0x0001`, Test Vendor #2 with VID `0xFFF2` may also use the PID `0x0001` regardless of the device types. On the other hand if Test Vendor #1 has two products they can not both share PID `0x0001`. 
 
 ### Matter Standard Namespace Specification [[6]](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292385/Matter-1.2-Standard-Namespace-Specification.pdf)
-The purpose of namespaces is to establish unique global identifiers for devices and associated properties. For example Matter defines the namespace “Common Compass Direction Namespace” by ID `0x02`. The subsequent tags or properties associated with this namespace are as follows: 
+The purpose of namespaces is to establish unique identifiers for devices and their associated properties. With unique identifiers, Matter ensures that there are no conflicts between products from different vendors and that other Matter devices can interoperate seamlessly. For example Matter defines the namespace “Common Compass Direction Namespace” by ID 0x02. The subsequent tags or properties associated with this namespace are as follows: 
 `0x00 Northward`
 `0x01 North-Eastward`
 `0x02 Eastward`
