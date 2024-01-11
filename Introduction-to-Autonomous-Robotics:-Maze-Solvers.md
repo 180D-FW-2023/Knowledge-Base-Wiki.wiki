@@ -34,24 +34,24 @@ Thus far, we’ve looked at the development of Micromouse technology largely in 
 
 The navigation algorithm that lies at the core of any Micromouse robots’ operation is, simply put, a rule-based system engineered specifically to solve mazes. Although simple in theory, these algorithms can get extremely sophisticated. Below, we will discuss some of the most popular maze-solving algorithms used by autonomous robots: DFS (Depth-First Search), BFS (Breadth-First Search), and Flood Fill.
 
-_Depth-First Search (DFS):_
-As one might expect, Depth-First search does exactly that- it explores a tree/graph by going as far as possible along each branch, or to the maximum depth possible, before backtracking. For each branch, the algorithm makes its way down, checking every node, and continues until either it finds its target node or the end of the branch is reached. If said end is reached without finding a node that meets the search criteria, the algorithm backtracks, trying again with the next branch. This process then continues until either the target node is found or all the nodes in the tree/graph have been checked. 
+> _Depth-First Search (DFS):_
+> As one might expect, Depth-First search does exactly that- it explores a tree/graph by going as far as possible along each branch, or to the maximum depth possible, before backtracking. For each branch, the algorithm makes its way down, checking every node, and continues until either it finds its target node or the end of the branch is reached. If said end is reached without finding a node that meets the search criteria, the algorithm backtracks, trying again with the next branch. This process then continues until either the target node is found or all the nodes in the tree/graph have been checked. 
 
-We typically use a stack data structure to implement DFS (although recursion can be used as well). Since stacks are LIFO (Last-In-First-Out), they most effectively support the DFS logic of traversing all the way down one branch before changing to another.
+> We typically use a stack data structure to implement DFS (although recursion can be used as well). Since stacks are LIFO (Last-In-First-Out), they most effectively support the DFS logic of traversing all the way down one branch before changing to another.
 
-_Breadth-First Search (BFS):_
-In contrast, BFS explores a graph/tree level by level. The algorithm starts from the root node and examines all its neighbors, For each of those nodes, the algorithm will explore their unvisited neighbors- so on and so forth. BFS can be visualized as a sort of ripple effect, beginning from the root node and reaching out to all neighboring nodes layer by layer. Note that since BFS processes nodes in the order that they are encountered, we are ensuring that the earliest discovered paths are the shortest ones.
+> _Breadth-First Search (BFS):_
+> In contrast, BFS explores a graph/tree level by level. The algorithm starts from the root node and examines all its neighbors, For each of those nodes, the algorithm will explore their unvisited neighbors- so on and so forth. BFS can be visualized as a sort of ripple effect, beginning from the root node and reaching out to all neighboring nodes layer by layer. Note that since BFS processes nodes in the order that they are encountered, we are ensuring that the earliest discovered paths are the shortest ones.
 
-We typically use a queue data structure to implement BFS. Since queues are FIFO (First-In-First-Out), they most effectively support the BFS logic of checking all the nodes in the order that they were encountered, or level-by-level exploration.
+> We typically use a queue data structure to implement BFS. Since queues are FIFO (First-In-First-Out), they most effectively support the BFS logic of checking all the nodes in the order that they were encountered, or level-by-level exploration.
 
-_Flood Fill_
-We would be remiss if we were to discuss the popular algorithms used in autonomous maze-solvers without mentioning Flood Fill. Flood Fill is an extremely popular algorithm due to its accessibility and ease of implementation- and it is commonly used in collegiate projects, Micromouse included. 
+> _Flood Fill_
+> We would be remiss if we were to discuss the popular algorithms used in autonomous maze-solvers without mentioning Flood Fill. Flood Fill is an extremely popular algorithm due to its accessibility and ease of implementation- and it is commonly used in collegiate projects, Micromouse included. 
 
-Flood Fill works conceptually much like BFS- beginning with a target node, the algorithm expands outward, checking and subsequently filling adjacent nodes should they meet a specific criteria. Generally speaking, it’s a pretty versatile method of determining details about the area connected to a given node, which makes it quite useful for maze discovery. 
+> Flood Fill works conceptually much like BFS- beginning with a target node, the algorithm expands outward, checking and subsequently filling adjacent nodes should they meet a specific criteria. Generally speaking, it’s a pretty versatile method of determining details about the area connected to a given node, which makes it quite useful for maze discovery. 
 
-Using information gathered about the presence of surrounding walls, a Micromouse using Flood Fill can assign values to each cell in the maze, representing their Manhattan distance. (Manhattan distance is, in essence, the grid-based distance between two points, as found when navigating with only straight segments and right angles.)
+> Using information gathered about the presence of surrounding walls, a Micromouse using Flood Fill can assign values to each cell in the maze, representing their Manhattan distance. (Manhattan distance is, in essence, the grid-based distance between two points, as found when navigating with only straight segments and right angles.)
 
-This value assignment consequently creates a gradient that guides the robot to its destination, as it can simply follow a sequence of increasing/decreasing values.
+> This value assignment consequently creates a gradient that guides the robot to its destination, as it can simply follow a sequence of increasing/decreasing values.
 
 Although these algorithms tend to reign supreme in terms of popularity, they are not the only options for our autonomous maze-solvers. Algorithms like Djikstra’s and the A* Search Algorithm integrate weighted graphs and heuristic functions, respectively, allowing for even further developments in path selection.
 
