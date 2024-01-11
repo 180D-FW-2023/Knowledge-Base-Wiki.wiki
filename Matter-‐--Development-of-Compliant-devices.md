@@ -26,7 +26,7 @@ The purpose of namespaces is to establish unique global identifiers for devices 
 [[8]](https://www.geeksforgeeks.org/namespaces-and-scope-in-python/#)
 
 ### Matter Device Library Specification [[5]](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292384/Matter-1.2-Device-Library-Specification.pdf)
-The purpose of this device library specification is to define “fundamental requirements for Matter Device Types” [[5]](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292384/Matter-1.2-Device-Library-Specification.pdf). For example, a contact sensor, ID `0x0015` must have the following properties in order to be considered a contact sensor within the Matter standard:
+The purpose of this device library specification is to define “fundamental requirements for Matter Device Types” [[5]](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/files/13292384/Matter-1.2-Device-Library-Specification.pdf). By specifying device types in the Matter standard, there is no uncertainty as to what each device is. Furthermore, this allows for templates to be applied as this guarantees a device of a certain class has defined attributes that are enumerated in a specific way. For example, a contact sensor, ID 0x0015 must have the following properties in order to be considered a contact sensor within the Matter standard:
 `0x0003 Identity `
 `0x0045 Boolean State`
 
