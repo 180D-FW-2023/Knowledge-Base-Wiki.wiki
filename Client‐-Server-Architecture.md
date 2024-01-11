@@ -44,8 +44,13 @@ The three-tier client-server architecture introduces a more detailed approach. T
 
 <img width="684" alt="Picture3" src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/8b0c863c-a31b-463a-bf98-9947967de9a1">
 
-# Drawbacks and Challenges
-We can also say that there are lots of drawbacks to a client-server architecture where servers can become a single point of failure, which means that if a server goes down or crashes, it can disrupt services for multiple clients. When the scale of the servers and clients is too big, they can be slow, there can be latency, and it can also consume high bandwidth. The more layers and tiers there are in the architecture, the more complex and challenging it becomes, not to mention the cost, which can also be high. 
+## Drawbacks and Challenges
+The Dependencies: While the deserves of the client-server structure are big, acknowledging its inherent drawbacks and challenges is vital. One high-quality difficulty is the capability for servers to become a single point of failure. In the occasion of a server breaking or crashing, one server to serve multiple clients could be disrupted. This emphasizes the need for robust failover mechanisms and redundancy technologies.
+
+Latency and Bandwidth: As the number of servers and clients expand, the latency issue and high bandwidth consumption might also take place. The performance of the structure in managing a large number of requests will become a first consideration. Usually, we need to plan some strategies and useful resources to optimize the system.
+
+Investment of Funds: The complexity of the client-server structure grows proportionally with the variety of tiers. Although a multi-tiered method improved functionality and introduced intricacies in control and resource allocation. However, the costs associated with maintaining and extending such architectures are significant. There needs to be a balance between performance requirements and financial considerations.
+
 
 # Quick experience in Java
 
