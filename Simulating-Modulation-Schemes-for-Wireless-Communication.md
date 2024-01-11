@@ -82,7 +82,7 @@ import matplotlib.pyplot as plt
 
 For the first tutorial, Binary Amplitude Shift Keying (B-ASK) will be used to demonstrate the basics of simulation. As a binary modulation, B-ASK uses two symbols, with each symbol representing one bit (“0” or “1”). The constellation is shown above. A red decision boundary is drawn leaving equal area on either side between each symbol. 
 
-## Specifying Parameters
+## Creating the Input Signal
 ```
 signal_energy = 1
 SNR = 1
