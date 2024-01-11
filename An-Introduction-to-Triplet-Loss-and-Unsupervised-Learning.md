@@ -91,6 +91,7 @@ x = Dense(128, activation='relu')(x)
 # Model
 model = Model(inputs=input_layer, outputs=x)
 ```
+This model serves as the backbone that generates the embeddings for the images in the dataset. 
 
 #### Data augmentation function
 ```
@@ -110,6 +111,7 @@ def augment(image):
     it = datagen.flow(image, batch_size=1)
     return it.next().squeeze()
 ```
+Our augment function modifies an example to be used as the anchor and positive utilizing various image transforms. 
 
 #### Triplet generating function
 
@@ -177,6 +179,8 @@ def triplet_loss(alpha=0.2):
         return tf.maximum(ap_distance - an_distance + alpha, 0.0)
     return loss
 ```
+
+This function implements the equation for triplet loss mentioned earlier with alpha being the margin. 
 
 #### Combine models for training
 ```
@@ -253,7 +257,7 @@ plt.show()
 ```
 <img src="https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/25555688/03bfec0b-d23e-49d0-8d28-a5c36622fb0d" alt="Test Embeddings" width="500"/>
 
-Even on the testing set which consists of images the model has never seen, the model is still able to embed the same digits near each other. 
+Even on the testing set which consists of images the model has never seen, the model is still able to embed the same digits near each other.
 
 
 ## Practical Applications
