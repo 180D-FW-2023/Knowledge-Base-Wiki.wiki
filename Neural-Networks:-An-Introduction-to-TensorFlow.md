@@ -1,15 +1,37 @@
-Word Count: 814
+Word Count: 941
 # Introduction
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Neural networks have made many transformative changes in various data-driven industries. TensorFlow, a widely used machine learning framework, gives a robust way of building and training these networks. In this article, we will discuss how one could harness TensorFlow to create basic neural networks for classification tasks. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The advent of neural networks has transformed and revolutionized numerous data-driven
+industries in terms of their ability to process and analyze data. TensorFlow, a Machine Learning
+Framework created by Google, enables programmers to define and train these networks for their
+business and personal use. We will discuss how to utilize TensorFlow for creating and testing
+simple networks with labeled data, to show the broader applications of the technology. </p>
 
 # Inspiration
 <p>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To grasp the concept of neural networks, we must first understand the inspiration behind them.  The human brain consists of an intricate network of cells called neurons. These neurons communicate with each other with a variety of different connections by passing on electrical signals from one another. In a similar sense, a neural network passes values through perceptrons (neurons) which reside on the layers of a given network. Each layer can be configured differently to process data and will forward the data to the subsequent hidden layer.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The central inspiration behind neural networks are within the intricacies of the human
+brain. The human brain consists of a highly connected network of cells called neurons. These
+neurons communicate with each other by utilizing a variety of connections by passing on
+electrical signals from one another. With the numerous inputs to the neuron, the cell can either
+create an action potential, which it sends to other neurons, or remain dormant. In a similar sense,
+a neural network passes values through perceptrons (neurons) which reside on the layers of a
+given network. Depending on the inputs to the perceptron, it will forward a response to the
+perceptrons on the subsequent layer. These responses can learn certain features within the input
+data and send it to the next layer for further analysis, which simplifies feature extraction for
+developers. It is also important to note that each layer can be configured differently to process
+the input data so that features within the data can be learnt for classification
 </p>
 
 # Activation Functions
 <p>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Another key component of numerous neural networks is the use of activation functions. Activation functions can be thought of as the decision makers in a network that decide if a given neuron should “fire” or not. Common functions like the step, sigmoid, and RELU functions are used at the output of a neuron and can change the overall behavior of a network. For example, with RELU, if the output is positive, then the neuron fires, otherwise it will output zero. Each of these activation functions serves as a unique "decision-maker" within the neural network, enabling it to learn and make predictions effectively.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Another key component of numerous neural networks is the use of activation functions.
+Activation functions can be thought of as the decision makers in a network that decide if a given
+neuron should “fire” or not, similar to the action potential scenario. Well-known functions like
+the step, sigmoid, and RELU functions are used at the output of a neuron and can change the
+overall behavior of a network. For example, with ReLU, if the input is positive, then the neuron
+fires, otherwise it will output zero. Each of these activation functions serves as a unique
+"decision-maker" within the neural network, enabling it to learn and make predictions
+effectively. Most networks utilize the ReLU function as it does not have the “vanishing”
+gradients problem that some of the others have.
 </p>
 
 ![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*ZafDv3VUm60Eh10OeJu1vw.png)
