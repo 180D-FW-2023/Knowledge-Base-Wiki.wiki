@@ -226,11 +226,6 @@ public class Client {
 
 ```
 
-# Running result
-
-![running_result](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/147007114/c29b5a22-3e40-4395-8f49-cd985e493e5a)
-
-
 ## Conclusion
 
 ## References
