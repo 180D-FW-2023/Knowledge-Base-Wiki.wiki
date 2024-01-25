@@ -31,6 +31,11 @@ Now it is also widely used for computer vision. Specifically ViT, a vision trans
 
 The self attention mechanism of the transformer allows ViT to focus on certain regions of the image depending on the tasks. Due to this unique mechanism, ViT outperforms CNN, which is a traditional method of image processing, by four times in its efficiency and accuracy when trained on a large dataset. However, something to be cautious about ViT is that it might have more dependence on model regularization than CNN. Luckily, pose estimation has readily available datasets that aids the use of ViT with its robustness.
 
+##Dataset
+To train the model, we first need to identify the dataset. It is possible to use the Common Object in Context(COCO) dataset as a benchmark for development of human pose estimation models. COCO is a large-scale dataset that contains 330 thousand images and 1.5 million object instances. It is a substantial amount of human posture data and is widely used for human pose estimation. For animal pose recognition, AP-10K is typically used. It consists of 10,015 images of 23 animal families and 60 species. It was originally dedicated for animal identification tasks, now can also be used for animal pose estimation. 
+
+
+
 # Utilization of Technology in Pose Estimation
 
 
