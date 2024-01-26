@@ -10,23 +10,25 @@ simple networks with labeled data, to show the broader applications of the techn
 
 
 # Inspiration
-<p>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The central inspiration behind neural networks are within the intricacies of the human
-brain. The human brain consists of a highly connected network of cells called neurons. These
+
+The central inspiration behind neural networks are within the intricacies of the human
+brain.
+![Biological Neuron Model](https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Neuron3.png/400px-Neuron3.png) 
+The human brain consists of a highly connected network of cells called _neurons_. These
 neurons communicate with each other by utilizing a variety of connections by passing on
 electrical signals from one another. With the numerous inputs to the neuron, the cell can either
-create an action potential, which it sends to other neurons, or remain dormant. In a similar sense,
-a neural network passes values through perceptrons (neurons) which reside on the layers of a
+create an action potential, which it sends to other neurons, or remain dormant. 
+![Artificial Neuron](https://miro.medium.com/v2/resize:fit:777/1*YA-0MyBLsn8BiThBGjycIA.png)
+In a similar sense, a neural network passes values through _perceptrons_ (another term for neurons) which reside on the layers of a
 given network. Depending on the inputs to the perceptron, it will forward a response to the
-perceptrons on the subsequent layer. These responses can learn certain features within the input
+perceptrons on the subsequent layer. With these responses, the neural network can learn certain features within the input
 data and send it to the next layer for further analysis, which simplifies feature extraction for
 developers. It is also important to note that each layer can be configured differently to process
-the input data so that features within the data can be learnt for classification
-</p>
+the input data so that features within the data can be learnt for classification.
+
 
 # Activation Functions
-<p>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Another key component of numerous neural networks is the use of activation functions.
+Another key component of numerous neural networks is the use of activation functions.
 Activation functions can be thought of as the decision makers in a network that decide if a given
 neuron should “fire” or not, similar to the action potential scenario. Well-known functions like
 the step, sigmoid, and RELU functions are used at the output of a neuron and can change the
@@ -35,7 +37,7 @@ fires, otherwise it will output zero. Each of these activation functions serves 
 "decision-maker" within the neural network, enabling it to learn and make predictions
 effectively. Most networks utilize the ReLU function as it does not have the “vanishing”
 gradients problem that some of the others have.
-</p>
+
 
 ![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*ZafDv3VUm60Eh10OeJu1vw.png)
 
