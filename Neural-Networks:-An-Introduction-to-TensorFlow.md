@@ -1,11 +1,13 @@
 Word Count: 941
 # Introduction
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+![CNN Tensorflow](https://miro.medium.com/v2/resize:fit:1200/1*mdZhCIcORkFtYUTSnMeP8g.jpeg)
 The advent of neural networks has transformed and revolutionized numerous data-driven
 industries in terms of their ability to process and analyze data. TensorFlow, a Machine Learning
 Framework created by Google, enables programmers to define and train these networks for their
 business and personal use. We will discuss how to utilize TensorFlow for creating and testing
-simple networks with labeled data, to show the broader applications of the technology. </p>
+simple networks with labeled data, to show the broader applications of the technology. 
+</p>
 
 # Inspiration
 <p>
