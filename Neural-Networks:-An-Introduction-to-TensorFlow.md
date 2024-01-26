@@ -1,6 +1,7 @@
 Word Count: 941
 # Introduction
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The advent of neural networks has transformed and revolutionized numerous data-driven
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+The advent of neural networks has transformed and revolutionized numerous data-driven
 industries in terms of their ability to process and analyze data. TensorFlow, a Machine Learning
 Framework created by Google, enables programmers to define and train these networks for their
 business and personal use. We will discuss how to utilize TensorFlow for creating and testing
