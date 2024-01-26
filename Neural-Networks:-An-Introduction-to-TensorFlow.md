@@ -14,6 +14,7 @@ simple networks with labeled data, to show the broader applications of the techn
 The central inspiration behind neural networks are within the intricacies of the human
 brain.
 ![Biological Neuron Model](https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Neuron3.png/400px-Neuron3.png) 
+
 The human brain consists of a highly connected network of cells called _neurons_. These
 neurons communicate with each other by utilizing a variety of connections by passing on
 electrical signals from one another. With the numerous inputs to the neuron, the cell can either
