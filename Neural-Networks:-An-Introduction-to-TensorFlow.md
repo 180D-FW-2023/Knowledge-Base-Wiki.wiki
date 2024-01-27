@@ -38,7 +38,10 @@ the step, sigmoid, and RELU functions are used at the output of a neuron and can
 overall behavior of a network. For example, with ReLU, if the input is positive, then the neuron
 fires, otherwise it will output zero. Each of these activation functions serves as a unique
 "decision-maker" within the neural network, enabling it to learn and make predictions
-effectively. Most networks utilize the ReLU functionas as it is relatively simple to compute and has been seen to offer the best performance in empirical research. Below are some example of activation functions:
+effectively. Most networks utilize the ReLU functionas as it is relatively simple to compute and has been seen to offer the best performance in empirical research. 
+
+Below are some example of activation functions:
+
 ![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*ZafDv3VUm60Eh10OeJu1vw.png)
 
 # Data Preprocessing
