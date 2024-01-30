@@ -69,23 +69,43 @@ This would create a pivot table outlining the average grade for each class, with
 ### Concatenating and joining data
 One key operation that may need to be performed either after or before processing is that of combining multiple dataframes into one. This could be due to having separate inputs that need to be combined before further processing, or wanting to combine outputs in order to visualize them.
 
-Concatenating data in Pandas means to merge multiple series or dataframes along a shared index or column. The function to do this is concat(), and the arguments to be passed are a list of objects to be concatenated, and the axis along which to concatenate, 0 indicating index and 1 indicating columns. If we think of the dataframes as a spreadsheet, concatenating along the index would mean extending the spreadsheet vertically, and along the columns would mean extending it horizontally.
+Concatenating data in Pandas means to merge multiple series or dataframes along a shared index or column. The function to do this is `concat()`, and the arguments to be passed are a list of objects to be concatenated, and the axis along which to concatenate, 0 indicating index and 1 indicating columns. If we think of the dataframes as a spreadsheet, concatenating along the index would mean extending the spreadsheet vertically, and along the columns would mean extending it horizontally. 
 
-We can also join using the `DataFrame.join()` method. This method combines the columns of multiple dataframes into a single object, even if the input dataframes don’t have the same index. It takes as input a series, dataframe, or list of dataframes/series to be joined.
+```
+frames = [df1, df2, df3]
+result = pd.concat(frames)
+```
+The above code, since we default to joining along the index, will result in the following merge logic:
+
+![](https://pandas.pydata.org/docs/_images/merging_concat_basic.png)
+
+We can also join using the `DataFrame.join()` method. This method combines the columns of multiple dataframes into a single object, even if the input dataframes don’t have the same index. It takes as input a series, dataframe, or list of dataframes/series to be joined. For example:
+```
+result = left.join(right)
+```
+Here, left and right are two Pandas objects.
 
 ### Cleaning up data
 Frequently when working with real-world datasets, you will need to sanitize your inputs, meaning to remove or fix missing or duplicate values. Pandas has built-in methods to handle this. 
 
-To detect missing values, we can use the `isna()` or `notna()` methods.
+To detect missing values, we can use the `isna()` or `notna()` methods. These methods take in a Pandas object and either output an array-like object indicating the location of missing values (in the case of `isna()`) or output a boolean indicating the presence of missing values (in the case of `notna()`).
 
-To detect duplicate labels, we can use `Index.is_unique`. This is important because some Pandas operations don’t work with duplicates present. We can also use `Index.duplicated()` to get an boolean array indicating which labels are repeated.
+To detect duplicate labels, we can use `Index.is_unique`, which returns a boolean value. This is important because some Pandas operations don’t work with duplicates present. We can also use `Index.duplicated()` to get an boolean array indicating which labels are repeated.
 
 ### Function application
 Once you have cleaned up your data, you are finally ready to apply functions to the data. You can use built-in Pandas operators, or you can use other libraries or write your own functions. Either way, there are multiple ways to apply functions to your data. This article, being an introduction, will focus on two: tablewise and row- or column-wise.
 
-Tablewise operators refer to functions acting on the entire dataframe or series. For these, we can use the `pipe()` method, to chain multiple methods together. `pipe()` can be used in series, which makes it easier to use multiple methods at a time.
+Tablewise operators refer to functions acting on the entire dataframe or series. For these, we can use the `pipe()` method, to chain multiple methods together. `pipe()` can be used in series, which makes it easier to use multiple methods at a time and pass inputs to those methods. For example, the below code will apply `my_function_1` and then `my_function_2` with the argument 1, to the dataframe `my_df`.
 
-Row- or column-wise operators can be applied using the `apply()` method, as shown below. In this example, we are using the NumPy package to find the mean of each column. There is an optional axis parameter to change this, and axis=1 will apply the formula along rows.
+```
+my_df.pipe(my_function_1).pipe(my_function_2, func_arg=1)
+```
+
+Row- or column-wise operators can be applied using the `apply()` method, as shown below. In this example, we are using the NumPy package and Python's built-in lambda functions to find the mean of each column. There is an optional axis parameter to change this, and axis=1 will apply the formula along rows.
+
+```
+my_df.apply(lambda x: np.mean(x))
+```
 
 ### Multiprocessing with Pandas
 To me, one of the best features of Pandas is its compatibility with multiprocessing in Python. By design, when Pandas functionality is run, its done with a single core. This works for more basic data analysis, but when you have larger datasets, it can become very inefficient. That is where multiprocessing can help. In the past, I have used multiprocessing with Pandas, but it was a very manual process. I had to pass different sections of the dataset to different cores and have them compute in parallel. Obviously, this helped make the process far more efficient, but it required much more time and effort on my part. Now, a new python library has been released called Modin. Modin.pandas has all the same functionality as the original pandas, but makes use of all the cores on your device, instead of just one. To install modin, we can do:
