@@ -11,9 +11,11 @@
 ***
 
 # Introduction
+A video shows up on someone's recommended list, and it's labeled "The Fastest Maze-Solving Competition On Earth." It has 16 million views, attracting their attention. It goes in depth into a competition called Micromouse, beginning with a clip where a huge maze is instantly solved in 6 seconds. How could such a tiny device solve a maze in such a short time?
+
 This article is intended to thoroughly explain the concept of Micromouse robots. 
 
-Micromouse robots are small, intelligent vehicles designed to find the most efficient path through a maze, unaided. They’re a marvel of engineering; creations that fuse mechanical design, electronic circuitry, and computer algorithm development to create a machine capable of navigating incredibly complicated labyrinths. 
+Micromouse robots are small, intelligent vehicles designed to find the most efficient path through a maze, unaided. The maze is a 16x16 grid of cells, and the mouse needs to go from the starting position to the center of the maze. This means that they must keep track of their current position and nearby walls while mapping out the explored areas and determining the optimal route at the same time. They’re a marvel of engineering; creations that fuse mechanical design, electronic circuitry, and computer algorithm development to create a machine capable of navigating incredibly complicated labyrinths. 
 
 On top of being able to even complete these complex processes in the first place, current Micromice are incredibly quick - today’s world record in a Micromouse competition is held by Ng Beng Kiat, whose Micromouse solved its maze in merely 3.921 seconds!
 
@@ -85,7 +87,7 @@ _Reference: https://www.researchgate.net/figure/Flood-Fill-Algorithm-sample-maze
 Although these algorithms tend to reign supreme in terms of popularity, they are not the only options for our autonomous maze-solvers. Algorithms like Dijkstra’s and the A* Search Algorithm integrate weighted graphs and heuristic functions, respectively, allowing for even further developments in path selection.
 
 ### _Dijkstra's Algorithm_
-Assuming that a graph has weighted edges, with this algorithm, the graph is not traversed arbitrarily through DFS or systematically through BFS. Dijkstra's Algorithm is a greedy algorithm, which means that it always finds the most optimal edge to search based on the weight of the edges. BFS and DFS both relied on all edge weights having equal value, which presents a fundamental difference. The algorithm iteratively chooses the path with the cumulative smallest cost, and after every iteration, the costs are recalculated to progress to the next node. This is continued until the entire graph is traversed, with an optimal shortest path.
+Assuming that a graph has weighted edges that represent distance of between nodes, with this algorithm, the graph is not traversed arbitrarily through DFS or systematically through BFS. Dijkstra's Algorithm is a greedy algorithm, which means that it always finds the most optimal edge to search based on the weight of the edges. BFS and DFS both relied on all edge weights having equal value, which presents a fundamental difference. The algorithm iteratively chooses the path with the cumulative smallest cost, and after every iteration, the costs are recalculated to progress to the next node. This is continued until the entire graph is traversed, with an optimal shortest path.
 
 Dijkstra's algorithm is best presented with a visualization.
 
@@ -97,7 +99,8 @@ _Reference: CS180 Discussion_
 This shows the shortest paths from the top left node to all of the other nodes, with the minimum weight to each node displayed. At each step, the minimum weight had changed based on node progression. After each step, all of the possible nodes connecting to nodes that have already been explored are evaluated, then the one with the lowest current cost is selected. Eventually, all of the nodes and their edges would be explored.
 
 ### _A* Search Algorithm_
-The A* Algorithm is widely used in optimization of pathfinding problems, particularly in the field of robotics and AI. This is not an exhaustive search algorithm like BFS, but relies on the heuristic function, which estimates the distance to the goal before the graph traversal begins. For each edge of the graph, the weights are how far the nodes are away from each other. For each node, it's the estimated distance to the final goal, or the heuristic. The path is determined by adding the distance and the heuristic weights together from the current explored nodes to the next available nodes, then selecting the lowest weight. Having a good heuristic function will lead the mouse to be able to find the goal much quicker than exploring the entire maze.
+The A* Algorithm is widely used in optimization of pathfinding problems, particularly in the field of robotics and AI. This is not an exhaustive search algorithm like BFS, but relies on the heuristic function, which estimates the distance to the goal before the graph traversal begins. Instead of finding the tree of shortest paths, like Dijkstra's algorithm, A* algorithm finds only the shortest path to the goal as well. For each edge of the graph, the weights are how far the nodes are away from each other. For each node, it's the estimated distance to the final goal, or the heuristic. The path is determined by adding the distance and the heuristic weights together from the current explored nodes to the next available nodes, then selecting the lowest weight. Having a good heuristic function will lead the mouse to be able to find the goal much quicker than exploring the entire maze.
+
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/85961054/670c3681-0196-49cf-af4d-27067b7a0e80)
 
 _Reference: https://www.youtube.com/watch?v=71CEj4gKDnE_
@@ -110,7 +113,7 @@ Of course, as we discuss the algorithms that determine how these robots navigate
 ***
 
 # Challenges and Future Directions
-Despite all the progress made, there are still plenty of challenges remaining in the development of Micromice.
+Despite all the progress made, there are still plenty of challenges remaining in the development of Micromice. Much of the speed development throughout the years came from mechanic improvements, such as vacuum fans, and less on algorithms.
 
 A major battle- if not the biggest one- faced in the further development of Micromouse deals with miniaturization. How can we further compress these robots without compromising power? Not only that, what is to be done about the high costs of sophisticated sensors? Development cannot continue without testing, but the price is difficult to pay. Due to this, simulation is playing a growing role, since it allows for extensive testing without requiring (often expensive) physical prototypes. 
 
