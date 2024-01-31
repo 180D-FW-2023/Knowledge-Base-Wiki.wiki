@@ -92,6 +92,14 @@ Dijkstra's algorithm is best presented with a visualization.
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/85961054/3ebabc57-e313-4261-ac6b-07c560c996ed)
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/85961054/5828a0d9-2942-4e21-9d5f-11fcf0ca73d5)
 
+_Reference: CS180 Discussion_
+
+This shows the shortest paths from the top left node to all of the other nodes, with the minimum weight to each node displayed. At each step, the minimum weight had changed based on node progression. After each step, all of the possible nodes connecting to nodes that have already been explored are evaluated, then the one with the lowest current cost is selected. Eventually, all of the nodes and their edges would be explored.
+
+### _A* Search Algorithm_
+The A* Algorithm is widely used in optimization of pathfinding problems, particularly in the field of robotics and AI. This is not an exhaustive search algorithm like BFS, but relies on the heuristic function, which estimates the distance to the goal before the graph traversal begins. For each edge of the graph, the weights are how far the nodes are away from each other. For each node, it's the estimated distance to the final goal, or the heuristic. The path is determined by adding the distance and the heuristic weights together from the current explored nodes to the next available nodes, then selecting the lowest weight. Having a good heuristic function will lead the mouse to be able to find the goal much quicker than exploring the entire maze.
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/85961054/446b1bac-7a26-4c34-bfe4-fe34666a952a)
+
 
 ***
 
