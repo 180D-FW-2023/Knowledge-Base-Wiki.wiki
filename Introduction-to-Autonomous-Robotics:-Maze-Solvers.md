@@ -98,9 +98,9 @@ This shows the shortest paths from the top left node to all of the other nodes, 
 
 ### _A* Search Algorithm_
 The A* Algorithm is widely used in optimization of pathfinding problems, particularly in the field of robotics and AI. This is not an exhaustive search algorithm like BFS, but relies on the heuristic function, which estimates the distance to the goal before the graph traversal begins. For each edge of the graph, the weights are how far the nodes are away from each other. For each node, it's the estimated distance to the final goal, or the heuristic. The path is determined by adding the distance and the heuristic weights together from the current explored nodes to the next available nodes, then selecting the lowest weight. Having a good heuristic function will lead the mouse to be able to find the goal much quicker than exploring the entire maze.
-![tempsnip](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/85961054/3da3e4db-baf9-4bfb-9e1b-a7fb76b933a9)
 ![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/85961054/670c3681-0196-49cf-af4d-27067b7a0e80)
 
+_Reference: https://www.youtube.com/watch?v=71CEj4gKDnE_
 
 ***
 
