@@ -84,10 +84,13 @@ _Reference: https://www.researchgate.net/figure/Flood-Fill-Algorithm-sample-maze
 
 Although these algorithms tend to reign supreme in terms of popularity, they are not the only options for our autonomous maze-solvers. Algorithms like Dijkstra’s and the A* Search Algorithm integrate weighted graphs and heuristic functions, respectively, allowing for even further developments in path selection.
 
-### Dijkstra's Algorithm
+### _Dijkstra's Algorithm_
 Assuming that a graph has weighted edges, with this algorithm, the graph is not traversed arbitrarily through DFS or systematically through BFS. Dijkstra's Algorithm is a greedy algorithm, which means that it always finds the most optimal edge to search based on the weight of the edges. BFS and DFS both relied on all edge weights having equal value, which presents a fundamental difference. The algorithm iteratively chooses the path with the cumulative smallest cost, and after every iteration, the costs are recalculated to progress to the next node. This is continued until the entire graph is traversed, with an optimal shortest path.
 
 Dijkstra's algorithm is best presented with a visualization.
+
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/85961054/3ebabc57-e313-4261-ac6b-07c560c996ed)
+![image](https://github.com/180D-FW-2023/Knowledge-Base-Wiki/assets/85961054/5828a0d9-2942-4e21-9d5f-11fcf0ca73d5)
 
 
 ***
