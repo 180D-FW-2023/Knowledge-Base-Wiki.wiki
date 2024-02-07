@@ -2,7 +2,7 @@
 
 Neural networks are the foundation of modern artificial intelligence, greatly simplifying complex AI challenges. These networks are inspired by how neurons in the brain interact with one another, allowing computers to 'learn' patterns in the same way humans do.
 
-The brain, however, is capable of a vast array of tasks, and the 86 billion neurons used for its general purposes are far too computationally expensive to replicate. Therefore, Convolutional Neural Networks (CNNs) have emerged, building on the structures of neurons but narrowed down to perform specific tasks. This allows them to be relatively simple and computationally efficient, particularly when processing visual data. 
+The brain, however, is capable of a vast array of tasks, and the 86 billion neurons used for its general purposes are far too computationally expensive to replicate. Therefore, Convolutional Neural Networks (CNNs) have emerged, narrowing down the brain's neural structure to perform specific tasks. This allows them to be relatively simple and computationally efficient, particularly when processing visual data. 
 
 Their utility is widespread. For example, Autonomous Vehicles detect and respond to objects in their environment by quickly processing them through CNNs. Surgeons have also used CNNs to classify different images of tumors and identify the likelihood of cancer. There are so many possible use-cases and humanity is just getting started.
 
@@ -10,7 +10,11 @@ Their utility is widespread. For example, Autonomous Vehicles detect and respond
 
 # Image Basics
 
-When a computer processes an image, it does so in terms of pixels. Oftentimes, the information in each pixel is stored in a number ranging from 0-255. In this black-and-white image representation of the number 3, 0 represents white and 255 represents black, with shades of gray in between.
+The more distinct details an image has, the easier it is to classify it. For example, a weather map typically has different layers showing the temperatures, winds and precipitation levels at various locations. Each of these provides useful information about said location, and when combined, give a comprehensive view of the weather across the country. 
+
+Computers use the same concept when analyzing images. When a computer processes an image, it does so in terms of pixels. Neural networks utilize the concept of _channels_, with each channel representing the depth dimension of an image's features.
+
+Firstly, in the simple example of a black and white image, the information in each pixel is stored in a number ranging from 0-255. In this black-and-white image representation of the number 3, 0 represents white and 255 represents black, with shades of gray in between. Therefore, each image has 1 "layer", or 1 channel.
 
 ![MNIST Image Number](https://miro.medium.com/v2/resize:fit:640/format:webp/1*-TktKs_yQqEhPpqVofOpJA.jpeg)
 
@@ -24,7 +28,9 @@ When you or I see an object, for example a cat, how do we determine it is a cat?
 
 ![Feature Detection](https://i.stack.imgur.com/T3a83.png)
 
-CNNs can be set up to extract lower level features, mid-level features, and high-level features just like a human processes objects. Examples of lower level features include smaller details like a mole, while mid-level features would entail larger details such as ear shape, and high level features can encompass the whole face. How exactly does it work, though?  We can extract different features through the use of _kernels_. By doing so, we can overcome many of the challenges associated with object detection outlined below.
+CNNs can be set up to extract lower level features, mid-level features, and high-level features just like a human processes objects. Examples of lower level features include smaller details like a mole, while mid-level features would entail larger details such as ear shape, and high level features can encompass the whole face. In the context of the RGB image above, each 'color' is its own feature, and an image is formed by combining the features from the three colors used. Therefore, each channel can be used individually to find low level features, and combined to extract higher level features.
+
+How exactly does that combination work, though?  We can extract these different features through the use of _kernels_. By doing so, we can overcome many of the challenges associated with object detection outlined below.
 
 ![Challenges](https://cs231n.github.io/assets/challenges.jpeg)
 
