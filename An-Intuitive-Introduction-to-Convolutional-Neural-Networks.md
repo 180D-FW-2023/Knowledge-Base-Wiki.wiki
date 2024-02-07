@@ -1,4 +1,10 @@
-Ever wondered how Autonomous Vehicles are able to detect objects and respond accordingly? Or how AI is able to classify cancers based on images? These and other applications in AI are based on a type of Neural Network called the Convolutional Neural Network, or CNN for short.
+# Introduction
+
+Neural networks are the foundation of modern artificial intelligence, greatly simplifying complex AI challenges. These networks are inspired by how neurons in the brain interact with one another, allowing computers to 'learn' patterns in the same way humans do.
+
+The brain, however, is capable of a vast array of tasks, and the 86 billion neurons used for its general purposes are far too computationally expensive to replicate. Therefore, Convolutional Neural Networks (CNNs) have emerged, building on the structures of neurons but narrowed down to perform specific tasks. This allows them to be relatively simple and computationally efficient, particularly when processing visual data. 
+
+Their utility is widespread. For example, Autonomous Vehicles detect and respond to objects in their environment by quickly processing them through CNNs. Surgeons have also used CNNs to classify different images of tumors and identify the likelihood of cancer. There are so many possible use-cases and humanity is just getting started.
 
 ![CNN Autonomous Car](https://miro.medium.com/v2/resize:fit:720/format:webp/1*7APuC3ktqxPNnO0IadUoLQ.jpeg)
 
