@@ -24,7 +24,7 @@ $$y(n)=\sum_{x=1}^M u(x)u(x+n) $$
  
 The main peak of the function is at when n = 0. Then we can use the location of the next peak to get an estimate of the period. Autocorrelation works most efficiently in pitch detection technologies when there is limited pitch range.
 
-3. Maximum Likelihood: A given signal with length T is split into N segments of length t. T=Nt + b. The maximum likelihood function is defined by:
+3. Maximum Likelihood: A given signal with length T is split into N segments of length t. $$T=Nt+b$$. The maximum likelihood function is defined by:
 The algorithm will iteratively modify the parameters for the maximum likelihood.
 
 
