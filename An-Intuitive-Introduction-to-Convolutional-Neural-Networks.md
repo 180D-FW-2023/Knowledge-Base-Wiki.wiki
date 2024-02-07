@@ -56,6 +56,16 @@ If an image has multiple channels, say a color RGB image, our 3x3 matrix would b
 
 ![3D kernel](https://miro.medium.com/v2/resize:fit:1400/1*MD3v02UY8-3iqsxPWto8vQ.png)
 
+## Training the weights of the kernels
+
+Training the weights of the kernels in neural networks involves two processes: forward propagation and backpropagation. 
+
+During forward propagation, input data is passed through the network layer by layer, with each layer using its weights to the inputs to produce outputs, which serve as inputs for the next layer. This process continues until the final layer produces the network's prediction. 
+
+Afterward, backpropagation is used to update the weights of the kernels. This involves calculating the loss (the difference between the predicted output and the actual target value), and then computing the gradient of the loss with respect to each weight by moving backward through the network. This gradient is used to adjust the weights to reduce the loss. Through repeated cycles of forward propagation and backpropagation, the network learns to minimize the loss, thereby improving its predictions.
+
+![Forward propagation and Backpropagation](https://serokell.io/files/a0/a05ov1m.Backpropagation_in_NN_pic1.jpg)
+
 # Additional layers present in a typical CNN model
 Besides the Convolutional Layer, other types of layers are typically present in a CNN model. Let's now talk about them.
 ## The Max-pool layer
