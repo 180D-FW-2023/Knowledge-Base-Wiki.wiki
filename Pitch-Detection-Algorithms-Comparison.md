@@ -20,7 +20,7 @@ Time domain processing involves finding repetitive patterns in the amplitude wav
 
 2. Autocorrelation: A comparison between a signal and its shifted signal is used to determine the period. The autocorrelation function is defined by:
 
-$$y(n)=\sigma $$
+$$y(n)=\sum_{x=1}^M u(x)u(x+n) $$
  
 The main peak of the function is at when n = 0. Then we can use the location of the next peak to get an estimate of the period. Autocorrelation works most efficiently in pitch detection technologies when there is limited pitch range.
 
