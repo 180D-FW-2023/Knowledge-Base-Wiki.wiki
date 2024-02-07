@@ -19,6 +19,8 @@ Time domain processing involves finding repetitive patterns in the amplitude wav
 1. Zero Crossing: Time between occurrences of a signal that crosses the 0 level reference or the peaks is calculated as the period. It is done by using a low pass filter and a fixed window size to average the number of detected signals to determine periods. This method is considered relatively inaccurate as it is sensitive to noise. 
 
 2. Autocorrelation: A comparison between a signal and its shifted signal is used to determine the period. The autocorrelation function is defined by:
+
+$$y(n)=\sigma $$
  
 The main peak of the function is at when n = 0. Then we can use the location of the next peak to get an estimate of the period. Autocorrelation works most efficiently in pitch detection technologies when there is limited pitch range.
 
