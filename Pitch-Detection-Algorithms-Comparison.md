@@ -52,11 +52,6 @@ CREPE trains its network to learn from the training datasets that include annota
 
 This page contains a pre-trained model for CREPE: https://github.com/marl/crepe
 
-## Applications of Pitch Detection
-1. Speech recognition: By using combination results of pitch detection, speech can be recognized and interpreted. It can also help detect emotional cues.
-2. Medical applications: Pitch detection can aid the diagnosis of voice disorder and sleep disorder by analyzing the pitch of patients. It can also help the deafs by implementing speech recognition technology to aid communications.
-3. Processing music: By comparing the pitch of instruments, we can use pitch detection technology to tune the instruments accurately. Similarly in the music industry, the technology can be used to tune the voices of singers.
-4. Security and authentication: Pitch detection can help distinguish personal voice biometrics for identification purposes
 
 
 ## Conclusion
