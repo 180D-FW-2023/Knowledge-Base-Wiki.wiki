@@ -8,36 +8,6 @@ Pitch, as an essence characteristic of speech, is tied to the concept of fundame
 
 A speech typically contains both voiced and unvoiced segments, where voiced sections carry periodic vibrations and unvoiced sections are aperiodic. Pitch only exists in the periodic signals. Pitch detection algorithms (PDAs) are able to learn the voiced and unvoiced portions within a speech and then determine the pitch of voiced parts. PDAs are implemented in speech applications to identify speakers, determine intonation, and distinguish tones. The applications extend to auditory aids for the deaf, automatic score transcription in music processing, language translation, and vocoder systems.
 
-## Background
-
-Pitch detection is based on two fundamental algorithms: time domain and frequency domain. This section will go over some early examples of pitch detection, develing each in detail to help understand how more advanced algorithms are built based on these early models.
-
-### Time Domain
-
-Time domain processing involves finding repetitive patterns in the amplitude waveform with respect to time to determine periodicity.
-
-1. Zero Crossing: Time between occurrences of a signal that crosses the 0 level reference or the peaks is calculated as the period. It is done by using a low pass filter and a fixed window size to average the number of detected signals to determine periods. This method is considered relatively inaccurate as it is sensitive to noise. 
-
-2. Autocorrelation: A comparison between a signal and its shifted signal is used to determine the period. The autocorrelation function is defined by:
-
-$$y(n)=\sum_{x=1}^M u(x)u(x+n) $$
- 
-The main peak of the function is at when n = 0. Then we can use the location of the next peak to get an estimate of the period. Autocorrelation works most efficiently in pitch detection technologies when there is limited pitch range.
-
-3. Maximum Likelihood: A given signal with length T is split into N segments of length t. $$T=Nt+b$$ The maximum likelihood function is defined by:
-
-
-The algorithm will iteratively modify the parameters for the maximum likelihood.
-
-
-### Frequency Domain
-
-Frequency domain processing finds the fundamental frequency of the signal by splitting it into small frames and calculating the short time Fourier transform.
-
-1. Cepstrum:  A power cepstrum is obtained by taking the log of the result of the Fourier transform then does another Fouries transform. The result shows the peak that we could use to isolate the fundamental period. It can also be considered as a deconvolution process. Taking the logarithmic transformation would turn the multiplication in the Fourier transform to addition. Then taking another Fourier transform would allow us to isolate the fundamental frequency.
-2. Harmonic Product Spectrum: The fundamental frequency can be identified by computing the largest common divisor of the high harmonic frequencies of a signal. This method is considered relatively inexpensive and insensitive to noise.
-3. Maximum Likelihood: This method can also be adapted to frequency domain processing. The fundamental frequency is found by identifying the highest correlation between frequency domain frame and all possible window impulse train.
-
 ## Pitch Detection Algorithms
 
 In the sections below, three PDAs will be introduced and discussed. They are pYIN, YAAPT, and CREPE, among them including both conventional methods and deep learning model.
